@@ -1,10 +1,11 @@
 'use strict';
 
-const CACHE_NAME = 'portfolio-v19';
+const CACHE_NAME = 'portfolio-v28';
 const PAGE_PATHS = new Set([
   '/',
   '/index.html',
   '/projects/f1-analytics.html',
+  '/projects/tripbloom.html',
   '/projects/sds-extractor.html',
   '/projects/singularity-wars.html'
 ]);
@@ -16,10 +17,10 @@ const DOCUMENT_PATHS = new Set([
 ]);
 const CORE_ASSETS = [
   ...PAGE_PATHS,
-  '/style.css?v=6', '/design.css?v=1', '/script.js?v=6', '/case-study.css?v=6', '/case-study.js?v=6', '/register-sw.js?v=4',
+  '/style.css?v=6', '/design.css?v=6', '/script.js?v=7', '/case-study.css?v=7', '/case-study.js?v=6', '/register-sw.js?v=4',
   '/cursor.css?v=3', '/cursor.js?v=2', '/assets/cursor-precision.svg?v=3', '/assets/cursor-link.svg?v=3', '/assets/cursor-text.svg?v=3',
   '/assets/fonts/space-grotesk-latin.woff2', '/assets/fonts/dm-sans-latin.woff2', '/assets/fonts/ibm-plex-mono-latin.woff2',
-  '/assets/Mohammad_Jahid.webp', '/assets/f1-pitwall-analytics.webp', '/assets/f1-pitwall-demo-poster.webp', '/assets/sds-chemical-extractor.webp', '/assets/singularity-wars.webp',
+  '/assets/Mohammad_Jahid.webp', '/assets/f1-pitwall-analytics.webp', '/assets/f1-pitwall-demo-poster.webp', '/assets/tripbloom.webp', '/assets/sds-chemical-extractor.webp', '/assets/singularity-wars.webp',
   '/favicon_io/favicon.ico?v=mjh-1', '/favicon_io/favicon.svg?v=mjh-1',
   '/favicon_io/favicon-16x16.png?v=mjh-1', '/favicon_io/favicon-32x32.png?v=mjh-1',
   '/favicon_io/apple-touch-icon.png?v=mjh-1', '/favicon_io/site.webmanifest?v=mjh-1',

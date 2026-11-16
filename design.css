@@ -330,7 +330,7 @@ h2 em { color: #abb69e; }
   .section { padding-block: 88px; }
   .flagship-layout { grid-template-columns: 1fr; padding: 32px; gap: 35px; }
   .flagship h3 { font-size: 50px; }
-  .flagship-image { transform: none; }
+  .flagship-image { transform: none; order: -1; }
   .about-layout { gap: 45px; }
   .about-copy h2 { font-size: 43px; }
   .capability { padding: 26px; }
@@ -483,3 +483,70 @@ h2 em { color: #abb69e; }
   .award { padding: 24px; }
   .award h3 { font-size: 26px; }
 }
+
+/* TripBloom: a current product view in the second featured position. */
+.project-travel .travel-window{margin:26px 32px 0;border:1px solid #a5b99a;border-radius:10px;overflow:hidden;background:#123a30;box-shadow:0 12px 30px #263c2318}
+.travel-browser{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 13px;background:#d5ddcc;color:#405a38;font-size:9px}
+.travel-browser>span:first-child{letter-spacing:3px;font-size:8px;color:#718768}
+.travel-browser .icon{width:13px;height:13px}
+.travel-window img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.project-travel .tile-copy{padding-top:28px}
+.project-travel .project-context{font-size:10px;letter-spacing:.055em;line-height:1.8}
+@media(max-width:650px){.project-travel .travel-window{margin:22px 25px 0}.travel-browser{font-size:9px;padding:9px 11px}.project-travel .project-context{font-size:9px}}
+/* Archive case studies use the same compact links as the other archive actions. */
+.archive-row .project-links a.case-study-link{background:transparent;border:0;padding:0;min-height:44px;color:var(--accent);font-size:12px;font-weight:500;gap:9px;white-space:nowrap}
+.archive-row .project-links a.case-study-link:hover{background:transparent;color:var(--teal)}
+
+/* Professional experience keeps the current role and its responsibilities together. */
+.experience-role{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.4fr);border:1px solid #4b624770;border-radius:18px;overflow:hidden;background:linear-gradient(135deg,#202b22,#151e17)}
+.experience-overview{padding:38px 34px;background:#30422b26;border-right:1px solid #4b624750;min-width:0}
+.experience-status{display:flex;align-items:center;gap:10px;color:#a0ddc8;font-size:10px;letter-spacing:.08em}
+.experience-overview h3{margin-top:26px;font-size:clamp(28px,2.8vw,38px);line-height:1.2;letter-spacing:-.04em;max-width:15ch;text-wrap:balance}
+.experience-company{margin-top:18px;color:#e0e3d6;font-size:17px;line-height:1.6}
+.experience-meta{display:grid;gap:18px;margin:30px 0 0;padding-top:26px;border-top:1px solid #4b624750}
+.experience-meta dt{font:10px/1.7 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#a9bd9a}
+.experience-meta dd{margin:6px 0 0;color:#e0e3d6;font-size:14px;line-height:1.6}
+.experience-note{margin-top:30px;font-size:13px;line-height:1.85;color:#b1c1a6;max-width:34ch}
+.experience-responsibilities{list-style:none;counter-reset:experience;margin:0;padding:12px 34px;min-width:0}
+.experience-responsibilities li{counter-increment:experience;display:grid;grid-template-columns:26px minmax(0,1fr);gap:18px;padding:24px 0}
+.experience-responsibilities li+li{border-top:1px solid #4b624750}
+.experience-responsibilities li:before{content:counter(experience,decimal-leading-zero);font:11px/1.8 var(--mono);color:#a0ddc8;padding-top:2px}
+.experience-responsibilities h4{margin:0;color:#e0e3d6;font:500 18px/1.4 var(--display);letter-spacing:-.02em}
+.experience-responsibilities p{margin-top:9px;color:#b6c7ab;font-size:14px;line-height:1.85}
+@media(max-width:899px){.experience-role{grid-template-columns:minmax(0,1fr)}.experience-overview{border-right:0;border-bottom:1px solid #4b624750}.experience-overview h3{max-width:25ch}.experience-meta{grid-template-columns:1fr 1fr}.experience-note{max-width:60ch}}
+@media(max-width:650px){.experience-role{border-radius:14px}.experience-overview{padding:27px 23px}.experience-overview h3{font-size:30px}.experience-meta{gap:18px 12px;margin-top:24px;padding-top:22px}.experience-responsibilities{padding:4px 23px}.experience-responsibilities li{gap:13px;padding:23px 0}.experience-responsibilities h4{font-size:17px}.experience-responsibilities p{font-size:14px}.experience-note{margin-top:23px}}
+
+/* Featured project actions share clear touch targets and a quieter secondary style. */
+:is(.flagship,.project-tile) .project-links{gap:10px}
+:is(.flagship,.project-tile) .project-links a{min-height:46px}
+:is(.flagship,.project-tile) .project-links a:not(.case-study-link):not(.project-demo-link){justify-content:center;gap:9px;padding:10px 14px;border:1px solid var(--project-action-border,#657457);border-radius:999px;background:var(--project-action-bg,#afc19e08);color:var(--project-action-color,#d8e1ce);transition:background-color .2s,border-color .2s,color .2s}
+:is(.flagship,.project-tile) .project-links a:not(.case-study-link):not(.project-demo-link):hover{background:var(--project-action-hover,#31432a);border-color:var(--project-action-border-hover,#a0ddc8);color:var(--project-action-color,#edf2e5)}
+.project-tool{--project-action-border:#8e9f7f;--project-action-border-hover:#526c42;--project-action-bg:#405a3808;--project-action-hover:#d3ddc6;--project-action-color:#284623}
+.project-game{--project-action-border:#74668e;--project-action-border-hover:#c5b4ff;--project-action-hover:#332b43}
+.project-links a.project-demo-link>span:first-child{display:inline-flex;align-items:center}
+.project-links a.project-demo-link>span:first-child .icon{width:20px;height:20px}
+
+.project-links .project-primary-actions,.project-links .project-secondary-actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;flex-basis:100%}
+
+/* Touch navigation: the button and panel share one open/closed state. */
+#site-nav a{transition:color .2s,background-color .2s}
+@media(max-width:899px){
+  #menu-toggle{display:grid;place-items:center;width:44px;height:44px;padding:10px;border-radius:50%;border-color:#5b6b4b;background:#20291b;color:#e2e8d7;transition:background-color .2s,border-color .2s,color .2s,transform .18s}
+  #menu-toggle .icon{width:22px;height:22px}
+  #menu-toggle .menu-line{transform-origin:12px 12px;transition:transform .28s cubic-bezier(.2,.8,.2,1),opacity .16s}
+  #menu-toggle .menu-line-top{transform:translateY(-6px)}
+  #menu-toggle .menu-line-bottom{transform:translateY(6px)}
+  #menu-toggle[aria-expanded="true"]{background:#30432c;border-color:#8fc9ae;color:#a0ddc8}
+  #menu-toggle[aria-expanded="true"] .menu-line-top{transform:rotate(45deg)}
+  #menu-toggle[aria-expanded="true"] .menu-line-middle{opacity:0;transform:scaleX(.2)}
+  #menu-toggle[aria-expanded="true"] .menu-line-bottom{transform:rotate(-45deg)}
+  #menu-toggle:active{transform:scale(.94)}
+  html.js-enabled #site-nav{display:flex;top:100%;max-height:calc(100vh - 100px);max-height:calc(100dvh - 100px);overflow-y:auto;overscroll-behavior:contain;background:#172014;border-radius:0 0 18px 18px;box-shadow:0 18px 32px #0004;visibility:hidden;opacity:0;transform:translateY(-10px);pointer-events:none;transition:opacity .2s,transform .28s cubic-bezier(.2,.8,.2,1),visibility 0s linear .28s}
+  html.js-enabled #site-nav.is-open{visibility:visible;opacity:1;transform:translateY(0);pointer-events:auto;transition-delay:0s}
+  html.js-enabled #site-nav a{opacity:0;transform:translateY(-6px);transition:opacity .16s,transform .22s cubic-bezier(.2,.8,.2,1),background-color .18s,color .18s}
+  html.js-enabled #site-nav.is-open a{opacity:1;transform:none;transition:opacity .2s calc(40ms + var(--nav-step,0)*24ms),transform .24s cubic-bezier(.2,.8,.2,1) calc(40ms + var(--nav-step,0)*24ms),background-color .18s,color .18s}
+  #site-nav a:nth-child(2){--nav-step:1}#site-nav a:nth-child(3){--nav-step:2}#site-nav a:nth-child(4){--nav-step:3}#site-nav a:nth-child(5){--nav-step:4}#site-nav a:nth-child(6){--nav-step:5}
+  html.js-enabled #site-nav.is-open a:active{transform:translateX(3px) scale(.98);background:#3a4c30}
+}
+@media(hover:none) and (min-width:900px){#site-nav a:active{background:#405234;transform:scale(.97)}}
+@media(prefers-reduced-motion:reduce){#menu-toggle,#menu-toggle .menu-line,html.js-enabled #site-nav,html.js-enabled #site-nav a,html.js-enabled #site-nav.is-open a{transition:none}}

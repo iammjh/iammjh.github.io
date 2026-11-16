@@ -159,3 +159,8 @@ html.motion-paused{scroll-behavior:auto}.motion-paused .case-reveal{opacity:1!im
   .case-page .case-next-arrow{right:20px;font-size:32px}
   .case-page .case-footer{padding-block:20px 32px}
 }
+
+/* TripBloom shares the reading layout with a travel-green accent. */
+.theme-tripbloom{--case-accent:#8ad5c2}
+.theme-tripbloom .case-facts dd{font-size:clamp(21px,2.7vw,34px);letter-spacing:-.035em}
+@media(max-width:380px){.theme-tripbloom .case-facts dd{font-size:19px}}

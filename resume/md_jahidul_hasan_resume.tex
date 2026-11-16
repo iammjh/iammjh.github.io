@@ -1,0 +1,221 @@
+\documentclass[letterpaper,11pt]{article}
+\setlength{\footskip}{4.08003pt}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage[T1]{fontenc}
+\usepackage{fontawesome5}
+\usepackage{ragged2e}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.5in}
+\addtolength{\textheight}{1.0in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{2pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{1pt}]
+
+\pdfgentounicode=1
+
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{1pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{1pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{1pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{1pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}, itemsep=2pt]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[itemsep=1pt]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{2pt}}
+
+\begin{document}
+
+\begin{center}
+    \textbf{\Huge \scshape MD. Jahidul Hasan} \\ \vspace{1pt}
+   \small \faPhone\ +880-1827-832458 $|$ \faEnvelope\ \href{mailto:mohammadjahidulhasan@icloud.com}{mohammadjahidulhasan@icloud.com} \\
+    \faGlobe\ \href{https://iammjh.github.io}{iammjh.github.io} $|$
+ \faLinkedin \, \href{https://linkedin.com/in/iammjh}{linkedin.com/in/iammjh} $|$ 
+\faGithub \ \href{https://github.com/iammjh}{github.com/iammjh} \\ \vspace{1pt}
+\small \faMapMarker\ Merul Badda, Dhaka, Bangladesh
+\end{center}
+
+\section{Summary}
+\justifying
+\small{Full-stack software engineer with applied AI/ML research experience, holding a BSc in Computer Science from BRAC University. Built and shipped production web platforms (Next.js/React/Node.js/MongoDB) and authored a deep learning thesis on medical image segmentation. Combines hands-on engineering with strong technical communication from current work in content strategy at Markapture Limited. Seeking full-stack or AI/ML engineering roles.}
+
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: Python, JavaScript} \\[6pt]
+     \textbf{Full-Stack \& Backend}{: Next.js, React, Node.js, MongoDB, MySQL, RESTful APIs} \\[6pt]
+     \textbf{AI/ML}{: Self-Supervised Learning, Masked Image Modeling, Multimodal Fusion, PyTorch\slash Python ML stack} \\[6pt]
+     \textbf{Tools \& Platforms}{: Git/GitHub, VS Code, Vercel, Google Colab, Kaggle, Postman, \LaTeX} \\[6pt]
+     \textbf{Also}{: OpenGL \& 3D Graphics Programming, Assembly Language (systems programming), Roblox Studio, Blender (3D modeling, Python scripting -- in progress)}
+    }}
+ \end{itemize}
+
+\section{Research Publication}
+\resumeSubHeadingListStart
+  \item
+    \textbf{\small MIM-HeMIS: Self-Supervised Masked Image Modeling with Heterogeneous Modality Fusion for Brain Tumor Segmentation under Missing MRI Modalities} \hfill \textbf{\small 2026}\\
+    \textit{\small First Author, Undergraduate Thesis, Dept. of CSE, BRAC University\\ Supervisor: Md. Sabbir Ahmed | \href{https://hdl.handle.net/10361/29831}{Thesis repository}}
+    \resumeItemListStart
+      \resumeItem{Coordinated a five-person team and designed a hybrid CNN--Transformer framework combining masked image modeling pretraining with HeMIS modality fusion for brain tumor segmentation.}
+      \resumeItem{Evaluated the model on BraTS 2021 across all 15 non-empty MRI modality combinations; achieved 90.2\% Whole Tumor Dice with all four modalities, using one model for different input combinations.}
+      \resumeItem{Thesis approved by BRAC University and archived in its institutional repository; manuscript in preparation for submission to an IEEE journal.}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{Projects}
+\resumeSubHeadingListStart
+
+\resumeProjectHeading
+{\textbf{F1 Pitwall Analytics} $|$ \emph{Next.js, React, Node.js, MongoDB} $|$ \href{https://github.com/iammjh/f1-analytics}{\underline{GitHub}} $|$ \href{https://pitwall-analytics.vercel.app}{\underline{Live}}}{2026}
+\resumeItemListStart
+\resumeItem{Built a full-stack Formula 1 platform integrating Jolpica and OpenF1 data for standings, historical results, race dashboards, telemetry views, and authenticated personal watchlists.}
+\resumeItem{Implemented session-aware polling with 15-second live refreshes, five-minute hidden-tab intervals, and 24-hour caching for stable historical telemetry.}
+\resumeItem{Implemented password recovery with expiring, single-use reset tokens, a MongoDB-backed email queue, and session revocation after successful resets.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\textbf{TripBloom} $|$ \emph{React, Node.js, Express, MongoDB} $|$ \href{https://github.com/iammjh/TripBloom}{\underline{GitHub}} $|$ \href{https://tripbloom.vercel.app}{\underline{Live}}}{2025}
+\resumeItemListStart
+\resumeItem{Built a full-stack tour management platform supporting personal and group bookings, interactive bus seat selection, live availability, cancellations, and date-change requests.}
+\resumeItem{Implemented JWT authentication and role-based access for customers, operators, and administrators, with departure management, payment verification, and booking-specific messaging.}
+\resumeItem{Integrated an AI travel assistant that answers destination and package questions using the live tour catalogue.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\textbf{SDS Chemical Extractor} $|$ \emph{Python, pdfplumber, pandas, openpyxl} $|$ \href{https://github.com/iammjh/sds_chemical_extractor}{\underline{GitHub}} $|$ \href{https://sds-chemical-extractor.onrender.com/}{\underline{Live}}}{2025}
+\resumeItemListStart
+\resumeItem{Built a Python tool for a textile client to extract product names, chemical names, and CAS numbers from safety data sheet PDFs into formatted Excel workbooks.}
+\resumeItem{Implemented section-aware parsing, table extraction with a text fallback, cross-page deduplication, and batch error reporting; supported Flask browser uploads and command-line processing.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\textbf{Singularity-Wars} $|$ \emph{Python, OpenGL, 3D Graphics} $|$ \href{https://github.com/iammjh/Singularity-Wars}{\underline{GitHub}}}{2025}
+\resumeItemListStart
+\resumeItem{Contributed the core concept and enhancements to a collaborative 3D space-combat game featuring six-degree-of-freedom flight, gravitational hazards, enemy combat, ship upgrades, and first-person and third-person camera views.}
+\resumeItemListEnd
+
+\resumeProjectHeading
+{\textbf{ATM Simulator} $|$ \emph{8086 Assembly, Microprocessor Programming} $|$ \href{https://github.com/iammjh/ATM-Machine}{\underline{GitHub}}}{2026}
+\resumeItemListStart
+\resumeItem{Collaboratively developed an Assembly-based ATM simulator supporting three accounts, PIN verification, balance inquiries, deposits, withdrawals, insufficient-funds checks, and transaction-type history.}
+\resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+\section{Professional Experience}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Digital Content \& Communications Executive}{2026 -- Present}
+      {Markapture Limited}{Waltham, UK}
+      \resumeItemListStart
+        \resumeItem{Develop, execute, and own the content strategy and brand voice across Facebook, and Instagram.}
+        \resumeItem{Research, write, and produce long-form lead-generation assets, including a full-length client-facing eBook for SkillBridge Consultants.}
+        \resumeItem{Apply engineering expertise to distill technical specifications and product features into clear, compelling communications for non-technical audiences.}
+        \resumeItem{Track and analyze content metrics across social channels, manage lead email outreach workflows, and use data insights to guide content strategy.}
+        \resumeItem{Perform routine bug testing and responsive layout testing on the organization's website to ensure seamless functionality across desktop and mobile devices.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {BRAC University}{Dhaka, Bangladesh}
+      {Bachelor of Science in Computer Science}{2022 -- 2026 (Graduated)}
+    \resumeSubheading
+      {Ispahani Public School \& College}{Cumilla, Bangladesh}
+      {Higher Secondary Certificate (HSC) - Science, GPA: 5.00/5.00}{2018 -- 2020}
+    \resumeSubheading
+      {Ispahani Public School \& College}{Cumilla, Bangladesh}
+      {Secondary School Certificate (SSC) - Science, GPA: 5.00/5.00}{2016 -- 2018}
+  \resumeSubHeadingListEnd
+
+\section{Leadership Experience}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Assistant Director}{Dec 2024 -- Feb 2026}
+      {BRAC University Computer Club (BUCC)}{Dhaka, Bangladesh}
+      \resumeItemListStart
+        \resumeItem{Led operations across 7 departments serving 1400+ members, managing budgets, sponsor relationships, and vendor logistics}
+        \resumeItem{Organized TechConnect Career Fair, connecting 1400+ students with 40+ tech companies including industry leaders}
+      \resumeItemListEnd
+    \resumeSubheading
+      {Assistant Director}{Jan 2024 -- Jan 2026}
+      {BRAC University Leadership Development Forum (BULDF)}{Dhaka, Bangladesh}
+      \resumeItemListStart
+        \resumeItem{Orchestrated 10+ large-scale events annually, including Freshers Orientation for 1000+ attendees}
+        \resumeItem{Led Mental Health Awareness initiatives, partnering with external organizations including It's Humanity Foundation}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\section{Academic Achievements}
+  \resumeSubHeadingListStart
+    \resumeProjectHeading
+        {\textbf{General Scholarship -- Higher Secondary Certificate (HSC)}}{2020}
+        \resumeItemListStart
+          \resumeItem{Awarded government scholarship for outstanding academic performance}
+        \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\section{References}
+\begin{tabular*}{\textwidth}{l @{\hspace{6.5cm}} l}
+    \textbf{Md. Sabbir Ahmed} & \textbf{Dr. Swakkhar Shatabda} \\
+    \emph{Senior Lecturer} & \emph{Professor} \\
+    \href{mailto:sabbir.ahmed@bracu.ac.bd}{sabbir.ahmed@bracu.ac.bd} & \href{mailto:swakkhar.shatabda@bracu.ac.bd}{swakkhar.shatabda@bracu.ac.bd} \\
+    CSE Department, & CSE Department, \\
+    Brac University & Brac University \\
+    \emph{Relationship: Thesis Supervisor} & \\
+\end{tabular*}
+
+\end{document}

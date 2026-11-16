@@ -6,9 +6,6 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   const desktop = window.matchMedia('(min-width: 900px)');
-  const motionToggle = document.getElementById('motion-toggle');
-  let motionPausedByUser = false;
-  try { motionPausedByUser = localStorage.getItem('portfolio-motion-paused') === 'true'; } catch { /* Motion controls also work without storage. */ }
   const canvas = document.getElementById('ambient-canvas');
   const context = canvas?.getContext('2d', { alpha: true });
   const scrollPercent = document.getElementById('scroll-percent');
@@ -37,7 +34,7 @@
   let lastTrailTime = 0;
 
   const clamp = (value, minimum, maximum) => Math.min(maximum, Math.max(minimum, value));
-  const motionAllowed = () => !reducedMotion.matches && !motionPausedByUser;
+  const motionAllowed = () => !reducedMotion.matches;
   const motionRunning = () => motionAllowed() && !document.hidden;
   const ambientRunning = () => motionRunning() && !saveData;
   const pointerMotionAllowed = () => motionRunning() && finePointer.matches && window.innerWidth >= 768;
@@ -249,13 +246,6 @@
   function updateMotion() {
     const paused = !motionAllowed();
     root.classList.toggle('motion-paused', paused || document.hidden);
-    if (motionToggle) {
-      motionToggle.hidden = false;
-      motionToggle.disabled = reducedMotion.matches;
-      motionToggle.setAttribute('aria-pressed', String(paused));
-      motionToggle.title = reducedMotion.matches ? 'Reduced motion is enabled in your device settings' : paused ? 'Resume animations' : 'Pause animations';
-      motionToggle.querySelector('[data-motion-label]').textContent = paused ? 'Motion off' : 'Motion on';
-    }
     if (!motionRunning()) {
       if (frame) window.cancelAnimationFrame(frame);
       frame = 0;
@@ -273,17 +263,6 @@
     scrollDirty = true;
     scheduleFrame();
   }
-
-  motionToggle?.addEventListener('click', () => {
-    motionPausedByUser = !motionPausedByUser;
-    try { localStorage.setItem('portfolio-motion-paused', String(motionPausedByUser)); } catch { /* The current visit still retains this choice. */ }
-    updateMotion();
-  });
-  window.addEventListener('storage', event => {
-    if (event.key !== 'portfolio-motion-paused' && event.key !== null) return;
-    motionPausedByUser = event.newValue === 'true';
-    updateMotion();
-  });
 
   window.addEventListener('pageshow', () => {
     layoutDirty = true;
@@ -369,14 +348,19 @@
   const menuButton = document.getElementById('menu-toggle');
   function closeMenu(restoreFocus = false) {
     navigation?.classList.remove('is-open');
+    if (navigation) navigation.inert = !desktop.matches;
     menuButton?.setAttribute('aria-expanded', 'false');
+    menuButton?.setAttribute('aria-label', 'Open navigation');
     if (restoreFocus) menuButton?.focus();
   }
   if (navigation && menuButton) {
+    navigation.inert = !desktop.matches;
     menuButton.addEventListener('click', () => {
       const open = menuButton.getAttribute('aria-expanded') !== 'true';
       navigation.classList.toggle('is-open', open);
+      navigation.inert = !open;
       menuButton.setAttribute('aria-expanded', String(open));
+      menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
       if (open) navigation.querySelector('a')?.focus();
     });
     navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
@@ -402,7 +386,7 @@
     document.addEventListener('keydown', event => {
       if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') closeMenu(true);
     });
-    listenToMedia(desktop, () => { if (desktop.matches) closeMenu(); });
+    listenToMedia(desktop, () => closeMenu());
   }
 
   const systemNodes = [...document.querySelectorAll('.system-node[data-node]')];
