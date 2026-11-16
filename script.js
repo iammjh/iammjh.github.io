@@ -351,7 +351,7 @@
     if (navigation) navigation.inert = !desktop.matches;
     menuButton?.setAttribute('aria-expanded', 'false');
     menuButton?.setAttribute('aria-label', 'Open navigation');
-    if (restoreFocus) menuButton?.focus();
+    if (restoreFocus) menuButton?.focus({ preventScroll: true });
   }
   if (navigation && menuButton) {
     navigation.inert = !desktop.matches;
@@ -361,7 +361,7 @@
       navigation.inert = !open;
       menuButton.setAttribute('aria-expanded', String(open));
       menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
-      if (open) navigation.querySelector('a')?.focus();
+      if (open) navigation.querySelector('a')?.focus({ preventScroll: true });
     });
     navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
       const wasOpen = menuButton.getAttribute('aria-expanded') === 'true';
