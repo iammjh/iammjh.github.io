@@ -8,15 +8,15 @@ Personal portfolio of **Md. Jahidul Hasan (@iammjh)**, a backend developer and f
 
 ## What's inside
 
-- **Projects:** 12 builds, a filterable archive, and dedicated case studies for [F1 Pitwall Analytics](projects/f1-analytics.html), [TripBloom](projects/tripbloom.html), [Singularity-Wars](projects/singularity-wars.html), and [SDS Chemical Extractor](projects/sds-extractor.html). F1, TripBloom, and Singularity-Wars are featured; SDS remains in the archive with its case study.
+- **Projects:** 12 builds, a project shelf with category filters and three-at-a-time browsing, and dedicated case studies for [F1 Pitwall Analytics](projects/f1-analytics.html), [TripBloom](projects/tripbloom.html), [Singularity-Wars](projects/singularity-wars.html), and [SDS Chemical Extractor](projects/sds-extractor.html). F1, TripBloom, and Singularity-Wars are featured; SDS remains in the archive with its case study.
 - **Research:** MIM-HeMIS, a first-author undergraduate thesis on brain tumor segmentation with missing MRI modalities, including three Dice scores, an expandable abstract summary and linked keywords, manuscript status, and its BRAC University repository link.
 - **F1 video tour:** a 43-second feature demo in the F1 case study, linked from its homepage card. Native controls, inline mobile playback, a poster, and a text overview; the video loads only on playback.
 - **Professional experience:** current role as Digital Content & Communications Executive at Markapture Limited, including content strategy, long-form writing, technical communication, analytics and outreach, and website quality checks.
 - **Beyond the code:** an introduction, toolkit, five education records, two scholarships, community leadership, events, and sports achievements.
-- **Interactions:** a system explorer, animated name entrance, an idea-to-impact signal graphic, project telemetry and scanning accents, four animated toolkit diagrams, line-by-line heading reveals, staggered cards and counters, an education timeline, a scrolling Build Notes ribbon, photo dialogs, and custom arrow pointers with a responsive hover halo on desktop.
+- **Interactions:** an expandable system workbench, animated hero headline, project telemetry and scanning accents, four animated toolkit diagrams, line-by-line heading reveals, staggered cards and counters, an education timeline, photo dialogs, and custom arrow pointers with a responsive hover halo on desktop.
 - **Contact:** résumé download, social links, email, and a form that preserves new edits made while a previous message is sending.
 
-The system explorer is an illustrative local simulation; it does not call a backend. Animations follow the operating system's reduced-motion preference. Decorative graphics pause offscreen and when the tab is hidden; the marquee also pauses on hover. Without JavaScript, the content, navigation, photo links, and native contact form remain available.
+With JavaScript, the hero workbench opens on desktop and starts collapsed on phones and tablets. Its native disclosure remains usable without JavaScript. The system explorer is an illustrative local simulation; it does not call a backend. Animations follow the operating system's reduced-motion preference. Decorative graphics pause offscreen and when the tab is hidden. Without JavaScript, the content, navigation, photo links, and native contact form remain available.
 
 On phones and portrait tablets, the navigation button turns into a close icon as the menu slides and fades in, with a brief stagger between links. Closed menus are excluded from keyboard navigation. Escape closes the menu and restores button focus; reduced-motion settings show the same states without transitions.
 
@@ -41,6 +41,8 @@ The page and navigation follow the same order: Projects → About → Experience
 | Homepage content, professional experience, toolkit, education, activities, and contact | [index.html](index.html) |
 | Layout, colors, typography, and responsive styles | [style.css](style.css) |
 | Homepage surfaces, spacing, portrait treatment, and coordinated motion | [design.css](design.css) |
+| Masthead, hero composition, and responsive interactive workbench | [hero.css](hero.css) |
+| Project shelf, filter controls, and responsive archive cards | [archive.css](archive.css) |
 | Explorer, scroll effects, filters, dialogs, and form handling | [script.js](script.js) |
 | Project stories | [projects/](projects/) |
 | Case-study layout and reading interactions | [case-study.css](case-study.css), [case-study.js](case-study.js) |
@@ -48,6 +50,8 @@ The page and navigation follow the same order: Projects → About → Experience
 | Photographs, project images, résumé, and local fonts | [assets/](assets/) |
 | Browser and mobile icons | [favicon_io/](favicon_io/) |
 | Service-worker registration and cache policy | [register-sw.js](register-sw.js), [sw.js](sw.js) |
+
+The project shelf preserves its category and revealed projects when closed. “Show more” reveals the next three matching builds and moves reading focus to them; “Close shelf” restores focus to its heading. Without JavaScript, the native shelf reveals all nine projects.
 
 When adding or removing projects, update the visible project-count labels and the explorer’s completion announcement alongside the project cards.
 

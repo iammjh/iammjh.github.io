@@ -389,6 +389,22 @@
     listenToMedia(desktop, () => closeMenu());
   }
 
+  const heroWorkbench = document.querySelector('details.system-explorer');
+  if (heroWorkbench) {
+    const sizeWorkbench = () => {
+      const restoreFocus = !desktop.matches && heroWorkbench.open && heroWorkbench.contains(document.activeElement);
+      heroWorkbench.open = desktop.matches;
+      if (restoreFocus) heroWorkbench.querySelector('summary')?.focus({ preventScroll: true });
+    };
+    sizeWorkbench();
+    listenToMedia(desktop, sizeWorkbench);
+    heroWorkbench.addEventListener('toggle', () => {
+      layoutDirty = true;
+      scrollDirty = true;
+      scheduleFrame();
+    });
+  }
+
   const systemNodes = [...document.querySelectorAll('.system-node[data-node]')];
   const systemDescription = document.getElementById('system-description');
   const systemLog = document.getElementById('system-log');
@@ -525,29 +541,77 @@
   if (runRequestButton) runRequestButton.disabled = false;
   systemNodes.forEach(node => { node.disabled = false; });
 
+  const projectArchive = document.getElementById('project-archive');
+  const archiveSummary = projectArchive?.querySelector('summary');
   const filterButtons = [...document.querySelectorAll('[data-project-filter]')];
   const projects = [...document.querySelectorAll('[data-project]')];
   const projectCount = document.getElementById('project-count');
+  const archiveMore = document.getElementById('archive-more');
+  const archiveProgress = document.getElementById('archive-progress');
+  const archivePageSize = 3;
+  let activeProjectFilter = 'all';
+  let visibleProjectLimit = archivePageSize;
+
+  function matchingProjects(filter) {
+    return projects.filter(project => filter === 'all' || (project.dataset.category || '').split(/\s+/).includes(filter));
+  }
+  function renderProjects() {
+    const matches = matchingProjects(activeProjectFilter);
+    const visible = new Set(matches.slice(0, visibleProjectLimit));
+    projects.forEach(project => { project.hidden = !visible.has(project); });
+    const remaining = matches.length - visible.size;
+    if (projectCount) projectCount.textContent = `${visible.size} of ${matches.length} projects`;
+    if (archiveMore) {
+      archiveMore.hidden = remaining === 0;
+      archiveMore.querySelector('span').textContent = `Show ${Math.min(archivePageSize, remaining)} more`;
+    }
+    if (archiveProgress) archiveProgress.textContent = remaining
+      ? `${remaining} more to explore`
+      : `All ${matches.length} projects in view`;
+    layoutDirty = true;
+    scrollDirty = true;
+    scheduleFrame();
+  }
   function filterProjects(filter) {
-    let count = 0;
-    projects.forEach(project => {
-      const matches = filter === 'all' || (project.dataset.category || '').split(/\s+/).includes(filter);
-      project.hidden = !matches;
-      if (matches) count += 1;
-    });
+    activeProjectFilter = filter;
+    visibleProjectLimit = archivePageSize;
     filterButtons.forEach(button => {
       const selected = button.dataset.projectFilter === filter;
       button.setAttribute('aria-pressed', String(selected));
       button.classList.toggle('is-active', selected);
     });
-    if (projectCount) projectCount.textContent = `${count} ${count === 1 ? 'project' : 'projects'}`;
-    layoutDirty = true;
-    scrollDirty = true;
-    scheduleFrame();
+    renderProjects();
   }
-  filterButtons.forEach(button => button.addEventListener('click', () => filterProjects(button.dataset.projectFilter || 'all')));
-  if (projects.length) filterProjects('all');
-  document.getElementById('project-archive')?.addEventListener('toggle', () => {
+  filterButtons.forEach(button => {
+    const count = button.querySelector('[data-filter-count]');
+    if (count) count.textContent = String(matchingProjects(button.dataset.projectFilter || 'all').length);
+    button.addEventListener('click', () => filterProjects(button.dataset.projectFilter || 'all'));
+  });
+  archiveMore?.addEventListener('click', () => {
+    const nextProject = matchingProjects(activeProjectFilter)[visibleProjectLimit];
+    visibleProjectLimit += archivePageSize;
+    renderProjects();
+    if (!nextProject) return;
+    const heading = nextProject.querySelector('h3');
+    if (heading) {
+      heading.setAttribute('tabindex', '-1');
+      heading.focus({ preventScroll: true });
+      heading.addEventListener('blur', () => heading.removeAttribute('tabindex'), { once: true });
+    }
+    nextProject.scrollIntoView({ block: 'start', behavior: motionAllowed() ? 'smooth' : 'instant' });
+  });
+  document.getElementById('archive-close')?.addEventListener('click', () => {
+    if (!projectArchive || !archiveSummary) return;
+    projectArchive.open = false;
+    archiveSummary.focus({ preventScroll: true });
+    archiveSummary.scrollIntoView({ block: 'start', behavior: motionAllowed() ? 'smooth' : 'instant' });
+  });
+  if (projects.length) {
+    document.getElementById('archive-controls')?.removeAttribute('hidden');
+    projectArchive?.querySelectorAll('[data-archive-total]').forEach(element => { element.textContent = String(projects.length); });
+    filterProjects('all');
+  }
+  projectArchive?.addEventListener('toggle', () => {
     layoutDirty = true;
     scrollDirty = true;
     scheduleFrame();

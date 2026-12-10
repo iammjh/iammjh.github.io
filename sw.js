@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'portfolio-v36';
+const CACHE_NAME = 'portfolio-v38';
 const PAGE_PATHS = new Set([
   '/',
   '/index.html',
@@ -11,13 +11,13 @@ const PAGE_PATHS = new Set([
 ]);
 const DOCUMENT_PATHS = new Set([
   ...PAGE_PATHS,
-  '/style.css', '/design.css', '/script.js', '/case-study.css', '/case-study.js', '/register-sw.js',
+  '/style.css', '/design.css', '/hero.css', '/archive.css', '/script.js', '/case-study.css', '/case-study.js', '/register-sw.js',
   '/cursor.css', '/cursor.js',
   '/robots.txt', '/sitemap.xml', '/favicon_io/site.webmanifest'
 ]);
 const CORE_ASSETS = [
   ...PAGE_PATHS,
-  '/style.css?v=6', '/design.css?v=13', '/script.js?v=9', '/case-study.css?v=7', '/case-study.js?v=6', '/register-sw.js?v=4',
+  '/style.css?v=6', '/design.css?v=13', '/hero.css?v=1', '/archive.css?v=1', '/script.js?v=11', '/case-study.css?v=7', '/case-study.js?v=6', '/register-sw.js?v=4',
   '/cursor.css?v=3', '/cursor.js?v=2', '/assets/cursor-precision.svg?v=3', '/assets/cursor-link.svg?v=3', '/assets/cursor-text.svg?v=3',
   '/assets/fonts/space-grotesk-latin.woff2', '/assets/fonts/dm-sans-latin.woff2', '/assets/fonts/ibm-plex-mono-latin.woff2',
   '/assets/Mohammad_Jahid.webp', '/assets/graduation.webp', '/assets/f1-pitwall-analytics.webp', '/assets/f1-pitwall-demo-poster.webp', '/assets/tripbloom.webp', '/assets/sds-chemical-extractor.webp', '/assets/singularity-wars.webp',
