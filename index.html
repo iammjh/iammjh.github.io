@@ -49,7 +49,7 @@
         "name": "Md. Jahidul Hasan | Backend & Full-Stack Developer",
         "description": "Md. Jahidul Hasan is a backend and full-stack developer in Dhaka, Bangladesh. Explore web projects and AI/ML research in medical image segmentation.",
         "inLanguage": "en",
-        "dateModified": "2026-11-16",
+        "dateModified": "2026-12-11",
         "isPartOf": {
           "@id": "https://iammjh.github.io/#website"
         },
@@ -125,7 +125,7 @@
   <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Stylesheets and deferred scripts -->
-  <link rel="stylesheet" href="style.css?v=6"><link rel="stylesheet" href="design.css?v=9"><script src="script.js?v=8" defer></script><script src="register-sw.js?v=4" defer></script>
+  <link rel="stylesheet" href="style.css?v=6"><link rel="stylesheet" href="design.css?v=13"><script src="script.js?v=9" defer></script><script src="register-sw.js?v=4" defer></script>
   <link rel="stylesheet" href="cursor.css?v=3"><script src="cursor.js?v=2" defer></script>
 </head>
 <body>
@@ -305,7 +305,14 @@
 <!-- About section -->
 <section class="about-section section" id="about" data-chapter><div class="container about-layout">
   <!-- Portrait and location -->
-  <div class="about-portrait reveal"><div class="portrait-frame"><img src="assets/Mohammad_Jahid.webp" alt="Md. Jahidul Hasan" loading="lazy" width="1123" height="1401" decoding="async"><div class="portrait-grid" aria-hidden="true"></div><span class="portrait-corner corner-one"></span><span class="portrait-corner corner-two"></span><span class="portrait-corner corner-three"></span><span class="portrait-corner corner-four"></span></div><div class="portrait-caption mono"><span><svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-pin"></use></svg> DHAKA, BANGLADESH</span><span>EST. CURIOUS</span></div><div class="portrait-label mono"><i class="status-dot"></i> THE HUMAN BEHIND THE HANDLE<br> <strong>@iammjh</strong></div></div>
+  <div class="about-portrait reveal"><div class="portrait-frame"><img src="assets/Mohammad_Jahid.webp" alt="Md. Jahidul Hasan" loading="lazy" width="1123" height="1401" decoding="async"><div class="portrait-grid" aria-hidden="true"></div><span class="portrait-corner corner-one"></span><span class="portrait-corner corner-two"></span><span class="portrait-corner corner-three"></span><span class="portrait-corner corner-four"></span></div><div class="portrait-caption mono"><span><svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-pin"></use></svg> DHAKA, BANGLADESH</span><span>EST. CURIOUS</span></div><div class="portrait-label mono"><i class="status-dot"></i> THE HUMAN BEHIND THE HANDLE<br> <strong>@iammjh</strong></div>
+    <figure class="about-convocation">
+      <a class="photo-trigger" href="assets/graduation.webp" data-photo="assets/graduation.webp" data-caption="Md. Jahidul Hasan — BRAC University’s 18th Convocation" data-photo-title="18th Convocation" data-photo-meta="BRAC University · Class of 2026" aria-label="Enlarge convocation photo">
+        <img src="assets/graduation.webp" alt="Md. Jahidul Hasan at BRAC University’s 18th Convocation" width="1086" height="1448" loading="lazy" decoding="async">
+      </a>
+      <figcaption class="mono">18TH CONVOCATION</figcaption>
+    </figure>
+</div>
   <!-- Biography and background -->
   <div class="about-copy"><p class="eyebrow reveal"><span>02</span> A LITTLE CONTEXT</p><h2 data-heading-reveal class="reveal">Engineering mind.<br> <em>People person.</em></h2><p class="about-lead reveal">I'm Jahid. I like understanding how things work—and making them work better.</p><div class="about-body reveal"><p>I graduated in Computer Science from <strong>BRAC University, Class of 2026</strong>, under the Department of Computer Science & Engineering. My focus is backend development: structured systems that can grow with the product.</p><p>Alongside my work in <a href="#experience">content and communications at Markapture Limited</a>, I'm building <a href="#work">F1 Pitwall Analytics</a> and <a href="#research">exploring AI/ML through research</a>. Before that, I helped run a 1,400+ member tech community. Building software and bringing people together have a lot in common: both need clarity, care, and good communication.</p></div><div class="about-signoff reveal"><span class="signature">Jahid.</span><span class="mono">FROM CUMILLA.<br> BUILDING IN DHAKA.</span></div></div>
 </div>
@@ -377,5 +384,17 @@
 
 </main>
 <!-- Photo lightbox dialog -->
-<dialog id="photo-dialog" aria-labelledby="photo-caption"><div class="dialog-top"><p id="photo-caption"></p><button id="photo-close" type="button" aria-label="Close photo"><svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-close"></use></svg></button></div><img id="photo-image" alt=""></dialog>
+<dialog id="photo-dialog" aria-labelledby="photo-caption" aria-describedby="photo-meta">
+  <div class="photo-viewer">
+    <div class="photo-toolbar">
+      <p class="photo-collection"><span class="photo-brand" aria-hidden="true">mjh<span>_</span></span><span class="mono">PHOTO JOURNAL</span></p>
+      <button id="photo-close" type="button" aria-label="Close photo" autofocus><span>Close</span><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-close"></use></svg></button>
+    </div>
+    <div class="photo-stage"><img id="photo-image" alt=""></div>
+    <div class="photo-footer">
+      <div class="photo-caption-block"><p id="photo-meta" class="mono" hidden></p><h2 id="photo-caption"></h2></div>
+      <p class="photo-dismiss mono"><kbd>ESC</kbd> TO CLOSE</p>
+    </div>
+  </div>
+</dialog>
 </body></html>

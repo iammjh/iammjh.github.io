@@ -561,3 +561,56 @@ h2 em { color: #abb69e; }
 }
 @media(hover:none) and (min-width:900px){#site-nav a:active{background:#405234;transform:scale(.97)}}
 @media(prefers-reduced-motion:reduce){#menu-toggle,#menu-toggle .menu-line,html.js-enabled #site-nav,html.js-enabled #site-nav a,html.js-enabled #site-nav.is-open a{transition:none}}
+
+/* A convocation keepsake alongside the main About portrait. */
+.about-convocation { position: absolute; z-index: 2; top: 32px; right: -12px; width: 136px; margin: 0; padding: 5px 5px 0; border: 1px solid #c8cbb6; border-radius: 4px; background: #ebeadd; color: #3a442e; box-shadow: 0 12px 24px #0003; transform: rotate(5deg); }
+.about-convocation .photo-trigger { border-radius: 1px; }
+.about-convocation .photo-trigger img { height: auto; aspect-ratio: 3 / 4; border-radius: 0; object-position: center; filter: saturate(.62) sepia(.08); transition: filter .4s, transform .4s; }
+.about-convocation .photo-trigger:hover img { filter: saturate(1); }
+.about-convocation figcaption { padding: 7px 0 6px; font-size: 8px; line-height: 1.5; letter-spacing: .4px; text-align: center; }
+@media(max-width:1200px) { .about-convocation { width: 114px; right: -8px; top: 24px; } .about-convocation figcaption { font-size: 7px; } }
+@media(max-width:899px) { .about-convocation { width: 100px; right: -3px; } }
+@media(max-width:650px) { .about-convocation { width: 105px; top: 20px; right: 0; } }
+@media(max-width:360px) { .about-convocation { width: 88px; padding: 4px 4px 0; } .about-convocation figcaption { font-size: 6px; letter-spacing: .2px; } }
+
+/* The photo journal gives each full image its own quiet, viewport-sized stage. */
+#photo-dialog { width: min(1024px, calc(100vw - 48px)); height: min(880px, calc(100dvh - 48px)); max-width: none; max-height: none; margin: auto; padding: 0; overflow: hidden; border: 1px solid #48543e; border-radius: 20px; background: linear-gradient(145deg, #22291e, #151d16); color: var(--paper); box-shadow: 0 32px 96px #0008; }
+#photo-dialog::backdrop { background: #080d08e6; backdrop-filter: blur(14px); }
+.photo-viewer { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: 18px; height: 100%; padding: 20px; }
+.photo-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.photo-collection { display: flex; align-items: center; gap: 16px; }
+.photo-brand { font: 600 26px/1 var(--display); letter-spacing: -2px; }
+.photo-brand>span { color: #ff956f; }
+.photo-collection>.mono { padding-left: 16px; border-left: 1px solid #526246; color: #afbea3; font-size: 9px; line-height: 1.7; letter-spacing: 1.2px; }
+#photo-close { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-width: 44px; min-height: 44px; padding: 9px 14px; border: 1px solid #59674c; border-radius: 999px; background: #36442c40; color: #e1e7d6; font-size: 12px; transition: background-color .2s, border-color .2s; }
+#photo-close .icon { width: 17px; height: 17px; }
+#photo-close:hover { border-color: #ff956f; background: #48563a66; }
+#photo-close:focus-visible { outline: 2px solid #ff956f; outline-offset: 4px; }
+.photo-stage { display: flex; align-items: center; justify-content: center; min-width: 0; min-height: 0; padding: 20px; overflow: hidden; border: 1px solid #3e4c37; border-radius: 12px; background: radial-gradient(ellipse at center, #2b352b55, transparent 75%), #0e1510; }
+#photo-image { position: relative; display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4px; box-shadow: 0 12px 36px #0005; }
+.photo-footer { display: flex; align-items: end; justify-content: space-between; gap: 24px; padding: 0 4px 4px; }
+.photo-caption-block { min-width: 0; }
+#photo-meta { margin: 0 0 8px; color: #aebda1; font-size: 9px; line-height: 1.6; letter-spacing: 1.1px; text-transform: uppercase; }
+#photo-caption { margin: 0; max-width: 55ch; color: #ececdf; font: 500 clamp(20px, 2.2vw, 28px)/1.25 var(--display); letter-spacing: -.035em; text-wrap: balance; }
+.photo-dismiss { display: flex; align-items: center; gap: 8px; padding-bottom: 3px; flex-shrink: 0; color: #a2b094; font-size: 9px; letter-spacing: .4px; }
+.photo-dismiss kbd { padding: 3px 6px; border: 1px solid #526246; border-radius: 4px; color: #cbd7bf; font: inherit; }
+@media(max-width:650px) {
+  #photo-dialog { width: calc(100vw - 20px); height: calc(100dvh - 20px); border-radius: 15px; }
+  .photo-viewer { gap: 14px; padding: 14px; }
+  .photo-collection { gap: 11px; }
+  .photo-brand { font-size: 23px; }
+  .photo-collection>.mono { padding-left: 11px; font-size: 8px; letter-spacing: .7px; }
+  #photo-close { gap: 6px; padding-inline: 11px; font-size: 11px; }
+  .photo-stage { padding: 12px; border-radius: 9px; }
+  .photo-footer { padding: 0 2px 3px; }
+  #photo-meta { font-size: 8px; letter-spacing: .7px; margin-bottom: 6px; }
+  #photo-caption { font-size: 21px; }
+  .photo-dismiss { display: none; }
+}
+@media(max-height:500px) {
+  #photo-dialog { height: calc(100dvh - 20px); }
+  .photo-viewer { gap: 10px; padding: 12px; }
+  .photo-stage { padding: 10px; }
+  #photo-meta { margin-bottom: 3px; }
+  #photo-caption { font-size: 18px; }
+}

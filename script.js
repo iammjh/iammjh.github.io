@@ -556,6 +556,7 @@
   const photoDialog = document.getElementById('photo-dialog');
   const photoImage = document.getElementById('photo-image');
   const photoCaption = document.getElementById('photo-caption');
+  const photoMeta = document.getElementById('photo-meta');
   let photoTrigger = null;
   if (photoDialog && photoImage && typeof photoDialog.showModal === 'function') {
     document.querySelectorAll('[data-photo]').forEach(button => {
@@ -566,7 +567,11 @@
         photoTrigger = button;
         photoImage.src = button.dataset.photo;
         photoImage.alt = button.dataset.caption || 'Activity photograph';
-        if (photoCaption) photoCaption.textContent = button.dataset.caption || '';
+        if (photoCaption) photoCaption.textContent = button.dataset.photoTitle || button.dataset.caption || 'Photograph';
+        if (photoMeta) {
+          photoMeta.textContent = button.dataset.photoMeta || '';
+          photoMeta.hidden = !button.dataset.photoMeta;
+        }
         if (!photoDialog.open) photoDialog.showModal();
         document.body.classList.add('photo-open');
       });
