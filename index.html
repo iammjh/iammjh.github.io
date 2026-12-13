@@ -177,7 +177,7 @@ img{display:block;max-width:100%}
 .palette button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .palette kbd{font:10px var(--mono);border:1px solid var(--b1);border-radius:3px;padding:0 4px;margin-left:4px}
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-@media(max-width:860px){.flag,.hint{display:none!important}.herometa{bottom:72px!important}.hbar{bottom:70px!important}.counter{bottom:22px}.palette{bottom:14px;padding:4px 6px}.palette>span,.palette kbd{display:none}.palette button{padding:5px 7px}.palette button b{display:none}}
+@media(max-width:860px){.flag,.hint{display:none!important}.herometa{bottom:72px!important}.hbar{bottom:70px!important}.palette{bottom:14px;padding:4px 6px}.palette>span,.palette kbd{display:none}.palette button{padding:5px 7px}.palette button b{display:none}}
 
 /* ---------- headline word reveal (all section titles) ---------- */
 h2 .hw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
@@ -212,7 +212,6 @@ h2{transform:skewY(var(--skew));transition:transform .2s}
 .nav ul a:hover,.nav ul a.on{opacity:1}
 .nav .cta{padding:8px 14px;border:1px solid #fff;border-radius:999px;font:12px var(--mono)}
 .progress{position:fixed;top:0;left:0;height:2px;z-index:71;background:linear-gradient(90deg,var(--teal),var(--peach));width:0}
-.counter{position:fixed;right:28px;bottom:24px;z-index:70;font:12px var(--mono);color:var(--dim);mix-blend-mode:difference}
 @media(max-width:860px){.nav ul{display:none}.nav{padding:14px 16px;gap:10px}.nav .cta{margin-left:auto}}
 /* phone menu: full-screen panel of numbered sections */
 .menu-btn{display:none;padding:8px 14px;border:1px solid #fff;border-radius:999px;font:12px var(--mono);color:#fff;background:none}
@@ -620,7 +619,7 @@ body{font-variant-emoji:text}
 <div class="progress" id="progress"></div>
 <nav class="nav" aria-label="Main"><a class="logo" href="#top" data-go>jahid<span>_</span></a><ul id="navlinks"></ul><a class="cta" href="#contact" data-go>let's talk</a><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mnav">menu</button></nav>
 <div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Sections" hidden><div class="mnav-top"><span class="logo">jahid<span>_</span></span><button class="mnav-close" id="menuClose" type="button">close</button></div><ol class="mnav-list" id="mnavlinks"></ol><div class="mnav-foot"><a class="mnav-mail" id="mnavMail" href="#"></a><div class="mnav-soc" id="mnavSoc"></div></div></div>
-<div class="counter" id="counter">00 / 08</div>
+
 
 <main id="top">
   <!-- 1. Hero -->
@@ -914,7 +913,7 @@ body{font-variant-emoji:text}
   /* ---------- loader ---------- */
   (async () => {
     let n = 0;
-    // coming back from a case study: skip the counter, lift the blue curtain instead, and land where you left
+    // coming back from a case study: skip the loading count, lift the blue curtain instead, and land where you left
     let back = false; try { back = sessionStorage.getItem('jh-curtain') === '1'; sessionStorage.removeItem('jh-curtain'); } catch {}
     const retY = (() => { try { const y = sessionStorage.getItem('jh-return-y'); sessionStorage.removeItem('jh-return-y'); return y; } catch { return null; } })();
     const alias = { home: 'top', projects: 'work', capabilities: 'skills', journey: 'experience', activity: 'life', activities: 'life' }; // v3 anchors still land somewhere sensible
@@ -1178,11 +1177,10 @@ body{font-variant-emoji:text}
     // cursor
     rxp += (mx - rxp) * .18; ryp += (my - ryp) * .18;
     curEl.style.transform = `translate3d(${mx}px,${my}px,0)`; ring.style.transform = `translate3d(${rxp}px,${ryp}px,0)`;
-    // nav state + counter
+    // nav state
     const mid = scrollY + vh() * .5; let idx = 0;
     sections.forEach(([id], i) => { const el = $(id); if (el && el.getBoundingClientRect().top + scrollY <= mid) idx = i + 1; });
     navA().forEach((a, i) => a.classList.toggle('on', i === idx - 1)); mnavA().forEach((a, i) => a.classList.toggle('on', i === idx - 1));
-    $('counter').textContent = `${String(idx).padStart(2, '0')} / ${String(sections.length).padStart(2, '0')}`;
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
