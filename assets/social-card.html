@@ -1,87 +1,70 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=1200">
-  <meta name="robots" content="noindex,nofollow">
-  <title>Md. Jahidul Hasan — Portfolio social card</title>
-  <link rel="icon" href="../favicon_io/favicon.svg?v=mjh-2" type="image/svg+xml">
-  <style>
-    @font-face { font-family: "Space Grotesk"; src: url("fonts/space-grotesk-latin.woff2") format("woff2"); font-weight: 300 700; }
-    @font-face { font-family: "IBM Plex Mono"; src: url("fonts/ibm-plex-mono-latin.woff2") format("woff2"); font-weight: 400; }
-    @font-face { font-family: "DM Sans"; src: url("fonts/dm-sans-latin.woff2") format("woff2"); font-weight: 400 700; }
-    /* Azure palette: the 9-step blue ramp on deep navy, same as the site */
-    :root { color-scheme: dark; --bg: #020817; --s1: #071731; --b1: #173d7a; --ink: #e6fdff; --body: #c4e8ff; --dim: #71a9d6;
-      --b900: #1877ff; --b800: #1b86ff; --b700: #1f96ff; --b600: #22a6ff; --b500: #4ab6ff; --b400: #71c6ff; --b300: #9cdbff; --b200: #c4e8ff; --b100: #e6fdff; }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; background: var(--bg); }
-    body { color: var(--ink); font-family: "Space Grotesk", sans-serif; -webkit-font-smoothing: antialiased; }
-    .mono { font-family: "IBM Plex Mono", monospace; }
-    .card { position: relative; isolation: isolate; width: 1200px; height: 630px; padding: 42px 56px; overflow: hidden;
-      background: radial-gradient(ellipse 55% 70% at 80% 45%, #1877ff38, transparent 70%), radial-gradient(ellipse 45% 60% at 0% 0%, #0d2a5c, transparent 70%), var(--bg); }
-    .grid { position: absolute; inset: 0; z-index: -2; background-image: linear-gradient(#22a6ff0b 1px, transparent 1px), linear-gradient(90deg, #22a6ff0b 1px, transparent 1px); background-size: 40px 40px;
-      -webkit-mask: radial-gradient(ellipse 70% 80% at 60% 50%, #000, transparent 75%); }
-    .shafts { position: absolute; inset: -20%; z-index: -1; background: repeating-linear-gradient(105deg, transparent 0 12%, #22a6ff0c 14%, #9cdbff10 15%, transparent 18% 30%); }
-    .topline { display: flex; align-items: center; justify-content: space-between; }
-    .mark { font-size: 43px; font-weight: 700; line-height: 1; letter-spacing: -3px; }
-    .mark span { color: var(--b600); }
-    .edition { display: flex; align-items: center; gap: 14px; color: var(--dim); font-size: 12px; letter-spacing: 1.8px; }
-    .edition::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--b600); box-shadow: 0 0 0 5px #22a6ff26; }
-    .identity { position: absolute; top: 150px; left: 56px; width: 700px; }
-    h1 { margin: 0; font-weight: 600; font-size: 118px; line-height: .88; letter-spacing: -8px; }
-    h1 span { display: block; }
-    h1 .first { position: relative; color: var(--ink); text-shadow: 0 0 40px #1877ff55; }
-    h1 .md { display: inline-block; vertical-align: top; margin: 12px 14px 0 0; font-size: 26px; letter-spacing: -.5px; color: var(--b600); text-shadow: none; }
-    h1 .surname { color: transparent; -webkit-text-stroke: 2px var(--b500); filter: drop-shadow(0 0 14px #1877ff88); padding-top: 8px; }
-    h1 .dot { color: var(--b600); -webkit-text-stroke: 0; text-shadow: 0 0 24px var(--b600); }
-    .role { margin: 30px 0 0; font: 400 23px/1.45 "DM Sans", sans-serif; color: var(--body); letter-spacing: -.2px; }
-    .role b { font-weight: 500; color: var(--b500); }
-    .portrait { position: absolute; top: 128px; right: 64px; width: 320px; height: 392px; margin: 0; }
-    .portrait::before { position: absolute; z-index: -1; inset: 14px -14px -14px 14px; border: 1px solid #4ab6ff59; border-radius: 28px; content: ""; }
-    .portrait img { display: block; width: 100%; height: 100%; border: 1px solid #4ab6ff66; border-radius: 24px; object-fit: cover; object-position: center 28%;
-      box-shadow: 0 30px 60px #000a, 0 0 60px -10px #1877ff99; }
-    .portrait::after { position: absolute; inset: 0; border-radius: 24px; background: linear-gradient(180deg, transparent 55%, #02081799); content: ""; }
-    .portrait-label { position: absolute; z-index: 1; left: -26px; bottom: 26px; display: flex; align-items: center; gap: 12px; margin: 0; padding: 13px 17px;
-      border: 1px solid #4ab6ff66; border-radius: 10px; background: #071731ee; color: var(--ink); font-size: 11px; letter-spacing: 1px; box-shadow: 0 10px 30px #000a; }
-    .portrait-label svg { width: 16px; height: 16px; color: var(--b500); }
-    .orbit { position: absolute; z-index: -1; top: 70px; right: -80px; width: 560px; height: 560px; border: 1px solid #4ab6ff2e; border-radius: 50%; }
-    .orbit::before { position: absolute; inset: 36px; border: 1px dashed #9cdbff2a; border-radius: 50%; content: ""; }
-    .orbit::after { position: absolute; top: 92px; left: 64px; width: 9px; height: 9px; border-radius: 50%; background: var(--b100); box-shadow: 0 0 14px var(--b600); content: ""; }
-    .footer { position: absolute; right: 56px; bottom: 31px; left: 56px; display: flex; align-items: center; justify-content: space-between; padding-top: 22px; border-top: 1px solid #4ab6ff2e; }
-    .domain { display: flex; align-items: center; gap: 13px; font-size: 17px; letter-spacing: -.3px; }
-    .domain svg { width: 17px; height: 17px; color: var(--b600); }
-    .ramp { display: flex; gap: 4px; }
-    .ramp i { width: 22px; height: 6px; border-radius: 3px; }
-    .location { margin: 0; color: var(--dim); font-size: 12px; letter-spacing: 1.4px; }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=1200"><meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../favicon_io/favicon.svg?v=mjh-2" type="image/svg+xml">
+<title>Md. Jahidul Hasan — Portfolio social card </title>
+<style>
+  @font-face{font-family:"Space Grotesk";src:url("fonts/space-grotesk-latin.woff2") format("woff2");font-weight:300 700}
+  @font-face{font-family:"Space Grotesk";src:url("fonts/dm-sans-latin.woff2") format("woff2");font-weight:300 700;unicode-range:U+0031}
+  @font-face{font-family:"IBM Plex Mono";src:url("fonts/ibm-plex-mono-latin.woff2") format("woff2");font-weight:400}
+  @font-face{font-family:"DM Sans";src:url("fonts/dm-sans-latin.woff2") format("woff2");font-weight:400 700}
+  *{box-sizing:border-box}
+  html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#020817}
+  body{color:#e6fdff;font-family:"Space Grotesk",sans-serif;-webkit-font-smoothing:antialiased}
+  .mono{font-family:"IBM Plex Mono",monospace}
+  .card{position:relative;width:1200px;height:630px;overflow:hidden;isolation:isolate;background:#020817}
+  /* full-bleed duotone portrait */
+  .photo{position:absolute;right:0;top:0;width:720px;height:630px;z-index:-2;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent 0%,#000 42%)}
+  .photo img{width:100%;height:100%;object-fit:cover;object-position:center 18%;transform:scale(1.22);transform-origin:82% 16%;filter:grayscale(1) contrast(1.15) brightness(.95)}
+  .photo::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(160deg,#22a6ff,#1877ff 45%,#020817);mix-blend-mode:multiply}
+  .photo::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(0deg,#020817 0%,#02081700 35%)}
+  .photo .lines{position:absolute;inset:0;z-index:3;background:repeating-linear-gradient(0deg,#e6fdff08 0 1px,transparent 1px 4px)}
+  .photo .scan{position:absolute;left:0;right:0;top:66%;height:2px;z-index:4;background:linear-gradient(90deg,transparent,#9cdbff,#e6fdff,#9cdbff);box-shadow:0 0 22px 2px #22a6ff}
+  .photo .scan::after{content:"";position:absolute;left:0;right:0;top:2px;height:90px;background:linear-gradient(#22a6ff2e,transparent)}
+  .frame{position:absolute;z-index:5;width:22px;height:22px;border:2px solid #9cdbffaa}
+  .f1{right:40px;top:96px;border-left:0;border-bottom:0}.f2{right:40px;bottom:96px;border-left:0;border-top:0}.f3{left:700px;top:96px;border-right:0;border-bottom:0}
+  .tag{position:absolute;z-index:5;right:72px;top:104px;font-size:11px;letter-spacing:1.6px;color:#c4e8ff}
+  .tag b{font-weight:400;color:#020817;background:#9cdbff;padding:2px 6px;border-radius:3px;margin-right:8px}
+  .glow{position:absolute;inset:0;z-index:-3;background:radial-gradient(ellipse 45% 55% at 20% 40%,#0d2a5c,transparent 70%)}
+  .grid{position:absolute;inset:0;z-index:-1;background-image:linear-gradient(#22a6ff0b 1px,transparent 1px),linear-gradient(90deg,#22a6ff0b 1px,transparent 1px);background-size:40px 40px;-webkit-mask:linear-gradient(90deg,#000 30%,transparent 60%)}
+  .top{position:absolute;left:56px;top:42px;display:flex;align-items:center;gap:22px}
+  .mark{font-size:40px;font-weight:700;letter-spacing:-3px}.mark span{color:#22a6ff}
+  .edition{font-size:12px;letter-spacing:1.8px;color:#71a9d6;padding-left:22px;border-left:1px solid #173d7a}
+  .id{position:absolute;left:56px;top:150px;width:640px}
+  .md{font:400 16px "IBM Plex Mono",monospace;letter-spacing:4px;color:#22a6ff}
+  h1{margin:12px 0 0;font-weight:600;font-size:112px;line-height:.86;letter-spacing:-7.5px}
+  h1 span{display:block}
+  h1 .last{color:transparent;-webkit-text-stroke:2px #4ab6ff;filter:drop-shadow(0 0 14px #1877ff99)}
+  h1 .dot{display:inline;color:#22a6ff;-webkit-text-stroke:0;text-shadow:0 0 24px #22a6ff}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+  .chips span{font:14px "IBM Plex Mono",monospace;padding:8px 14px;border-radius:999px;border:1px solid #1f96ff66;background:#1877ff1c;color:#c4e8ff}
+  .chips span:first-child{background:#1877ff;border-color:#1877ff;color:#fff}
+  .readout{position:absolute;left:56px;bottom:34px;display:flex;gap:0;border:1px solid #173d7a;border-radius:14px;overflow:hidden;background:#071731cc}
+  .readout div{padding:12px 22px;border-right:1px solid #0c2148}.readout div:last-child{border-right:0}
+  .readout b{display:block;font:600 26px/1 "Space Grotesk";letter-spacing:-1px;color:#e6fdff}
+  .readout small{display:block;margin-top:5px;font:10px "IBM Plex Mono",monospace;letter-spacing:1.4px;color:#71a9d6}
+  .readout div:first-child b{color:#4ab6ff}
+  .domain{position:absolute;right:56px;bottom:42px;z-index:6;display:flex;align-items:center;gap:12px;font-size:17px;color:#e6fdff}
+  .domain svg{width:17px;height:17px;color:#22a6ff}
+  .ramp{position:absolute;left:0;right:0;bottom:0;height:4px;background:linear-gradient(90deg,#1877ff,#1b86ff,#1f96ff,#22a6ff,#4ab6ff,#71c6ff,#9cdbff,#c4e8ff,#e6fdff)}
+</style>
 </head>
 <body>
-  <main class="card" aria-label="Md. Jahidul Hasan's developer portfolio">
-    <div class="grid" aria-hidden="true"></div><div class="shafts" aria-hidden="true"></div>
-    <header class="topline">
-      <div class="mark" aria-label="mjh">mjh<span>_</span></div>
-      <div class="edition mono">PORTFOLIO / 2026</div>
-    </header>
-
-    <div class="identity">
-      <h1 aria-label="Md. Jahidul Hasan"><span class="first"><span class="md" style="display:inline-block">Md.</span>Jahidul</span><span class="surname">Hasan<span class="dot" style="display:inline">.</span></span></h1>
-      <p class="role">Backend developer. <b>Full-stack builder.</b><br>Researching AI for medical imaging.</p>
-    </div>
-
-    <div class="orbit" aria-hidden="true"></div>
-    <figure class="portrait">
-      <img src="Mohammad_Jahid.webp" width="1123" height="1401" alt="Portrait of Md. Jahidul Hasan wearing a dark suit and tie.">
-      <figcaption class="portrait-label mono">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18"/></svg>
-        DEVELOPER &amp; BUILDER
-      </figcaption>
-    </figure>
-
-    <footer class="footer mono">
-      <div class="domain">iammjh.github.io<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
-      <div class="ramp" aria-hidden="true"><i style="background:#1877ff"></i><i style="background:#1b86ff"></i><i style="background:#1f96ff"></i><i style="background:#22a6ff"></i><i style="background:#4ab6ff"></i><i style="background:#71c6ff"></i><i style="background:#9cdbff"></i><i style="background:#c4e8ff"></i><i style="background:#e6fdff"></i></div>
-      <p class="location">DHAKA, BANGLADESH</p>
-    </footer>
-  </main>
+<main class="card" aria-label="Md. Jahidul Hasan's developer portfolio">
+  <div class="glow"></div><div class="grid"></div>
+  <figure class="photo" style="margin:0"><img src="Mohammad_Jahid.webp" alt=""><div class="lines"></div><div class="scan"></div></figure>
+  <i class="frame f1"></i><i class="frame f2"></i><i class="frame f3"></i>
+  <div class="tag mono"><b>DHAKA</b>BANGLADESH</div>
+  <header class="top"><div class="mark">mjh<span>_</span></div><div class="edition mono">PORTFOLIO / 2026</div></header>
+  <div class="id">
+    <div class="md">MD.</div>
+    <h1 aria-label="Md. Jahidul Hasan"><span>Jahidul</span><span class="last">Hasan<span class="dot">.</span></span></h1>
+    <div class="chips"><span>Backend developer</span><span>Full-stack builder</span><span>AI · medical imaging</span></div>
+  </div>
+  <div class="readout mono"><div><b>15</b><small>PROJECTS</small></div><div><b>4</b><small>CASE STUDIES</small></div><div><b>1</b><small>THESIS</small></div></div>
+  <div class="domain mono">iammjh.github.io<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></svg></div>
+  <div class="ramp"></div>
+</main>
 </body>
 </html>
