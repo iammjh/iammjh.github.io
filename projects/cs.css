@@ -9,7 +9,7 @@
   --mono:'IBM Plex Mono',monospace;--display:'Space Grotesk',sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:auto;background:var(--bg)}
-body{margin:0;background:transparent;color:var(--ink);font:16px/1.7 'DM Sans',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:transparent;font-variant-emoji:text;color:var(--ink);font:16px/1.7 'DM Sans',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-decoration:none}img{display:block;max-width:100%;height:auto}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .mono{font-family:var(--mono)}
 ::selection{background:var(--b600);color:#020817}

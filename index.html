@@ -463,7 +463,7 @@ h2{transform:skewY(var(--skew));transition:transform .2s}
   .pcard,.pcard.small{width:72vw}.pcard p{font-size:14px}
   .hbar{left:16px;right:16px}
   .tunnel .head,.life .head{top:76px;left:16px}
-  .contact{height:auto!important}.contact .stick{position:relative;height:auto;overflow:visible}.cgrid{grid-template-columns:1fr;gap:10px;padding:110px 20px 0;align-content:start}.contact h2{font-size:40px;margin:10px 0}.email{font-size:clamp(15px,4.6vw,22px);overflow-wrap:anywhere}.cstack{transform:rotateX(10deg) rotateY(-10deg)!important}.contact .ctext p{margin-bottom:14px;font-size:15px}.cact{margin:10px 0 14px}.cstage{height:auto;padding:16px 0}.cstack{width:min(330px,84vw)}.letter{padding:14px 16px;gap:8px}.lt-body{display:none}.lt-foot .magnet{width:82px;height:82px;font-size:13px}.cbottom{padding:0 16px 64px}.marquee{margin:0 -16px}.foot{flex-direction:column;gap:4px}
+  .contact{height:auto!important}.contact .stick{position:relative;height:auto;overflow:visible;overflow-x:clip}.cgrid{grid-template-columns:1fr;gap:10px;padding:110px 20px 0;align-content:start}.contact h2{font-size:40px;margin:10px 0}.email{font-size:clamp(15px,4.6vw,22px);overflow-wrap:anywhere}.cstack{transform:rotateX(10deg) rotateY(-10deg)!important}.contact .ctext p{margin-bottom:14px;font-size:15px}.cact{margin:10px 0 14px}.cstage{height:auto;padding:16px 0}.cstack{width:min(330px,84vw)}.letter{padding:14px 16px;gap:8px}.lt-body{display:none}.lt-foot .magnet{width:82px;height:82px;font-size:13px}.cbottom{padding:0 16px 64px}.marquee{margin:0 -16px}.foot{flex-direction:column;gap:4px}
   .tile{width:170px;height:108px;left:-85px;top:-54px}
   .herometa{flex-direction:column;align-items:flex-start;gap:12px;left:16px;right:16px}
   .contact{padding:110px 20px 40px}
@@ -604,6 +604,11 @@ h2{transform:skewY(var(--skew));transition:transform .2s}
   [data-pal=azure] .hero .stick::after{inset:0;animation:none}
   .node{will-change:auto}
 }
+
+/* drawn asterisk (scholarships, banner) + keep arrows and symbols as text, never emoji */
+.ast{display:inline-block;width:.78em;height:.78em;vertical-align:-.04em}
+.medal .star{display:inline-flex;align-items:center}
+body{font-variant-emoji:text}
 </style>
 </head>
 <body>
@@ -851,7 +856,8 @@ h2{transform:skewY(var(--skew));transition:transform .2s}
   const edu = [...D.education].reverse();
   // schools sit on the timeline; scholarships hang below the school years they were won in
   const medalsFor = x => D.awards.filter(a => { const [a0, a1] = x.when.split(' — ').map(Number); return !x.early && +a.year >= a0 && +a.year <= (a1 || a0); });
-  const medal = a => `<div class="medal"><span class="star" aria-hidden="true">✳</span><div><div class="my">${e(a.year)} · ${e(a.for)} · scholarship</div><b>${e(a.name)}</b><p>${e(a.text)}</p></div></div>`;
+  const AST = '<svg class="ast" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5v19M2.5 12h19M5.3 5.3l13.4 13.4M18.7 5.3 5.3 18.7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg>'; // drawn, so iOS can't swap in the green emoji
+  const medal = a => `<div class="medal"><span class="star" aria-hidden="true">${AST}</span><div><div class="my">${e(a.year)} · ${e(a.for)} · scholarship</div><b>${e(a.name)}</b><p>${e(a.text)}</p></div></div>`;
   $('etrack').innerHTML = edu.map(x => { const m = medalsFor(x); return `<div class="slot${m.length ? ' has-medal' : ''}"><article class="ecard ${x.early ? 'early' : ''}"><div class="y">${e(x.when)}</div><h3>${e(x.school)}</h3><div class="what">${e(x.what)}</div>${x.note ? `<span class="note">${e(x.note.split(' · ')[0])}</span>` : ''}</article>${m.map(medal).join('')}</div>`; }).join('');
 
   // off-screen deck
@@ -866,7 +872,7 @@ h2{transform:skewY(var(--skew));transition:transform .2s}
   $('lt-to').textContent = `Md. Jahidul Hasan <${D.email}>`;
   $('email').textContent = D.email; $('email').href = `mailto:${D.email}`; $('magnet').href = `mailto:${D.email}`;
   $('socials').innerHTML = D.socials.map(([n, u]) => `<a href="${e(u)}">${e(n)} ↗</a>`).join('');
-  const mq = '<b>Open to work</b><i>✳</i>Backend<i>✳</i>Full-stack<i>✳</i>AI for medical imaging<i>✳</i>Dhaka → anywhere<i>✳</i>';
+  const mq = ['<b>Open to work</b>', 'Backend', 'Full-stack', 'AI for medical imaging', 'Dhaka → anywhere'].map(t => t + '<i>' + AST + '</i>').join('');
   $('marq').innerHTML = mq.repeat(4);
   $('copy').onclick = async () => { try { await navigator.clipboard.writeText(D.email); $('copied').textContent = '✓ copied'; } catch { $('copied').textContent = D.email; } };
 
