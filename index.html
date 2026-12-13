@@ -213,7 +213,25 @@ h2{transform:skewY(var(--skew));transition:transform .2s}
 .nav .cta{padding:8px 14px;border:1px solid #fff;border-radius:999px;font:12px var(--mono)}
 .progress{position:fixed;top:0;left:0;height:2px;z-index:71;background:linear-gradient(90deg,var(--teal),var(--peach));width:0}
 .counter{position:fixed;right:28px;bottom:24px;z-index:70;font:12px var(--mono);color:var(--dim);mix-blend-mode:difference}
-@media(max-width:860px){.nav ul{display:none}.nav{padding:14px 16px}}
+@media(max-width:860px){.nav ul{display:none}.nav{padding:14px 16px;gap:10px}.nav .cta{margin-left:auto}}
+/* phone menu: full-screen panel of numbered sections */
+.menu-btn{display:none;padding:8px 14px;border:1px solid #fff;border-radius:999px;font:12px var(--mono);color:#fff;background:none}
+@media(max-width:860px){.menu-btn{display:inline-flex}}
+.mnav{position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;padding:14px 16px 28px;background:radial-gradient(ellipse 80% 50% at 100% 0%,#1877ff33,transparent 70%),#020817f7;backdrop-filter:blur(6px);clip-path:circle(0 at calc(100% - 40px) 34px);transition:clip-path .6s cubic-bezier(.77,0,.18,1)}
+.mnav[hidden]{display:none}
+.mnav.open{clip-path:circle(150% at calc(100% - 40px) 34px)}
+.mnav-top{display:flex;align-items:center;justify-content:space-between}
+.mnav-top .logo{font:600 22px var(--display);letter-spacing:-.03em}.mnav-top .logo span{color:var(--peach)}
+.mnav-close{padding:8px 14px;border:1px solid var(--b1);border-radius:999px;font:12px var(--mono);color:var(--ink);background:none}
+.mnav-list{list-style:none;margin:auto 0;padding:0;display:grid;gap:2px}
+.mnav-list a{display:flex;align-items:baseline;gap:16px;padding:8px 0;font:500 clamp(30px,9vw,44px)/1.05 var(--display);letter-spacing:-.04em;color:var(--ink);opacity:0;transform:translateY(18px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1),color .2s}
+.mnav-list a small{font:11px var(--mono);letter-spacing:1px;color:var(--dim);min-width:22px}
+.mnav-list a.on{color:var(--peach)}.mnav-list a.on small{color:var(--peach)}
+.mnav.open .mnav-list a{opacity:1;transform:none}
+.mnav-foot{display:grid;gap:10px;padding-top:18px;border-top:1px solid var(--line)}
+.mnav-mail{font:15px var(--display);color:var(--body);overflow-wrap:anywhere}
+.mnav-soc{display:flex;gap:18px;font:12px var(--mono);color:var(--dim)}
+@media(prefers-reduced-motion:reduce){.mnav,.mnav-list a{transition:none}}
 
 /* ---------- scenes ---------- */
 [data-scene]{position:relative}
@@ -574,6 +592,18 @@ h2{transform:skewY(var(--skew));transition:transform .2s}
 @keyframes shafts{to{transform:translateX(12%)}}
 [data-pal=azure] .grain{opacity:.05}
 @media(prefers-reduced-motion:reduce){[data-pal=azure] .hero .stick::after{animation:none}}
+
+/* ---------- phones & tablets: stay inside iOS Safari's per-tab graphics memory ----------
+   The tunnel walls are four 3000px planes in 3D: at 3x pixel density that is over 1 GB of
+   GPU memory, enough for iOS to kill and reload the tab. Touch devices get the warp streaks
+   (a small canvas) instead, a still grain layer, and lighter glows. */
+@media (max-width:1024px),(pointer:coarse){
+  .gridwall{display:none}
+  .grain{inset:0;animation:none}
+  .orb{filter:blur(40px);will-change:auto}
+  [data-pal=azure] .hero .stick::after{inset:0;animation:none}
+  .node{will-change:auto}
+}
 </style>
 </head>
 <body>
@@ -583,7 +613,8 @@ h2{transform:skewY(var(--skew));transition:transform .2s}
 <div class="grain" aria-hidden="true"></div>
 <div class="cur" id="cur" aria-hidden="true"></div><div class="cur-ring" id="ring" aria-hidden="true"></div>
 <div class="progress" id="progress"></div>
-<nav class="nav" aria-label="Main"><a class="logo" href="#top" data-go>jahid<span>_</span></a><ul id="navlinks"></ul><a class="cta" href="#contact" data-go>let's talk</a></nav>
+<nav class="nav" aria-label="Main"><a class="logo" href="#top" data-go>jahid<span>_</span></a><ul id="navlinks"></ul><a class="cta" href="#contact" data-go>let's talk</a><button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="mnav">menu</button></nav>
+<div class="mnav" id="mnav" role="dialog" aria-modal="true" aria-label="Sections" hidden><div class="mnav-top"><span class="logo">jahid<span>_</span></span><button class="mnav-close" id="menuClose" type="button">close</button></div><ol class="mnav-list" id="mnavlinks"></ol><div class="mnav-foot"><a class="mnav-mail" id="mnavMail" href="#"></a><div class="mnav-soc" id="mnavSoc"></div></div></div>
 <div class="counter" id="counter">00 / 08</div>
 
 <main id="top">
@@ -842,6 +873,22 @@ h2{transform:skewY(var(--skew));transition:transform .2s}
   // nav
   const sections = [['work', 'work'], ['research', 'research'], ['about', 'about'], ['experience', 'experience'], ['skills', 'skills'], ['education', 'education'], ['life', 'life'], ['contact', 'contact']];
   $('navlinks').innerHTML = sections.map(([id, l]) => `<li><a href="#${id}" data-go data-id="${id}">${l}</a></li>`).join('');
+  // phone menu
+  $('mnavlinks').innerHTML = sections.map(([id, l], i) => `<li><a href="#${id}" data-go data-id="${id}" style="transition-delay:${.12 + i * .04}s"><small>${String(i + 1).padStart(2, '0')}</small>${l}</a></li>`).join('');
+  $('mnavMail').textContent = D.email; $('mnavMail').href = `mailto:${D.email}`;
+  $('mnavSoc').innerHTML = D.socials.map(([n, u]) => `<a href="${e(u)}">${e(n)} ↗</a>`).join('');
+  const mnav = $('mnav'), menuBtn = $('menuBtn');
+  const openMenu = () => { mnav.hidden = false; menuBtn.setAttribute('aria-expanded', 'true'); document.documentElement.style.overflow = 'hidden'; requestAnimationFrame(() => requestAnimationFrame(() => mnav.classList.add('open'))); setTimeout(() => mnav.querySelector('.mnav-list a')?.focus({ preventScroll: true }), reduce ? 0 : 300); };
+  const closeMenu = (refocus = true) => { if (mnav.hidden) return; mnav.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); document.documentElement.style.overflow = ''; setTimeout(() => { mnav.hidden = true; }, reduce ? 0 : 600); if (refocus) menuBtn.focus({ preventScroll: true }); };
+  menuBtn.addEventListener('click', openMenu);
+  $('menuClose').addEventListener('click', () => closeMenu());
+  mnav.addEventListener('click', ev => { if (ev.target.closest('a[data-go]')) closeMenu(false); });
+  addEventListener('keydown', ev => {
+    if (mnav.hidden) return;
+    if (ev.key === 'Escape') closeMenu();
+    if (ev.key === 'Tab') { const f = [...mnav.querySelectorAll('a,button')], a = f[0], z = f[f.length - 1]; if (ev.shiftKey && document.activeElement === a) { ev.preventDefault(); z.focus(); } else if (!ev.shiftKey && document.activeElement === z) { ev.preventDefault(); a.focus(); } }
+  });
+  addEventListener('resize', () => { if (innerWidth > 860) closeMenu(false); });
 
   /* ---------- hero: letters + 3D ring ---------- */
   const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
@@ -1096,7 +1143,7 @@ h2{transform:skewY(var(--skew));transition:transform .2s}
   const marq = $('marq'); let mOff = 0, mDir = -1;
 
   /* ---------- main loop ---------- */
-  const navA = () => [...document.querySelectorAll('#navlinks a')];
+  const navA = () => [...document.querySelectorAll('#navlinks a')], mnavA = () => [...document.querySelectorAll('#mnavlinks a')];
   function frame(t) {
     const prev = cur;
     cur += (scrollY - cur) * (reduce ? 1 : .1);
@@ -1128,7 +1175,7 @@ h2{transform:skewY(var(--skew));transition:transform .2s}
     // nav state + counter
     const mid = scrollY + vh() * .5; let idx = 0;
     sections.forEach(([id], i) => { const el = $(id); if (el && el.getBoundingClientRect().top + scrollY <= mid) idx = i + 1; });
-    navA().forEach((a, i) => a.classList.toggle('on', i === idx - 1));
+    navA().forEach((a, i) => a.classList.toggle('on', i === idx - 1)); mnavA().forEach((a, i) => a.classList.toggle('on', i === idx - 1));
     $('counter').textContent = `${String(idx).padStart(2, '0')} / ${String(sections.length).padStart(2, '0')}`;
     requestAnimationFrame(frame);
   }
