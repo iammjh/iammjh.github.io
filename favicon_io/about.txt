@@ -1,9 +1,9 @@
 MJH portfolio favicon set
 
 Original geometric mjh_ monogram, drawn as SVG paths without a font dependency.
-Charcoal background: #10110f
-Warm white lettering: #ede9df
-Orange terminal cursor: #ff7748
+Deep navy background: #020817 (Azure palette)
+Ice-white lettering: #e6fdff
+Azure terminal cursor: #22a6ff
 
 Editable sources:
 - favicon.svg: rounded browser/Android icon.

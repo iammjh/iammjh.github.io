@@ -218,3 +218,4 @@ html:not(.js-enabled) .system-node:hover{transform:none}
   .flagship-image>img{clip-path:none!important}
   .mini-code{stroke-dashoffset:0}
 }
+.capability-hardware{grid-column:1/-1}

@@ -501,7 +501,7 @@
     scheduleFrame();
     if (requestState) requestState.textContent = 'COMPLETE';
     if (runRequestButton) { runRequestButton.disabled = false; runRequestButton.querySelector('span').textContent = 'Replay request'; }
-    if (requestAnnouncement) requestAnnouncement.textContent = 'Request complete. 200 OK. The local sample response contains 12 projects. Replay the request or select a node to explore.';
+    if (requestAnnouncement) requestAnnouncement.textContent = 'Request complete. 200 OK. The local sample response contains 15 projects. Replay the request or select a node to explore.';
   }
   function advanceRequest() {
     if (!motionRunning() || requestIndex >= requestStages.length) { finishRequest(); return; }
@@ -548,7 +548,7 @@
   const projectCount = document.getElementById('project-count');
   const archiveMore = document.getElementById('archive-more');
   const archiveProgress = document.getElementById('archive-progress');
-  const archivePageSize = 3;
+  const archivePageSize = 4;
   let activeProjectFilter = 'all';
   let visibleProjectLimit = archivePageSize;
 
@@ -585,7 +585,16 @@
   filterButtons.forEach(button => {
     const count = button.querySelector('[data-filter-count]');
     if (count) count.textContent = String(matchingProjects(button.dataset.projectFilter || 'all').length);
-    button.addEventListener('click', () => filterProjects(button.dataset.projectFilter || 'all'));
+    button.addEventListener('click', () => {
+      filterProjects(button.dataset.projectFilter || 'all');
+      if (!projectArchive?.open) return;
+      const toolbar = projectArchive.querySelector('.archive-toolbar');
+      const bounds = toolbar?.getBoundingClientRect();
+      const headerBottom = document.querySelector('.site-header')?.getBoundingClientRect().bottom || 0;
+      if (bounds && (bounds.top < headerBottom || bounds.bottom > window.innerHeight)) {
+        projectArchive.querySelector('.archive-content')?.scrollIntoView({ block: 'start', behavior: 'instant' });
+      }
+    });
   });
   archiveMore?.addEventListener('click', () => {
     const nextProject = matchingProjects(activeProjectFilter)[visibleProjectLimit];
@@ -615,6 +624,13 @@
     layoutDirty = true;
     scrollDirty = true;
     scheduleFrame();
+  });
+  document.querySelectorAll('.research-details, #life details, #experience details, #contact details').forEach(details => {
+    details.addEventListener('toggle', () => {
+      layoutDirty = true;
+      scrollDirty = true;
+      scheduleFrame();
+    });
   });
 
   const photoDialog = document.getElementById('photo-dialog');

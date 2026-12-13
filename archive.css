@@ -35,6 +35,19 @@
 #project-archive .archive-row:hover { border-color: #73875d; background: #1e291b; }
 #project-archive .archive-row>img { display: block; width: 100%; height: auto; margin: 0; aspect-ratio: 16 / 9; object-fit: cover; border: 0; border-bottom: 1px solid #3d4d33; border-radius: 10px 10px 0 0; filter: saturate(.8); transition: filter .3s; }
 #project-archive .archive-row:hover>img { filter: saturate(1); transform: none; }
+#project-archive .archive-project-diagram { display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 9; padding: 12px; overflow: hidden; border-bottom: 1px solid #3d4d33; border-radius: 10px 10px 0 0; background: radial-gradient(ellipse at center, #293528 0, #171d15 72%); }
+#project-archive .archive-row:hover .archive-project-diagram { background: radial-gradient(ellipse at center, #33422f 0, #171d15 72%); }
+#project-archive .archive-project-diagram svg { display: block; width: 100%; height: 100%; }
+#project-archive .diagram-wire { fill: none; stroke: #9bab89; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#project-archive .diagram-wire-accent { stroke: #ff916b; }
+#project-archive .diagram-node { fill: #151a13; stroke: #657652; stroke-width: 1.5; }
+#project-archive .diagram-node-compute { stroke: #7fc8b3; }
+#project-archive .diagram-node-output { fill: #151a13; stroke: #ff916b; }
+#project-archive .diagram-label,.archive-project-diagram .diagram-detail { text-anchor: middle; font-family: 'IBM Plex Mono', monospace; }
+#project-archive .diagram-label { fill: #e5e9dd; font-size: 17px; font-weight: 600; }
+#project-archive .diagram-detail { fill: #a3ae98; font-size: 13px; }
+#project-archive .archive-project-contribution { margin: 14px 0 0; padding: 11px 12px; border-left: 2px solid #ff7748; background: #10140f; color: #b6c2aa; font-size: 11px; line-height: 1.7; }
+#project-archive .archive-project-contribution strong { display: block; margin-bottom: 4px; color: #ff916b; font: 9px/1.5 'IBM Plex Mono', monospace; letter-spacing: .6px; }
 #project-archive .archive-title { flex: 1; min-width: 0; padding: 20px 21px 18px; }
 #project-archive .archive-card-kicker { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 0 0 13px; color: #98ae82; font-size: 8px; line-height: 1.6; letter-spacing: .6px; }
 #project-archive .archive-card-kicker>span:last-child { color: #9daf8b; }
@@ -46,6 +59,7 @@
 #project-archive .archive-row>.project-links { grid-column: auto; display: flex; flex-direction: row; align-items: center; flex-wrap: wrap; gap: 8px 15px; margin: 0; padding: 14px 21px 17px; border-top: 1px solid #35462d; }
 #project-archive .archive-row .project-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; border-radius: 0; background: none; color: #b7c7a6; font: 11px/1.5 'DM Sans', sans-serif; white-space: nowrap; }
 #project-archive .archive-row .project-links a.archive-primary-link { color: #efa780; font-weight: 500; }
+#project-archive .archive-row .project-links .archive-meta-label { display: inline-flex; align-items: center; min-height: 44px; color: #a7b59a; font: 11px/1.5 'DM Sans', sans-serif; }
 #project-archive .archive-row .project-links a:hover { color: #f1f2e6; background: none; }
 #project-archive .archive-row .project-links .icon { width: 12px; height: 12px; }
 .archive-footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 24px; }
@@ -81,7 +95,7 @@
   .archive-toggle>span:not(.archive-toggle-icon) { display: none !important; }
   .archive-toggle-icon { width: 34px; height: 34px; border-radius: 7px; }
   #project-archive .archive-toolbar { top: 84px; display: grid; gap: 11px; margin-bottom: 18px; padding-block: 13px; }
-  #project-archive .project-filters { display: grid; grid-template-columns: repeat(4, auto); gap: 3px; }
+  #project-archive .project-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3px; }
   #project-archive .project-filters button { gap: 6px; padding: 9px 7px; font-size: 11px; }
   #project-archive .project-filters button>span { font-size: 8px; }
   #project-archive #project-count { font-size: 9px; padding-left: 3px; }

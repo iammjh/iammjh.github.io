@@ -1,2 +1,7 @@
 .DS_Store
 docs/
+!docs/
+docs/*
+!docs/hardware/
+docs/hardware/*
+!docs/hardware/hardware-profile.md

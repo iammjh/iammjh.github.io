@@ -562,6 +562,45 @@ h2 em { color: #abb69e; }
 @media(hover:none) and (min-width:900px){#site-nav a:active{background:#405234;transform:scale(.97)}}
 @media(prefers-reduced-motion:reduce){#menu-toggle,#menu-toggle .menu-line,html.js-enabled #site-nav,html.js-enabled #site-nav a,html.js-enabled #site-nav.is-open a{transition:none}}
 
+/* Current enters the hardware chip, charges it, then leaves through its outputs. */
+.capability-hardware .capability-chip { overflow: visible; }
+.capability-hardware .chip-current { stroke: #d2fff0; stroke-width: 1.8; stroke-linecap: round; filter: drop-shadow(0 0 2px #9cebd0); }
+.capability-hardware .chip-current path { opacity: 0; stroke-dasharray: 14 100; stroke-dashoffset: 14; }
+.capability-hardware .chip-charge { opacity: 0; fill: #9cebd0; fill-opacity: .14; stroke: #d2fff0; stroke-width: 1.7; filter: drop-shadow(0 0 3px #9cebd0); }
+.capability-hardware .chip-terminal-power { opacity: 0; fill: #d2fff0; stroke: none; filter: drop-shadow(0 0 2px #9cebd0); }
+@media (prefers-reduced-motion: no-preference) {
+  .capability-hardware .chip-current-in { animation: chip-current-in 3.6s linear infinite; }
+  .capability-hardware .chip-current-out { animation: chip-current-out 3.6s linear infinite; }
+  .capability-hardware .chip-charge { animation: chip-charge 3.6s ease-in-out infinite; }
+  .capability-hardware .chip-terminal-in { animation: chip-terminal-in 3.6s ease-in-out infinite; }
+  .capability-hardware .chip-terminal-out { animation: chip-terminal-out 3.6s ease-in-out infinite; }
+}
+@keyframes chip-current-in {
+  0%, 5% { stroke-dashoffset: 14; opacity: 0; }
+  8% { opacity: 1; }
+  35% { stroke-dashoffset: -100; opacity: 1; }
+  37%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}
+@keyframes chip-current-out {
+  0%, 40% { stroke-dashoffset: 14; opacity: 0; }
+  43% { opacity: 1; }
+  79% { stroke-dashoffset: -100; opacity: 1; }
+  82%, 100% { stroke-dashoffset: -100; opacity: 0; }
+}
+@keyframes chip-charge {
+  0%, 24%, 72%, 100% { opacity: 0; }
+  36%, 44% { opacity: 1; }
+  55% { opacity: .35; }
+}
+@keyframes chip-terminal-in {
+  0%, 3%, 22%, 100% { opacity: 0; }
+  8%, 12% { opacity: .9; }
+}
+@keyframes chip-terminal-out {
+  0%, 68%, 96%, 100% { opacity: 0; }
+  79%, 84% { opacity: .9; }
+}
+
 /* A convocation keepsake alongside the main About portrait. */
 .about-convocation { position: absolute; z-index: 2; top: 32px; right: -12px; width: 136px; margin: 0; padding: 5px 5px 0; border: 1px solid #c8cbb6; border-radius: 4px; background: #ebeadd; color: #3a442e; box-shadow: 0 12px 24px #0003; transform: rotate(5deg); }
 .about-convocation .photo-trigger { border-radius: 1px; }
@@ -614,3 +653,45 @@ h2 em { color: #abb69e; }
   #photo-meta { margin-bottom: 3px; }
   #photo-caption { font-size: 18px; }
 }
+
+/* Education: earlier schooling folds into an expandable timeline. */
+.earlier-schools>summary { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; list-style: none; }
+.earlier-schools>summary::-webkit-details-marker { display: none; }
+.earlier-schools>summary>.mono:first-child { font-size: 10px; letter-spacing: 1px; color: #61764f; }
+.earlier-schools>summary>.mono { white-space: nowrap; }
+.earlier-count { margin-left: auto; font-size: 10px; color: #6a7e57; }
+.earlier-toggle { position: relative; flex: none; width: 26px; height: 26px; border: 1px solid #a4b790; border-radius: 50%; transition: transform .25s ease, background .2s; }
+.earlier-toggle::before, .earlier-toggle::after { content: ''; position: absolute; top: 50%; left: 50%; width: 10px; height: 1.5px; background: #3d5d2d; transform: translate(-50%, -50%); }
+.earlier-toggle::after { transform: translate(-50%, -50%) rotate(90deg); transition: opacity .2s; }
+.earlier-schools[open] .earlier-toggle { transform: rotate(180deg); background: #cbd5b9; }
+.earlier-schools[open] .earlier-toggle::after { opacity: 0; }
+.earlier-schools>summary:hover .earlier-toggle { background: #cbd5b9; }
+.earlier-schools>summary:focus-visible { outline: 2px solid #526b39; outline-offset: 4px; border-radius: 4px; }
+.earlier-list { list-style: none; margin: 10px 0 4px 6px; padding: 0 0 0 20px; border-left: 1px dashed #a0af8e; }
+.earlier-list>li { position: relative; display: grid; grid-template-columns: 95px 1fr; gap: 15px; padding-block: 9px; font-size: 12px; }
+.earlier-list>li::before { content: ''; position: absolute; left: -25px; top: 14px; width: 9px; height: 9px; border: 2px solid #718858; border-radius: 50%; background: #dedfcd; box-sizing: border-box; }
+.earlier-list>li>.mono { font-size: 11px; color: #6a7e57; }
+@media (max-width: 899px) {
+  .earlier-list>li { grid-template-columns: 1fr; gap: 4px; }
+  .earlier-schools>summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; row-gap: 4px; }
+  .earlier-schools>summary>.mono:first-child { grid-column: 1; grid-row: 1; }
+  .earlier-count { grid-column: 1; grid-row: 2; margin-left: 0; }
+  .earlier-toggle { grid-column: 2; grid-row: 1 / span 2; }
+}
+@media (max-width: 650px) {
+  .earlier-schools { padding-top: 14px; }
+  .earlier-list>li { grid-template-columns: 1fr; gap: 3px; font-size: 14px; }
+  .earlier-list>li>.mono { font-size: 11px; }
+  .earlier-list small { font-size: 12px; margin-top: 2px; }
+
+  /* Scholarships: compact, full-width cards instead of two narrow columns. */
+  .awards-column { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .award { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; column-gap: 14px; align-items: start; padding: 16px 18px; margin-bottom: 0; }
+  .award-star { grid-row: 1 / span 2; font-size: 28px; margin: 2px 0 0; }
+  .award-year { position: static; grid-column: 3; grid-row: 1; font-size: 11px; padding-top: 5px; }
+  .award h3 { grid-column: 2; grid-row: 1; font-size: 21px; }
+  .award-sub { grid-column: 2 / -1; grid-row: 2; margin-top: 4px; font-size: 12px; line-height: 1.5; }
+  .award>p:not(.award-sub) { grid-column: 1 / -1; margin-top: 12px; font-size: 13px; line-height: 1.7; }
+  .award-tag { grid-column: 1 / -1; margin-top: 12px; padding-top: 10px; font-size: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .earlier-toggle, .earlier-toggle::after { transition: none; } }

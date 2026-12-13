@@ -93,8 +93,8 @@
 .hero-facts { display: flex; align-items: center; gap: 36px; }
 .hero-fact { display: flex; align-items: center; gap: 14px; }
 .hero-fact+ .hero-fact { padding-left: 30px; border-left: 1px solid #3d4b33; }
-.hero-fact>strong { color: #e0e6d1; font: 500 34px/1 var(--display); letter-spacing: -2px; }
-.hero-fact>strong>span { margin-left: 5px; color: #efa780; font-size: 20px; vertical-align: top; }
+.hero-fact>strong { display: inline-flex; align-items: flex-start; gap: 5px; color: #e0e6d1; font: 500 34px/1 var(--display); letter-spacing: -2px; }
+.hero-project-arrow { display: block; flex: none; width: 20px; height: 20px; color: #efa780; }
 .hero-fact>.icon { width: 24px; height: 24px; color: #8ea578; }
 .hero-fact>span { font: 8px/1.7 var(--mono); letter-spacing: .5px; color: #8fa27c; }
 .hero-fact>span>strong { display: block; margin-top: 4px; color: #cbd5bc; font: 500 12px/1.5 'DM Sans', sans-serif; letter-spacing: 0; }
@@ -194,6 +194,7 @@ a.hero-fact:hover>span, a.hero-fact:hover>strong { color: #efa780; }
   .hero-fact+ .hero-fact { padding-left: 18px; }
   .hero-fact:last-child { width: 100%; padding: 18px 0 0; border-left: 0; border-top: 1px solid #34452c; }
   .hero-fact>strong { font-size: 30px; }
+  .hero-project-arrow { width: 18px; height: 18px; }
   .hero-fact>span { font-size: 7px; }
   .hero-fact>span>strong { font-size: 11px; }
   .hero-fact>.icon { width: 21px; height: 21px; }
