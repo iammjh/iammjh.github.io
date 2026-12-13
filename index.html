@@ -1,10 +1,10 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" data-pal="azure">
 <head>
-  <!-- Meta: encoding, viewport, site verification, and browser settings -->
+<!-- Meta: encoding, viewport, site verification, and browser settings -->
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="google-site-verification" content="q9c3Bb6OedeqilD11PNTs4IgS_AJhRVNldypH9ippzw" />
-  <meta name="robots" content="index,follow"><meta name="theme-color" content="#10110f">
+  <meta name="robots" content="index,follow"><meta name="theme-color" content="#020817">
   <!-- SEO: description, page title, and canonical URL -->
   <meta name="description" content="Md. Jahidul Hasan is a backend and full-stack developer in Dhaka, exploring web projects, ESP32/RFID hardware, and AI/ML medical-imaging research.">
   <title>Md. Jahidul Hasan | Backend &amp; Full-Stack Developer</title>
@@ -49,7 +49,7 @@
         "name": "Md. Jahidul Hasan | Backend & Full-Stack Developer",
         "description": "Md. Jahidul Hasan is a backend and full-stack developer in Dhaka, exploring web projects, ESP32/RFID hardware, and AI/ML medical-imaging research.",
         "inLanguage": "en",
-        "dateModified": "2026-12-12",
+        "dateModified": "2026-12-14",
         "isPartOf": {
           "@id": "https://iammjh.github.io/#website"
         },
@@ -121,374 +121,1020 @@
   <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon_io/favicon.svg?v=mjh-2">
   <link rel="apple-touch-icon" sizes="180x180" href="/favicon_io/apple-touch-icon.png?v=mjh-2">
   <link rel="manifest" href="/favicon_io/site.webmanifest?v=mjh-2">
-  <!-- Font preloads -->
-  <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <!-- Stylesheets and deferred scripts -->
-  <link rel="stylesheet" href="style.css?v=6"><link rel="stylesheet" href="design.css?v=15"><link rel="stylesheet" href="hero.css?v=2"><link rel="stylesheet" href="archive.css?v=1"><link rel="stylesheet" href="research.css?v=1"><link rel="stylesheet" href="activities.css?v=1"><link rel="stylesheet" href="experience.css?v=1"><link rel="stylesheet" href="contact.css?v=2"><script src="script.js?v=15" defer></script><script src="register-sw.js?v=4" defer></script>
-  <link rel="stylesheet" href="cursor.css?v=3"><script src="cursor.js?v=2" defer></script>
+<link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Space Grotesk';font-weight:400 700;font-display:swap;src:url(assets/fonts/space-grotesk-latin.woff2) format('woff2')}
+/* Space Grotesk's angular "1" swapped for DM Sans's cleaner one, only that glyph */
+@font-face{font-family:'Space Grotesk';font-weight:400 700;font-display:swap;src:url(assets/fonts/dm-sans-latin.woff2) format('woff2');unicode-range:U+0031}
+@font-face{font-family:'DM Sans';font-weight:400 700;font-display:swap;src:url(assets/fonts/dm-sans-latin.woff2) format('woff2')}
+@font-face{font-family:'IBM Plex Mono';font-weight:400;font-display:swap;src:url(assets/fonts/ibm-plex-mono-latin.woff2) format('woff2')}
+:root{--mono:'IBM Plex Mono',monospace;--display:'Space Grotesk',sans-serif;--skew:0deg}
+:root,:root[data-pal=scan]{--bg:#04070f;--bg2:#070c18;--s1:#0a1222;--s2:#13234a;--b1:#22345c;--line:#15213b;--mute:#1c2a48;--ink:#e9f4ff;--body:#b3c4dc;--dim:#7487a6;--faint:#43557a;--peach:#39e5ff;--peachhi:#93f3ff;--accent:#ff3d8b;--teal:#ff5fa2;--olive:#a08cff;--yellow:#ffd166;--ok:#5ff5b5;--on:#021018;--o1:#0b3d74;--o2:#5c0f42;--o3:#1d2f86;--warm:#2a0f2a;--warmb:#5a2350}
+:root[data-pal=signal]{--bg:#07080c;--bg2:#0c0e14;--s1:#10131b;--s2:#1d2333;--b1:#2b3246;--line:#1a1f2d;--mute:#232a3b;--ink:#eef1f7;--body:#b9c0cf;--dim:#7d8597;--faint:#4b5263;--peach:#d4ff3f;--peachhi:#e8ff8f;--accent:#d4ff3f;--teal:#8f7bff;--olive:#9cc8ff;--yellow:#ffb86b;--ok:#7dffb0;--on:#0a0c05;--o1:#2a2370;--o2:#33430a;--o3:#123a5c;--warm:#1a1d08;--warmb:#3c4710}
+:root[data-pal=ember]{--bg:#0d0907;--bg2:#120c09;--s1:#17100c;--s2:#2c1b12;--b1:#3d2b20;--line:#261a12;--mute:#2e2119;--ink:#f5ebdd;--body:#d3c4b0;--dim:#9c8a76;--faint:#5f5145;--peach:#ff6a2b;--peachhi:#ff9d6e;--accent:#ff3b1f;--teal:#ffc46b;--olive:#e8d3b0;--yellow:#ffd27a;--ok:#b7e07a;--on:#1a0c05;--o1:#5a2410;--o2:#3e1606;--o3:#6b3a12;--warm:#2b1208;--warmb:#5d2a14}
+:root[data-pal=azure]{--bg:#020817;--bg2:#041024;--s1:#071731;--s2:#0d2a5c;--b1:#173d7a;--line:#0c2148;--mute:#12305f;--ink:#e6fdff;--body:#c4e8ff;--dim:#71a9d6;--faint:#3a6496;--peach:#22a6ff;--peachhi:#9cdbff;--accent:#1877ff;--teal:#71c6ff;--olive:#9cdbff;--yellow:#c4e8ff;--ok:#4ab6ff;--on:#021024;--o1:#1877ff;--o2:#0a3d8a;--o3:#22a6ff;--warm:#06204a;--warmb:#1b4f9c}
+:root[data-pal=olive]{--bg:#0b0c0a;--bg2:#11130f;--s1:#151813;--s2:#2b3a23;--b1:#3a4233;--line:#2a2f25;--mute:#2e3429;--ink:#ede9df;--body:#c3c8b9;--dim:#8f9a84;--faint:#59634f;--peach:#f2a27f;--peachhi:#ffc09f;--accent:#ff7748;--teal:#8ad5c2;--olive:#b5c79a;--yellow:#d9b46a;--ok:#9fcf8a;--on:#1b1d14;--o1:#3c5530;--o2:#7a3f24;--o3:#2f5a50;--warm:#2b1d15;--warmb:#5a3f30}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'DM Sans',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%}
+.mono{font-family:var(--mono)}
+:focus-visible{outline:2px solid var(--peach);outline-offset:3px}
+::selection{background:color-mix(in srgb,var(--peach) 40%,transparent)}
+.flag{position:fixed;left:14px;bottom:14px;z-index:90;font:10px var(--mono);letter-spacing:1px;background:var(--ink);color:var(--on);padding:6px 9px;border-radius:5px}
+
+/* ---------- grain + cursor ---------- */
+.grain{position:fixed;inset:-50%;z-index:80;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-2%)}60%{transform:translate(-2%,-4%)}80%{transform:translate(4%,2%)}}
+.cur,.cur-ring{position:fixed;left:0;top:0;z-index:95;pointer-events:none;border-radius:50%;transform:translate3d(-100px,-100px,0)}
+.cur{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--peach)}
+.cur-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid color-mix(in srgb,var(--peach) 53%,transparent);display:grid;place-items:center;font:9px var(--mono);letter-spacing:1px;color:var(--on);transition:width .3s,height .3s,margin .3s,background .3s,border-color .3s}
+.cur-ring.big{width:84px;height:84px;margin:-42px 0 0 -42px;background:var(--peach);border-color:var(--peach)}
+.cur-ring.link{width:56px;height:56px;margin:-28px 0 0 -28px;border-color:var(--peach)}
+@media(hover:none){.cur,.cur-ring{display:none}}
+
+/* ---------- loader + curtain transitions ---------- */
+.loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:var(--bg);transition:clip-path 1s cubic-bezier(.77,0,.18,1)}
+.loader.out{clip-path:inset(0 0 100% 0)}
+.loader .count{font:500 clamp(80px,18vw,220px)/1 var(--display);letter-spacing:-.06em;color:var(--ink)}
+.loader .count span{color:var(--peach)}
+.loader .bar{position:absolute;left:0;bottom:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--peach));width:0}
+.loader .ln{position:absolute;left:28px;bottom:24px;font:12px var(--mono);color:var(--dim)}
+.curtain{position:fixed;inset:0;z-index:99;pointer-events:none;display:grid;grid-template-columns:repeat(5,1fr)}
+.curtain i{background:var(--peach);transform:scaleY(0);transform-origin:bottom;transition:transform .55s cubic-bezier(.77,0,.18,1)}
+.curtain i:nth-child(2){transition-delay:.04s}.curtain i:nth-child(3){transition-delay:.08s}.curtain i:nth-child(4){transition-delay:.12s}.curtain i:nth-child(5){transition-delay:.16s}
+.curtain.in i{transform:scaleY(1)}
+.curtain.out i{transform-origin:top;transform:scaleY(0)}
+.curtain.instant i{transition:none}
+
+/* ---------- palette switcher ---------- */
+.palette{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:75;display:flex;align-items:center;gap:6px;padding:6px 8px 6px 14px;border-radius:999px;background:color-mix(in srgb,var(--s1) 85%,transparent);border:1px solid var(--b1);backdrop-filter:blur(12px);font:11px var(--mono);color:var(--dim)}
+.palette button{display:flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;font:11px var(--mono);color:var(--dim)}
+.palette button i{display:inline-block;width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px #fff2}
+.palette button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.palette kbd{font:10px var(--mono);border:1px solid var(--b1);border-radius:3px;padding:0 4px;margin-left:4px}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@media(max-width:860px){.flag,.hint{display:none!important}.herometa{bottom:72px!important}.hbar{bottom:70px!important}.counter{bottom:22px}.palette{bottom:14px;padding:4px 6px}.palette>span,.palette kbd{display:none}.palette button{padding:5px 7px}.palette button b{display:none}}
+
+/* ---------- headline word reveal (all section titles) ---------- */
+h2 .hw{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.08em;margin-bottom:-.08em}
+h2 .hw>span{display:inline-block;transform:translateY(110%) rotate(6deg);transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+h2.in .hw>span{transform:none}
+h2{transform:skewY(var(--skew));transition:transform .2s}
+
+/* ---------- project card glare ---------- */
+.pcard .shot::before{content:'';position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;transition:opacity .3s;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),#ffffff2e,transparent 45%)}
+.pcard:hover .shot::before{opacity:1}
+.pcard:hover .shot{border-color:var(--peach)}
+
+/* ---------- research scan sweep ---------- */
+.scan{position:absolute;left:-6%;right:-6%;height:3px;top:50%;background:linear-gradient(90deg,transparent,var(--peach),transparent);box-shadow:0 0 24px var(--peach);animation:sweep 3.6s ease-in-out infinite;opacity:.85;pointer-events:none}
+@keyframes sweep{0%,100%{top:8%}50%{top:92%}}
+.core{background:radial-gradient(circle at 40% 35%,var(--s2),var(--bg))!important;overflow:hidden}
+.core::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(0deg,color-mix(in srgb,var(--peach) 10%,transparent) 0 1px,transparent 1px 6px),repeating-linear-gradient(90deg,color-mix(in srgb,var(--peach) 10%,transparent) 0 1px,transparent 1px 6px);opacity:.6}
+
+/* ---------- tunnel warp canvas ---------- */
+.warp{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+
+/* ---------- confetti easter egg ---------- */
+.bit{position:fixed;z-index:98;width:9px;height:9px;pointer-events:none;border-radius:2px}
+.egg{position:fixed;left:50%;top:50%;z-index:98;transform:translate(-50%,-50%);font:600 clamp(40px,8vw,110px)/1 var(--display);letter-spacing:-.05em;color:var(--peach);pointer-events:none;text-shadow:0 10px 40px #000}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:70;display:flex;align-items:center;gap:24px;padding:18px 28px;mix-blend-mode:difference;color:#fff}
+.nav .logo{font:600 22px var(--display);letter-spacing:-.03em}
+.nav .logo span{color:var(--accent)}
+.nav ul{display:flex;gap:4px;margin:0 0 0 auto;padding:0;list-style:none}
+.nav ul a{display:block;padding:6px 10px;font:12px var(--mono);letter-spacing:.5px;opacity:.6;transition:opacity .2s}
+.nav ul a:hover,.nav ul a.on{opacity:1}
+.nav .cta{padding:8px 14px;border:1px solid #fff;border-radius:999px;font:12px var(--mono)}
+.progress{position:fixed;top:0;left:0;height:2px;z-index:71;background:linear-gradient(90deg,var(--teal),var(--peach));width:0}
+.counter{position:fixed;right:28px;bottom:24px;z-index:70;font:12px var(--mono);color:var(--dim);mix-blend-mode:difference}
+@media(max-width:860px){.nav ul{display:none}.nav{padding:14px 16px}}
+
+/* ---------- scenes ---------- */
+[data-scene]{position:relative}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.label{font:12px var(--mono);letter-spacing:1px;color:var(--dim);display:flex;align-items:center;gap:12px}
+.label b{font-weight:400;color:var(--peach);border:1px solid color-mix(in srgb,var(--peach) 33%,transparent);border-radius:4px;padding:1px 6px}
+
+/* 1. hero: name + a 3D ring of project screenshots */
+.hero .stick{perspective:1200px;background:var(--bg)}
+.orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:.55;pointer-events:none;will-change:transform}
+.orb.o1{width:55vmax;height:55vmax;left:-15vmax;top:-20vmax;background:radial-gradient(circle,var(--o1),transparent 65%)}
+.orb.o2{width:45vmax;height:45vmax;right:-12vmax;bottom:-18vmax;background:radial-gradient(circle,var(--o2),transparent 65%)}
+.orb.o3{width:30vmax;height:30vmax;left:45%;top:30%;background:radial-gradient(circle,var(--o3),transparent 65%);opacity:.35}
+.stage3d{position:absolute;left:50%;top:52%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.ring3d{position:absolute;transform-style:preserve-3d;will-change:transform}
+.tile{position:absolute;left:-130px;top:-82px;width:260px;height:164px;border-radius:12px;overflow:hidden;border:1px solid #ffffff1c;background:var(--s1);box-shadow:0 30px 60px #000a;backface-visibility:visible}
+.tile img{width:100%;height:100%;object-fit:cover;object-position:top}
+.tile::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,color-mix(in srgb,var(--bg) 85%,transparent))}
+.tile span{position:absolute;left:12px;bottom:10px;z-index:1;font:11px var(--mono);color:var(--ink)}
+.heroname{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;z-index:2;will-change:transform,opacity}
+.heroname::before{content:'';position:absolute;left:50%;top:50%;width:min(1100px,95vw);height:70%;transform:translate(-50%,-50%);z-index:-1;background:radial-gradient(ellipse at center,color-mix(in srgb,var(--bg) 90%,transparent) 20%,transparent 70%)}
+.heroname .kick{display:flex;justify-content:center;gap:14px;align-items:center;font:12px var(--mono);letter-spacing:1.5px;color:var(--body);margin-bottom:18px}
+.heroname .kick i{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 0 0 var(--teal);animation:ping 2.2s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 9px color-mix(in srgb,var(--teal) 0%,transparent)}100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--teal) 0%,transparent)}}
+.heroname h1{margin:0;font:600 clamp(72px,15vw,250px)/.82 var(--display);letter-spacing:-.075em;color:var(--ink);text-shadow:0 20px 60px #000c}
+.heroname h1 .line{display:block;overflow:hidden;padding:0 .04em .05em}
+.heroname h1 .line:nth-child(2){color:transparent;-webkit-text-stroke:2px var(--ink)}
+.heroname h1 .line:nth-child(2) .dot{color:var(--accent);-webkit-text-stroke:0}
+.heroname h1 .ch{display:inline-block;transform:translateY(110%) rotate(8deg);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.heroname.in h1 .ch{transform:none}
+.heroname .sub{margin-top:22px;font:500 clamp(16px,1.6vw,22px)/1.4 var(--display);color:var(--body)}
+.heroname .sub b{color:var(--peach);font-weight:500}
+.herometa{position:absolute;left:28px;right:28px;bottom:26px;display:flex;justify-content:space-between;align-items:end;font:11px var(--mono);letter-spacing:1px;color:var(--dim);z-index:3}
+.herometa a{pointer-events:auto}
+.herometa .btns{display:flex;gap:10px}
+.after{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;perspective:900px}
+.after p{margin:0;font:500 clamp(54px,11vw,170px)/.92 var(--display);letter-spacing:-.06em;color:var(--ink);opacity:0;transform-origin:50% 100%}
+.after p:nth-child(2){color:var(--olive)}
+.after p:nth-child(3){color:var(--peach)}
+.hint{position:absolute;left:50%;bottom:28px;transform:translateX(-50%);font:11px var(--mono);letter-spacing:1px;color:var(--dim);display:flex;flex-direction:column;align-items:center;gap:8px}
+.hint i{width:1px;height:46px;background:linear-gradient(var(--peach),transparent);animation:drip 1.8s ease-in-out infinite;transform-origin:top}
+@keyframes drip{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+
+/* 2 + 6. horizontal scenes */
+.hs .stick{display:flex;flex-direction:column;justify-content:center}
+.hs .head{position:absolute;top:96px;left:28px;right:28px;display:flex;justify-content:space-between;align-items:end;z-index:2}
+.hs h2{margin:8px 0 0;font:500 clamp(34px,4.4vw,64px)/1 var(--display);letter-spacing:-.05em}
+.hs h2 em{font-style:normal;color:var(--olive)}
+.hs .count{font:500 clamp(40px,5vw,72px)/1 var(--display);letter-spacing:-.05em;color:var(--faint)}
+.hs .count b{color:var(--ink);font-weight:500}
+.bigword{position:absolute;top:50%;left:0;white-space:nowrap;font:700 clamp(160px,26vw,420px)/1 var(--display);letter-spacing:-.07em;color:transparent;-webkit-text-stroke:1px var(--line);transform:translateY(-42%);pointer-events:none;z-index:0}
+.track{position:relative;z-index:1;display:flex;align-items:center;gap:60px;padding:0 6vw;margin-top:70px;will-change:transform}
+.pcard{flex:none;width:min(560px,78vw);transform-style:preserve-3d;will-change:transform}
+.pcard .shot{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;border:1px solid var(--b1);background:var(--s1);box-shadow:0 40px 80px #000a}
+.pcard .shot img{position:absolute;inset:0;width:120%;max-width:none;height:100%;object-fit:cover;object-position:top;left:-10%;will-change:transform}
+.pcard .shot .ph{color:var(--olive);position:absolute;inset:0;display:grid;place-items:center;font:13px var(--mono);color:var(--dim);background:radial-gradient(circle at 30% 30%,var(--s2),var(--s1) 60%)}
+.pcard .shot .ph svg{width:46%;opacity:.8}
+.pcard .shot::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,color-mix(in srgb,var(--bg) 80%,transparent))}
+.pcard .tagline{position:absolute;left:16px;bottom:14px;z-index:1;display:flex;gap:6px;flex-wrap:wrap}
+.pcard .tagline span{font:11px var(--mono);padding:3px 8px;border-radius:999px;background:color-mix(in srgb,var(--bg) 80%,transparent);border:1px solid var(--b1);color:var(--body)}
+.pcard .meta{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-top:16px}
+.pcard h3{margin:0;font:500 clamp(24px,2.4vw,34px)/1.05 var(--display);letter-spacing:-.04em}
+.pcard .no{font:12px var(--mono);color:var(--peach)}
+.pcard p{margin:8px 0 12px;color:var(--dim);font-size:15px;max-width:52ch}
+.pcard .links{display:flex;gap:16px;font:12px var(--mono)}
+.pcard .links a{border-bottom:1px solid var(--b1);padding-bottom:2px}
+.pcard .links a:hover{color:var(--peach);border-color:var(--peach)}
+.pcard.small{width:min(380px,70vw)}
+.pcard.small h3{font-size:24px}
+.pcard.end{display:grid;place-content:center;width:min(420px,70vw);text-align:center;font:500 34px/1.1 var(--display);letter-spacing:-.03em;color:var(--dim)}
+.pcard.end a{display:inline-block;margin-top:16px;font:13px var(--mono);color:var(--peach)}
+.hbar{position:absolute;left:28px;right:28px;bottom:78px;height:2px;background:var(--line);z-index:2}
+.hbar i{display:block;height:100%;width:0;background:var(--peach)}
+.hbar span{position:absolute;right:0;top:10px;font:11px var(--mono);color:var(--dim)}
+
+/* 3. research: orbiting rings */
+.research .stick{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:40px;padding:0 6vw}
+.orbit{position:relative;aspect-ratio:1;width:min(520px,40vw);justify-self:center;perspective:1000px}
+.orbit .rig{position:absolute;inset:0;transform-style:preserve-3d}
+.ring{position:absolute;inset:0;border-radius:50%;border:2px solid var(--teal);transform-style:preserve-3d;box-shadow:0 0 30px color-mix(in srgb,var(--teal) 20%,transparent) inset}
+.ring:nth-child(2){inset:9%;border-color:var(--olive)}
+.ring:nth-child(3){inset:18%;border-color:var(--peach)}
+.ring i{position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:currentColor;box-shadow:0 0 16px currentColor}
+.ring:nth-child(1){color:var(--teal)}.ring:nth-child(2){color:var(--olive)}.ring:nth-child(3){color:var(--peach)}
+.core{position:absolute;inset:34%;border-radius:50%;background:radial-gradient(circle at 40% 35%,var(--s2),var(--bg));display:grid;place-content:center;text-align:center;font:11px var(--mono);color:var(--dim);border:1px solid var(--b1)}
+.core b{display:block;font:500 42px/1 var(--display);color:var(--ink);letter-spacing:-.04em}
+.research h2{margin:14px 0 10px;font:500 clamp(34px,3.6vw,56px)/1.02 var(--display);letter-spacing:-.05em}
+.research h2 em{font-style:normal;color:var(--olive)}
+.research p{color:var(--body);max-width:52ch;margin:0 0 18px}
+.dice{display:grid;gap:14px;margin:24px 0}
+.dice div{display:grid;grid-template-columns:150px 1fr 90px;align-items:center;gap:16px;font:13px var(--mono);color:var(--dim)}
+.dice .tr{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.dice .fl{height:100%;width:0;border-radius:3px}
+.dice div:nth-child(1) .fl{background:var(--teal)}.dice div:nth-child(2) .fl{background:var(--olive)}.dice div:nth-child(3) .fl{background:var(--peach)}
+.dice b{font:500 30px/1 var(--display);color:var(--ink);text-align:right;letter-spacing:-.04em}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:12px 18px;border-radius:999px;background:var(--peach);color:var(--on);font:13px var(--mono);transition:transform .25s}
+.pill:hover{transform:scale(1.04)}
+.pill.ghost{background:transparent;border:1px solid var(--b1);color:var(--ink)}
+
+/* 4. about: word-by-word reveal + 3D portrait */
+.about .stick{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:6vw;align-items:center;padding:0 6vw;perspective:1200px}
+.frame{position:relative;width:100%;max-width:min(380px,58vh);justify-self:center;transform-style:preserve-3d;will-change:transform}
+.frame .img{border-radius:16px;overflow:hidden;clip-path:inset(100% 0 0 0 round 16px);will-change:clip-path}
+.frame img{width:100%;aspect-ratio:4/5;object-fit:cover;transform:scale(1.25);will-change:transform}
+.frame .badge{position:absolute;right:-26px;bottom:40px;transform:translateZ(80px);padding:14px 18px;border-radius:12px;background:var(--ink);color:var(--on);font:12px var(--mono);box-shadow:0 20px 40px #0008}
+.frame .badge b{display:block;font:500 22px var(--display)}
+.frame .edge{position:absolute;inset:-14px;border:1px solid var(--b1);border-radius:20px;transform:translateZ(-60px)}
+.words{font:500 clamp(22px,2.3vw,36px)/1.28 var(--display);letter-spacing:-.03em;margin:16px 0 0}
+.words span{color:var(--mute);transition:color .25s}
+.words span.on{color:var(--ink)}
+.words span.on.hl{color:var(--peach)}
+.stats{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:30px}
+.stats div{font:12px var(--mono);color:var(--dim)}
+.stats b{display:block;font:500 40px/1 var(--display);letter-spacing:-.05em;color:var(--ink)}
+
+/* 5. experience tunnel */
+.tunnel .stick{perspective:900px;perspective-origin:50% 50%}
+.tunnel .head{position:absolute;top:96px;left:28px;z-index:3}
+.tunnel h2{margin:8px 0 0;font:500 clamp(34px,4.4vw,64px)/1 var(--display);letter-spacing:-.05em}
+.tunnel h2 em{font-style:normal;color:var(--olive)}
+.world{position:absolute;inset:0;transform-style:preserve-3d}
+.gridwall{position:absolute;left:50%;top:50%;width:3000px;height:3000px;margin:-1500px;transform-style:preserve-3d}
+.gridwall i{position:absolute;inset:0;border:1px solid color-mix(in srgb,var(--teal) 8%,transparent);background-image:linear-gradient(color-mix(in srgb,var(--teal) 6%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--teal) 6%,transparent) 1px,transparent 1px);background-size:120px 120px}
+.node{position:absolute;left:50%;top:50%;width:min(520px,82vw);margin-left:calc(min(520px,82vw) / -2);transform-style:preserve-3d;will-change:transform,opacity}
+.node .card{padding:26px 28px;border-radius:16px;border:1px solid var(--b1);background:linear-gradient(180deg,color-mix(in srgb,var(--s1) 95%,transparent),color-mix(in srgb,var(--s1) 95%,transparent));box-shadow:0 40px 80px #000a;transform:translateY(-50%)}
+.node .when{font:12px var(--mono);color:var(--peach)}
+.node h3{margin:8px 0 4px;font:500 28px/1.1 var(--display);letter-spacing:-.03em}
+.node .org{color:var(--olive);font-size:15px}
+.node ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px;color:var(--body);font-size:14.5px}
+.node li::before{content:'→ ';color:var(--faint)}
+.node .metric{display:inline-block;margin-top:12px;font:500 34px var(--display);letter-spacing:-.04em;color:var(--ink)}
+.node .metric small{font:12px var(--mono);color:var(--dim);margin-left:8px;letter-spacing:0}
+
+/* 7. skills sphere */
+.skills .stick{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;padding:0 6vw;gap:30px}
+.skills h2{margin:14px 0 10px;font:500 clamp(36px,4.6vw,70px)/1 var(--display);letter-spacing:-.05em}
+.skills h2 em{font-style:normal;color:var(--olive)}
+.skills p{color:var(--body);max-width:44ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:18px;font:12px var(--mono);color:var(--dim)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}
+.sphere{position:relative;width:min(620px,48vw);aspect-ratio:1;justify-self:center;cursor:grab;touch-action:pan-y}
+.sphere:active{cursor:grabbing}
+.sphere span{position:absolute;left:50%;top:50%;white-space:nowrap;font:500 15px var(--display);padding:6px 12px;border-radius:999px;border:1px solid var(--b1);background:var(--s1);will-change:transform,opacity;user-select:none}
+.sphere span[data-g="0"]{color:var(--peach);border-color:color-mix(in srgb,var(--peach) 33%,transparent)}
+.sphere span[data-g="1"]{color:var(--teal);border-color:color-mix(in srgb,var(--teal) 33%,transparent)}
+.sphere span[data-g="2"]{color:var(--olive);border-color:color-mix(in srgb,var(--olive) 33%,transparent)}
+.sphere span[data-g="3"]{color:var(--ink)}
+.sphere span[data-g="4"]{color:var(--yellow);border-color:color-mix(in srgb,var(--yellow) 33%,transparent)}
+.sphere .glow{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--teal) 11%,transparent),transparent 70%);pointer-events:none}
+
+/* 8. education cards (horizontal) */
+.ecard{flex:none;width:min(440px,78vw);padding:28px;border-radius:16px;border:1px solid var(--b1);background:linear-gradient(160deg,var(--s1),var(--s1));transform-style:preserve-3d;will-change:transform;box-shadow:0 40px 80px #0009}
+.ecard .y{font:12px var(--mono);color:var(--peach)}
+.ecard h3{margin:14px 0 6px;font:500 30px/1.05 var(--display);letter-spacing:-.04em;transform:translateZ(40px)}
+.ecard .what{color:var(--olive)}
+.ecard .note{margin-top:22px;display:inline-block;font:12px var(--mono);padding:5px 10px;border-radius:999px;border:1px solid var(--b1);color:var(--ok)}
+.ecard.award{background:linear-gradient(160deg,var(--warm),var(--s1));border-color:var(--warmb)}
+.ecard.award .star{font-size:46px;color:var(--peach);line-height:1;transform:translateZ(60px);display:inline-block}
+.ecard.early{width:min(320px,70vw);opacity:.85}
+.ecard.early h3{font-size:22px}
+.timeline-line{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line);z-index:0}
+
+/* 9. off-screen: 3D fan of photos */
+.life .stick{display:grid;place-items:center;perspective:1300px}
+.life .head{position:absolute;top:96px;left:28px;z-index:3}
+.life h2{margin:8px 0 0;font:500 clamp(34px,4.4vw,64px)/1 var(--display);letter-spacing:-.05em}
+.life h2 em{font-style:normal;color:var(--olive)}
+.deck{position:relative;width:min(360px,62vw);aspect-ratio:3/4;transform-style:preserve-3d}
+.polaroid{position:absolute;inset:0;padding:12px 12px 56px;background:var(--ink);border-radius:6px;box-shadow:0 40px 70px #000b;transform-origin:50% 120%;will-change:transform}
+.polaroid img{width:100%;height:100%;object-fit:cover;border-radius:3px}
+.polaroid figcaption{position:absolute;left:14px;right:14px;bottom:12px;color:var(--on);font:500 15px/1.2 var(--display)}
+.polaroid figcaption small{display:block;font:10px var(--mono);color:var(--faint);margin-top:2px}
+.life .note{position:absolute;bottom:40px;left:0;right:0;text-align:center;font:13px var(--mono);color:var(--dim)}
+
+/* 10. contact */
+.contact .stick{display:flex;flex-direction:column;background:radial-gradient(ellipse 60% 50% at 75% 55%,var(--warm),var(--bg) 70%)}
+.cgrid{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:40px;padding:60px 6vw 0}
+.contact h2{margin:14px 0 14px;font:500 clamp(40px,5vw,80px)/.98 var(--display);letter-spacing:-.055em}
+.contact h2 em{font-style:normal;color:var(--olive)}
+.contact .ctext p{color:var(--body);max-width:46ch;margin:0 0 28px}
+.cact{margin:14px 0 26px;display:flex;gap:18px;align-items:center}
+.cstage{perspective:1400px;display:grid;place-items:center;height:min(520px,60vh)}
+.cstack{position:relative;width:min(480px,38vw);aspect-ratio:1.25;transform-style:preserve-3d;will-change:transform}
+.sheet{position:absolute;inset:0;border-radius:18px;border:1px solid var(--b1);background:linear-gradient(160deg,var(--s2),var(--s1));box-shadow:0 50px 90px #000a;transform-style:preserve-3d}
+.sheet.s3{opacity:.35}.sheet.s2{opacity:.6}
+.letter{display:flex;flex-direction:column;padding:22px 24px;gap:12px;background:linear-gradient(160deg,color-mix(in srgb,var(--s2) 92%,var(--peach)),var(--s1));border-color:color-mix(in srgb,var(--peach) 35%,var(--b1))}
+.lt-top{display:flex;align-items:center;gap:6px;font:11px var(--mono);color:var(--dim);padding-bottom:10px;border-bottom:1px solid var(--line)}
+.lt-top i{width:9px;height:9px;border-radius:50%;background:var(--b1)}.lt-top i:first-child{background:var(--accent)}.lt-top span{margin-left:8px}
+.lt-row{display:flex;gap:12px;align-items:baseline;font:12px var(--mono);color:var(--dim);padding-bottom:8px;border-bottom:1px solid var(--line)}
+.lt-row span{width:56px;flex:none}.lt-row b{font:500 15px var(--display);color:var(--ink);letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lt-row em{font-style:normal;color:var(--peach)}
+.caret2{display:inline-block;width:2px;height:1em;vertical-align:-2px;margin-left:2px;background:var(--peach);animation:blink 1s steps(2) infinite}
+.lt-body{display:grid;gap:9px;padding-top:6px}.lt-body i{height:7px;border-radius:4px;background:var(--b1);opacity:.7}
+.lt-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font:11px var(--mono);color:var(--faint)}
+.lt-foot .magnet{transform-style:preserve-3d}
+.lt-foot .magnet{width:108px;height:108px;font-size:15px}
+.cbottom{padding:0 28px 70px}
+.magnet{display:inline-grid;place-items:center;width:170px;height:170px;border-radius:50%;background:var(--peach);color:var(--on);font:500 18px var(--display);text-align:center;line-height:1.2;will-change:transform;transition:background .3s}
+.magnet:hover{background:var(--peachhi)}
+.email{font:500 clamp(20px,2.4vw,34px) var(--display);letter-spacing:-.03em;border-bottom:1px solid var(--b1);padding-bottom:4px}
+.email:hover{color:var(--peach);border-color:var(--peach)}
+.socials{display:flex;gap:18px;font:13px var(--mono);color:var(--dim)}
+.socials a:hover{color:var(--peach)}
+.marquee{margin:0 -28px;border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:16px 0;font:500 clamp(22px,3vw,40px) var(--display);letter-spacing:-.03em;color:var(--faint)}
+.marquee div{display:inline-block;will-change:transform}
+.marquee b{color:var(--ink);font-weight:500}.marquee i{font-style:normal;color:var(--peach);margin:0 24px}
+@keyframes marq{to{transform:translateX(-50%)}}
+.foot{display:flex;justify-content:space-between;margin-top:18px;font:11px var(--mono);color:var(--faint)}
+#copied{font:12px var(--mono);color:var(--ok)}
+
+@media(max-width:860px){
+  .research .stick,.about .stick,.skills .stick{grid-template-columns:1fr;align-content:center;gap:18px;padding:80px 20px 20px}
+  .orbit{width:min(300px,70vw)}
+  .core{inset:30%;font-size:9px;padding:0 6px}.core b{font-size:34px}
+  .research .stick{gap:6px}
+  .research h2,.skills h2{font-size:34px;margin:8px 0 6px}
+  .research p{font-size:14px;margin-bottom:8px}
+  .dice{margin:10px 0}.dice div{grid-template-columns:110px 1fr 64px}.dice b{font-size:22px}
+  .about .stick{align-content:start;padding-top:90px}
+  .frame{width:min(220px,55vw)}.frame .badge{right:-14px;bottom:16px;padding:10px 12px}
+  .words{font-size:21px}
+  .stats b{font-size:28px}
+  .sphere{width:min(380px,90vw)}
+  .sphere span{font-size:12px;padding:4px 9px}
+  .skills .stick{align-content:start;padding-top:90px}
+  .hs .head{top:72px;left:16px;right:16px;flex-direction:column;align-items:flex-start;gap:4px}.hs .count{font-size:24px}
+  .hs h2{font-size:30px}
+  .track{padding:0 14vw;gap:24px;margin-top:150px}
+  .pcard,.pcard.small{width:72vw}.pcard p{font-size:14px}
+  .hbar{left:16px;right:16px}
+  .tunnel .head,.life .head{top:76px;left:16px}
+  .contact{height:auto!important}.contact .stick{position:relative;height:auto;overflow:visible}.cgrid{grid-template-columns:1fr;gap:10px;padding:110px 20px 0;align-content:start}.contact h2{font-size:40px;margin:10px 0}.email{font-size:clamp(15px,4.6vw,22px);overflow-wrap:anywhere}.cstack{transform:rotateX(10deg) rotateY(-10deg)!important}.contact .ctext p{margin-bottom:14px;font-size:15px}.cact{margin:10px 0 14px}.cstage{height:auto;padding:16px 0}.cstack{width:min(330px,84vw)}.letter{padding:14px 16px;gap:8px}.lt-body{display:none}.lt-foot .magnet{width:82px;height:82px;font-size:13px}.cbottom{padding:0 16px 64px}.marquee{margin:0 -16px}.foot{flex-direction:column;gap:4px}
+  .tile{width:170px;height:108px;left:-85px;top:-54px}
+  .herometa{flex-direction:column;align-items:flex-start;gap:12px;left:16px;right:16px}
+  .contact{padding:110px 20px 40px}
+}
+/* Reduced motion: no pinning, everything laid out plainly */
+.rm [data-scene]{height:auto!important}
+.rm .stick{position:relative;height:auto;overflow:visible;padding-block:120px}
+.rm .track{flex-wrap:wrap;transform:none!important}
+.rm .bigword,.rm .after,.rm .hint,.rm .hbar,.rm .gridwall,.rm .stage3d,.rm .orb{display:none}
+.rm .heroname{position:relative}.rm .heroname h1 .ch{transform:none}.rm .herometa{position:relative;left:auto;right:auto;bottom:auto;margin-top:30px}
+.rm .world{position:relative;display:grid;gap:20px;padding:140px 20px 20px}
+.rm .node{position:relative;left:auto;top:auto;margin:0 auto;transform:none!important;opacity:1!important}.rm .node .card{transform:none}
+.rm .frame .img{clip-path:none}.rm .frame img{transform:none}
+.rm .words span{color:var(--ink)}
+.rm .deck{display:grid;gap:20px;aspect-ratio:auto}.rm .polaroid{position:relative;transform:none!important}
+.rm .cgrid{padding-top:0}.rm .cstack{transform:none!important}
+@media(prefers-reduced-motion:reduce){.grain,.marquee div,.caret,.hint i{animation:none}}
+
+/* ---------- azure: the 9-step blue ramp, used as light ---------- */
+:root[data-pal=azure]{--ramp:linear-gradient(90deg,#1877ff,#1b86ff,#1f96ff,#22a6ff,#4ab6ff,#71c6ff,#9cdbff,#c4e8ff,#e6fdff);--glow:0 0 0 1px #22a6ff55,0 10px 40px -8px #1877ffaa}
+[data-pal=azure] .heroname h1 .line:first-child{color:#e6fdff;text-shadow:0 20px 60px #000c,0 0 40px #1877ff55}
+[data-pal=azure] .heroname h1 .line:nth-child(2){-webkit-text-stroke:2px #4ab6ff;filter:drop-shadow(0 0 18px #1877ff88)}
+[data-pal=azure] .heroname h1 .line:nth-child(2) .dot{color:#22a6ff;text-shadow:0 0 30px #22a6ff}
+[data-pal=azure] h2 em .hw>span,[data-pal=azure] h2 em:not(:has(.hw)){background:linear-gradient(100deg,#e6fdff,#9cdbff 30%,#4ab6ff 70%,#1f96ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-pal=azure] .pill:not(.ghost),[data-pal=azure] .magnet{background:linear-gradient(120deg,#1877ff,#22a6ff 50%,#71c6ff);background-size:200% 100%;color:#fff;box-shadow:var(--glow);transition:transform .25s,background-position .5s}
+[data-pal=azure] .pill:not(.ghost):hover,[data-pal=azure] .magnet:hover{background-position:100% 0}
+[data-pal=azure] .pill.ghost{border-color:#1f96ff66;background:#1877ff12}
+[data-pal=azure] .progress,[data-pal=azure] .loader .bar{background:var(--ramp);box-shadow:0 0 14px #22a6ff}
+[data-pal=azure] .tile{border-color:#4ab6ff40;box-shadow:0 30px 60px #000a,0 0 30px -6px #1877ff66}
+[data-pal=azure] .pcard:hover .shot{box-shadow:var(--glow)}
+[data-pal=azure] .scan{background:linear-gradient(90deg,transparent,#1877ff,#9cdbff,#1877ff,transparent)}
+[data-pal=azure] .cur-ring{box-shadow:0 0 18px -4px #22a6ff}
+[data-pal=azure] .label b{background:#1877ff1f}
+[data-pal=azure] .marquee i{color:#4ab6ff;text-shadow:0 0 16px #1877ff}
+[data-pal=azure] .palette{box-shadow:0 0 0 1px #1877ff33,0 12px 40px -12px #1877ff}
+[data-pal=azure] .ring:nth-child(1){--rc:#1877ff}[data-pal=azure] .ring:nth-child(2){--rc:#4ab6ff}[data-pal=azure] .ring:nth-child(3){--rc:#e6fdff}
+[data-pal=azure] .ring{border-color:var(--rc);color:var(--rc);box-shadow:0 0 30px color-mix(in srgb,var(--rc) 25%,transparent) inset,0 0 22px color-mix(in srgb,var(--rc) 35%,transparent)}
+[data-pal=azure] .dice div:nth-child(1){--rc:#1877ff}[data-pal=azure] .dice div:nth-child(2){--rc:#4ab6ff}[data-pal=azure] .dice div:nth-child(3){--rc:#e6fdff}
+[data-pal=azure] .dice .fl{background:var(--rc)!important;box-shadow:0 0 12px color-mix(in srgb,var(--rc) 70%,transparent)}
+[data-pal=azure] .dice div>span:first-child{color:var(--rc)}
+[data-pal=azure] .dice div>span:first-child::before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--rc);margin-right:10px;box-shadow:0 0 8px var(--rc)}
+
+/* ---------- hardware posters ---------- */
+.pcard .shot .ph.poster-wrap{background:none}
+.pcard .shot .ph svg.poster{position:absolute;inset:0;width:100%;height:100%;opacity:1}
+.poster .pe-scan{animation:pescan 3.2s ease-in-out infinite}@keyframes pescan{0%,100%{transform:translateY(0)}50%{transform:translateY(140px)}}
+.poster .pe-rec{animation:blink 1.2s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+.poster .pe-box{animation:boxin 3.2s ease-in-out infinite}.poster .pe-b2{animation-delay:1.6s}@keyframes boxin{0%,20%{opacity:0}30%,85%{opacity:1}100%{opacity:0}}
+.poster .sl-cone{animation:glow 4s ease-in-out infinite;transform-origin:86px 52px}.poster .sl-lamp{animation:glow 4s ease-in-out infinite}@keyframes glow{0%,100%{opacity:.75}50%{opacity:1}}
+.poster .sl-curve{stroke-dasharray:160;stroke-dashoffset:160;animation:draw 4s ease-out infinite}@keyframes draw{60%,100%{stroke-dashoffset:0}}
+.poster .hs-ring{transform-box:fill-box;transform-origin:center;animation:ping2 2.4s ease-out infinite}.poster .hs-d1 .hs-ring{animation-delay:.8s}.poster .hs-d2 .hs-ring{animation-delay:1.6s}@keyframes ping2{0%{transform:scale(1);opacity:.9}100%{transform:scale(3.2);opacity:0}}
+.poster .hs-w1,.poster .hs-w2,.poster .hs-w3{animation:wave 1.8s infinite}.poster .hs-w2{animation-delay:.3s}.poster .hs-w3{animation-delay:.6s}@keyframes wave{0%,100%{opacity:.2}40%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.poster *{animation:none!important;stroke-dashoffset:0!important}}
+
+/* education: scholarships hang below their school on a second lane */
+.slot{position:relative;flex:none;transform-style:preserve-3d;will-change:transform}
+.slot .medal{position:absolute;left:28px;right:28px;top:calc(100% + 34px);display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-radius:12px;background:linear-gradient(160deg,var(--warm),var(--s1));border:1px solid var(--warmb);box-shadow:0 20px 40px #0008}
+.slot .medal::before{content:'';position:absolute;left:50%;top:-35px;height:34px;border-left:1px dashed var(--warmb)}
+.slot .medal::after{content:'';position:absolute;left:calc(50% - 4px);top:-39px;width:8px;height:8px;border-radius:50%;background:var(--peach)}
+.medal .star{font-size:26px;line-height:1;color:var(--peach)}
+.medal .my{font:11px var(--mono);color:var(--peach);letter-spacing:.3px}
+.medal b{display:block;margin:4px 0 2px;font:500 18px/1.15 var(--display);letter-spacing:-.02em;color:var(--ink)}
+.medal p{margin:0;font-size:13px;line-height:1.45;color:var(--body)}
+#etrack{margin-top:-40px}
+[data-pal=azure] .slot .medal{background:linear-gradient(160deg,#0f3f8f,#071731 75%);border-color:#4ab6ff;box-shadow:0 20px 40px #0008,0 0 30px -8px #1877ff}
+[data-pal=azure] .slot .medal::before{border-color:#4ab6ff}[data-pal=azure] .slot .medal::after{background:#e6fdff;box-shadow:0 0 10px #22a6ff}
+[data-pal=azure] .medal .star{color:#e6fdff;text-shadow:0 0 18px #22a6ff}[data-pal=azure] .medal .my{color:#9cdbff}
+@media(max-width:860px){.slot .medal{left:10px;right:10px;padding:10px 12px;top:calc(100% + 24px)}.slot .medal::before{top:-25px;height:24px}.slot .medal::after{top:-29px}.medal p{display:none}.medal b{font-size:16px}#etrack{margin-top:60px}}
+.rm .slot .medal{position:relative;left:0;right:0;top:0;margin-top:30px}.rm #etrack{margin-top:70px}
+
+/* experience: job vs club leadership vs club events look different */
+.node .card{position:relative}
+.node .kind{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:14px;font:11px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--dim)}
+.node .kind .tag{padding:3px 9px;border-radius:999px;border:1px solid var(--b1)}
+.node .jico{position:absolute;top:24px;right:26px;width:30px;height:30px;color:var(--faint)}
+.node.job{width:min(620px,86vw);margin-left:calc(min(620px,86vw) / -2)}
+.card.job{padding:32px 34px;border-color:var(--peach);background:linear-gradient(150deg,color-mix(in srgb,var(--peach) 20%,var(--s1)),var(--s1) 55%);box-shadow:0 40px 80px #000a,0 0 60px -18px var(--peach)}
+.card.job h3{font-size:36px}
+.card.job .kind .tag{background:var(--peach);border-color:var(--peach);color:var(--on);font-weight:600}
+.card.job .live{display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
+.card.job .live i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:ping 2.2s infinite}
+.card.job .jico{color:var(--peach);width:38px;height:38px}
+.card.job li::before{color:var(--peach)}
+.card.club{border-style:dashed;border-color:color-mix(in srgb,var(--teal) 60%,var(--b1));border-left:4px solid var(--teal);background:color-mix(in srgb,var(--s1) 92%,transparent)}
+.card.club .kind .tag{color:var(--teal);border-color:var(--teal)}
+.card.club .jico{color:var(--teal)}
+.node.event{width:min(560px,86vw);margin-left:calc(min(560px,86vw) / -2)}
+.card.event{display:grid;grid-template-columns:1fr 130px;padding:0;overflow:hidden;background:color-mix(in srgb,var(--s1) 94%,transparent);
+  -webkit-mask:radial-gradient(circle 11px at calc(100% - 130px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 11px at calc(100% - 130px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}
+.card.event .tk-main{padding:22px 24px}
+.card.event h3{font-size:24px}
+.card.event .org{color:var(--body);font-size:14px}
+.card.event .kind .tag{border-style:dashed}
+.tk-stub{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:4px;padding:16px 10px;border-left:2px dashed var(--b1);background:color-mix(in srgb,var(--olive) 8%,transparent)}
+.tk-stub b{font:500 34px/1 var(--display);letter-spacing:-.04em;color:var(--olive)}
+.tk-stub small{font:11px/1.3 var(--mono);color:var(--dim)}
+[data-pal=azure] .card.job{background:linear-gradient(150deg,#1251b8,#071731 60%);border-color:#4ab6ff}
+[data-pal=azure] .card.club{border-color:#71c6ff99;border-left-color:#9cdbff}[data-pal=azure] .card.club .kind .tag,[data-pal=azure] .card.club .jico{color:#9cdbff;border-color:#9cdbff}
+[data-pal=azure] .tk-stub{background:#e6fdff0d}[data-pal=azure] .tk-stub b{color:#e6fdff}
+@media(max-width:860px){.card.job{padding:24px 22px}.card.job h3{font-size:28px}.card.event{grid-template-columns:1fr 96px;-webkit-mask:radial-gradient(circle 10px at calc(100% - 96px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 10px at calc(100% - 96px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}.card.event .tk-main{padding:18px}.tk-stub b{font-size:26px}.node .jico{display:none}}
+
+/* "Md." sits as a small prefix at cap height before Jahidul */
+.heroname h1 .line:has(.md){padding-right:.36em}
+.heroname h1 .md{font-size:.2em;line-height:1;letter-spacing:-.02em;vertical-align:top;margin:.5em .22em 0 0;color:var(--peach);text-shadow:none;font-weight:500}
+/* azure: categories differ by lightness AND by fill vs outline, not hue */
+[data-pal=azure] .sphere span[data-g="0"]{background:#1877ff;border-color:#1877ff;color:#fff}
+[data-pal=azure] .sphere span[data-g="1"]{background:var(--s1);border:1.5px solid #4ab6ff;color:#71c6ff}
+[data-pal=azure] .sphere span[data-g="2"]{background:#9cdbff;border-color:#9cdbff;color:#03122b}
+[data-pal=azure] .sphere span[data-g="3"]{background:var(--s1);border:1.5px dashed #e6fdff99;color:#e6fdff}
+[data-pal=azure] .sphere span[data-g="4"]{background:#1877ff33;border-color:#9cdbff80;color:#c4e8ff;font-style:italic}
+[data-pal=azure] .legend i{box-sizing:border-box}
+[data-pal=azure] .legend span:nth-child(1) i{background:#1877ff!important}
+[data-pal=azure] .legend span:nth-child(2) i{background:transparent!important;border:2px solid #4ab6ff}
+[data-pal=azure] .legend span:nth-child(3) i{background:#9cdbff!important}
+[data-pal=azure] .legend span:nth-child(4) i{background:transparent!important;border:1.5px dashed #e6fdff}
+[data-pal=azure] .legend span:nth-child(5) i{background:#1877ff66!important;border:1.5px solid #9cdbff}
+[data-pal=azure] .ecard .y{color:#4ab6ff}
+[data-pal=azure] .ecard .what{color:#c4e8ff}
+[data-pal=azure] .ecard .note{background:#1877ff;border-color:#1877ff;color:#fff}
+[data-pal=azure] .ecard.award{background:linear-gradient(160deg,#0f3f8f,#071731 70%);border-color:#4ab6ff;box-shadow:0 40px 80px #0009,0 0 40px -10px #1877ff}
+[data-pal=azure] .ecard.award .star{color:#e6fdff;text-shadow:0 0 24px #22a6ff}
+[data-pal=azure] .ecard.award .y{color:#9cdbff}
+/* light shafts drifting through the hero, azure only */
+.hero .stick::after{content:'';position:absolute;inset:-20%;z-index:1;pointer-events:none;opacity:0;transition:opacity .6s}
+[data-pal=azure] .hero .stick::after{opacity:1;background:repeating-linear-gradient(105deg,transparent 0 12%,#22a6ff0d 14%,#9cdbff14 15%,transparent 18% 30%);mix-blend-mode:screen;animation:shafts 14s linear infinite alternate}
+@keyframes shafts{to{transform:translateX(12%)}}
+[data-pal=azure] .grain{opacity:.05}
+@media(prefers-reduced-motion:reduce){[data-pal=azure] .hero .stick::after{animation:none}}
+</style>
 </head>
 <body>
-<!-- Shared SVG icon definitions -->
-<svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M5 5h14v14"/></symbol><symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol><symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5-6 7 6 7m8-14 6 7-6 7M14 3l-4 18"/></symbol><symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M12 7h5m-5 10h5"/></symbol><symbol id="i-database" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></symbol><symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></symbol><symbol id="i-terminal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m6 9 3 3-3 3m7 0h5"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m13 2-9 12h7l-1 8 10-13h-8z"/></symbol><symbol id="i-git" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5v10a4 4 0 0 0 8 0V9"/><circle cx="7" cy="4" r="2"/><circle cx="15" cy="7" r="2"/><circle cx="7" cy="17" r="2"/></symbol><symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></symbol><symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6m2 5a5 5 0 0 1 3 5v1"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3v3a4 4 0 0 0 4 4m10-7h4v3a4 4 0 0 1-4 4M12 15v6m-5 0h10"/></symbol><symbol id="i-degree" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m2 9 10-5 10 5-10 5zM6 11v6c3 3 9 3 12 0v-6m4-2v8"/></symbol><symbol id="i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></symbol><symbol id="i-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4"/><rect x="10" y="10" width="4" height="4"/></symbol><symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H5v20h14V7zM14 2v5h5M8 12h8m-8 4h6"/></symbol><symbol id="i-ball" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m6 5 13 13M5 18 18 5M3 9c8-2 8 3 12 12M9 3c-2 8 3 8 12 12"/></symbol><symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 9c0 5-7 12-7 12S5 14 5 9a7 7 0 0 1 14 0z"/><circle cx="12" cy="9" r="2"/></symbol><symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V3H3v13h5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h18M3 12h18M3 17h18"/></symbol><symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M5 19 19 5"/></symbol><symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5z"/></symbol></svg>
-<!-- Accessibility: skip to main content -->
-<a href="#main" class="skip-link">Skip to content</a>
-<!-- Decorative background effects -->
-<canvas id="ambient-canvas" aria-hidden="true"></canvas><div class="ambient-glow" aria-hidden="true"></div><div class="grain" aria-hidden="true"></div>
-<!-- Reading progress indicator -->
-<div class="reading-progress" aria-hidden="true"></div>
-<!-- Header and navbar -->
-<header class="site-header"><div class="header-inner">
-  <a class="brand" href="#home" aria-label="Md. Jahidul Hasan — home"><span class="brand-mark">mjh<span>_</span></span><span class="brand-note">JAHIDUL HASAN<br>DEVELOPER &amp; HUMAN</span></a>
-  <!-- Main navigation links -->
-  <nav id="site-nav" aria-label="Main navigation"><a href="#work" data-chapter-link>Projects</a><a href="#about" data-chapter-link>About</a><a href="#experience" data-chapter-link>Experience</a><a href="#capabilities" data-chapter-link>Skills</a><a href="#journey" data-chapter-link>Education</a><a href="#life" data-chapter-link>Activities</a></nav>
-  <!-- Header actions: contact link and mobile menu -->
-  <div class="header-actions">
-  <a class="header-contact" href="#contact">Get in touch <svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
 
-  <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open navigation"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true" focusable="false"><path class="menu-line menu-line-top" d="M4 12h16"/><path class="menu-line menu-line-middle" d="M4 12h16"/><path class="menu-line menu-line-bottom" d="M4 12h16"/></svg></button>
-  </div>
-</div></header>
-<!-- Chapter navigation follows the page order; original section anchors remain valid. -->
-<aside class="chapter-rail" aria-label="Page chapters"><div class="rail-line"></div><a href="#home" data-chapter-link aria-label="Hello"><span>00</span><b>Hello</b></a><a href="#work" data-chapter-link aria-label="Projects"><span>01</span><b>Projects</b></a><a href="#about" data-chapter-link aria-label="About"><span>02</span><b>About</b></a><a href="#experience" data-chapter-link aria-label="Experience"><span>03</span><b>Experience</b></a><a href="#capabilities" data-chapter-link aria-label="Skills"><span>04</span><b>Skills</b></a><a href="#journey" data-chapter-link aria-label="Education"><span>05</span><b>Education</b></a><a href="#life" data-chapter-link aria-label="Activities"><span>06</span><b>Activities</b></a><a href="#contact" data-chapter-link aria-label="Contact"><span>07</span><b>Contact</b></a><span id="scroll-percent">00%</span></aside>
-<!-- Main content -->
-<main id="main">
-<!-- Hero section -->
-<section class="hero container" id="home" data-chapter aria-labelledby="hero-heading">
-  <div class="hero-topline mono">
-    <span><i class="status-dot" aria-hidden="true"></i> AVAILABLE FOR THE NEXT CHALLENGE</span>
-    <span class="hero-location">DHAKA, BANGLADESH <span aria-hidden="true">/</span> <time id="local-time">UTC +06:00</time></span>
-  </div>
-  <div class="hero-grid">
-    <div class="hero-identity">
-      <p class="hero-intro mono"><span aria-hidden="true"></span> HELLO, I’M</p>
-      <h1 id="hero-heading" aria-label="Md. Jahidul Hasan"><span class="name-line"><span class="name-word">Md. Jahidul</span></span><span class="name-line surname"><span class="name-word">Hasan<span class="name-period">.</span></span></span></h1>
-      <div class="hero-description"><p class="role-line">Backend developer. Full-stack builder.</p><p>Turning complex ideas into useful software, from backend systems to web experiences. Exploring AI/ML for medical imaging.</p></div>
-      <div class="hero-actions">
-        <a href="#work" class="button button-orange magnetic"><span>Explore my work</span><span class="hero-action-icon"><svg class="icon" width="22" height="22" aria-hidden="true"><use href="#i-arrow"></use></svg></span></a>
-        <a href="assets/md_jahidul_hasan_resume.pdf" download class="resume-link"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-down"></use></svg> Download résumé</a>
-      </div>
-    </div>
-    <!-- Native disclosure keeps the interactive workbench compact on phones. -->
-    <details class="system-explorer reveal" open>
-      <summary class="system-heading"><span class="system-heading-copy"><span class="mono">A REQUEST, EXPLAINED</span><strong>Behind the interface.</strong></span><span class="demo-toggle" aria-hidden="true"><svg class="icon" width="20" height="20"><use href="#i-down"></use></svg></span></summary>
-      <div class="system-body">
-      <div class="system-map">
-        <div class="system-grid" aria-hidden="true"></div>
-        <svg class="system-wires" viewBox="0 0 500 300" preserveAspectRatio="none" fill="none" aria-hidden="true"><path class="wire" d="M250 60V106M250 168V196Q250 206 240 206H108Q98 206 98 216V234M250 168V196Q250 206 260 206H392Q402 206 402 216V234"/><path class="flow" data-wire="client" d="M250 60V106"/><path class="flow delay-flow" data-wire="database" d="M250 168V196Q250 206 240 206H108Q98 206 98 216V234"/><path class="flow third-flow" data-wire="service" d="M250 168V196Q250 206 260 206H392Q402 206 402 216V234"/><circle cx="250" cy="206" r="4" fill="currentColor"/></svg>
-        <span class="request-label mono">01 / REQUEST</span><span class="response-label mono">02 / RESOLVE</span>
-        <button class="system-node node-client" data-node="client" aria-pressed="false" type="button" disabled><svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-globe"></use></svg><span><strong>Web client</strong><small>START HERE</small></span><i></i></button>
-        <button class="system-node node-api" data-node="api" aria-pressed="true" type="button" disabled><svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-server"></use></svg><span><strong>Backend API</strong><small>VALIDATE &amp; ROUTE</small></span><i></i></button>
-        <button class="system-node node-database" data-node="database" aria-pressed="false" type="button" disabled><svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-database"></use></svg><span><strong>Database</strong><small>READ &amp; WRITE</small></span></button>
-        <button class="system-node node-service" data-node="service" aria-pressed="false" type="button" disabled><svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-bolt"></use></svg><span><strong>External API</strong><small>ENRICH DATA</small></span></button>
-      </div>
-      <!-- Request simulation controls and console -->
-      <div class="request-controls"><button type="button" id="run-request" class="run-request" disabled><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-bolt"></use></svg><span>Run a request</span></button><span class="mono">GET /api/projects</span></div>
-      <div class="system-console" hidden>
-        <div class="console-top mono"><span><i></i><i></i><i></i> request.trace</span><span id="request-state">READY</span></div>
-        <ol class="request-steps" aria-label="Request stages"><li data-step="client">Client</li><li data-step="api">API</li><li data-step="database">Data</li><li data-step="service">Service</li><li data-step="response">Response</li></ol>
-        <p id="system-log" class="mono">&gt; Select a node, or run the complete request.</p>
-        <p id="system-description">Follow one request from the browser to a finished response. This example runs entirely on this page.</p>
-        <pre class="request-result" hidden role="region" aria-label="Example JSON response"><code id="request-result">// Run a request to see its response.</code></pre>
-        <p id="request-announcement" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
-      </div>
-      <noscript><p class="simulation-note">Enable JavaScript to run the demo. The diagram shows how a client, API, database, and external service can work together.</p></noscript>
-      <p class="simulation-note">A local walkthrough. Sample data, no server calls.</p>
-      </div>
-    </details>
-  </div>
-  <div class="hero-bottom">
-    <div class="hero-facts">
-      <a href="#work" class="hero-fact"><strong>15<svg class="hero-project-arrow" width="20" height="20" aria-hidden="true" focusable="false"><use href="#i-arrow"></use></svg></strong><span>PROJECTS<br>BUILT &amp; EXPLORED</span></a>
-      <div class="hero-fact"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-degree"></use></svg><span>COMPUTER SCIENCE<strong>BRAC University ’26</strong></span></div>
-      <a href="#research" class="hero-fact"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-chip"></use></svg><span>RESEARCH IN<strong>AI &amp; medical imaging</strong></span></a>
-    </div>
-    <a class="scroll-cue mono" href="#work"><span>THE WORK, BELOW</span><span class="scroll-cue-arrow"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-down"></use></svg></span></a>
-  </div>
-</section>
-<!-- End hero section -->
+<div class="loader" id="loader"><div class="count"><span id="lc">0</span>%</div><div class="ln">booting jahid.portfolio · compiling scenes</div><div class="bar" id="lb"></div></div>
+<div class="curtain" id="curtain" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cur" id="cur" aria-hidden="true"></div><div class="cur-ring" id="ring" aria-hidden="true"></div>
+<div class="progress" id="progress"></div>
+<nav class="nav" aria-label="Main"><a class="logo" href="#top" data-go>jahid<span>_</span></a><ul id="navlinks"></ul><a class="cta" href="#contact" data-go>let's talk</a></nav>
+<div class="counter" id="counter">00 / 08</div>
 
-<!-- Work section: selected projects -->
-<section class="section container" id="work" data-chapter>
-  <div class="section-head reveal"><div><p class="eyebrow"><span>01</span> SELECTED BUILDS</p><h2 data-heading-reveal id="projects">Ideas are good.<br> <em>Building is better.</em></h2></div><p class="section-aside">A race dashboard. A journey planner.<br> An entire little universe.<br> <span class="mono">15 PROJECTS. DIFFERENT KINDS OF CURIOSITY.</span></p></div>
-<!-- Flagship project: F1 Pitwall Analytics -->
-<article class="flagship tilt-card reveal" data-scroll-scene="project" data-project-record>
-  <div class="project-eyebrow mono"><span><i class="status-dot"></i> 01 / THE FLAGSHIP</span><span>LIVE + IMPROVING <svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-arrow"></use></svg></span></div>
-  <div class="flagship-layout"><div class="flagship-copy"><div class="project-monogram">F<span>1</span><svg viewBox="0 0 190 35" aria-hidden="true"><path d="M0 30H24L32 14 40 26 55 3 67 30H93L101 19 108 28H136L151 6 161 30H190"/></svg></div><h3>F1 Pitwall<br> Analytics<span class="accent">.</span></h3><p>Every race tells a story.<br> I built a place to explore the data.</p><p class="project-description">Formula 1 standings, historical results, race dashboards, telemetry views, and personal watchlists, powered by Jolpica and OpenF1.</p><div class="tags"><span>Next.js</span><span>Full-Stack</span><span>Analytics</span></div><div class="project-links"><div class="project-primary-actions"><a class="case-study-link" aria-label="Read F1 Pitwall Analytics case study" href="projects/f1-analytics.html">Read case study <span aria-hidden="true"><svg class="icon" width="24" height="24" focusable="false"><use href="#i-arrow"></use></svg></span></a><a class="project-demo-link" href="projects/f1-analytics.html#project-demo" aria-label="Watch the 43-second F1 Pitwall Analytics demo"><span aria-hidden="true"><svg class="icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor" focusable="false"><path d="M6 3v18l15-9z"/></svg></span> Watch demo <span class="mono">0:43</span></a></div><div class="project-secondary-actions"><a href="https://pitwall-analytics.vercel.app/" target="_blank" rel="noopener noreferrer">Open project<svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-arrow"></use></svg></a><a href="https://github.com/iammjh/f1-analytics" target="_blank" rel="noopener noreferrer">Source code<svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div></div></div><div class="flagship-image"><div class="browser-chrome mono"><span>● ● ●</span><span>pitwall-analytics.vercel.app</span><svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-globe"></use></svg></div><img src="assets/f1-pitwall-analytics.webp" alt="F1 Pitwall Analytics website" loading="lazy" width="1913" height="902" decoding="async"><div class="feature-ticker mono"><span><svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-bolt"></use></svg> RACE TELEMETRY</span><span><svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-database"></use></svg> LIVE DASHBOARDS</span><span><svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-code"></use></svg> FULL-STACK</span></div></div></div>
-  <div class="project-telemetry" aria-hidden="true"><span class="mono">FROM TRACK TO INSIGHT</span><svg viewBox="0 0 600 48" fill="none"><path class="telemetry-grid" d="M0 24H600M50 9V39M150 9V39M250 9V39M350 9V39M450 9V39M550 9V39"/><path class="telemetry-trace" d="M0 28H62L76 20L90 32L110 12L132 35L150 24H205L221 16L236 30L253 7L276 37L296 24H360L380 18L396 31L416 11L440 35L458 24H520L539 17L554 28H600" pathLength="100"/><path class="telemetry-flow" d="M0 28H62L76 20L90 32L110 12L132 35L150 24H205L221 16L236 30L253 7L276 37L296 24H360L380 18L396 31L416 11L440 35L458 24H520L539 17L554 28H600" pathLength="100"/></svg></div>
-</article>
-<!-- Featured projects: TripBloom and Singularity-Wars -->
-<div class="selected-pair">
-  <article class="project-tile project-tool project-travel reveal tilt-card" data-project-record>
-    <div class="project-eyebrow mono"><span>02 / FROM DISCOVERY TO DEPARTURE</span><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-globe"></use></svg></div>
-    <div class="travel-window"><div class="travel-browser mono"><span aria-hidden="true">● ● ●</span><span>tripbloom.vercel.app</span><svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-globe"></use></svg></div><img src="assets/tripbloom.webp" alt="TripBloom homepage with tour search and personal and group travel options" loading="lazy" width="1920" height="1080" decoding="async"></div>
-    <div class="tile-copy"><h3>TripBloom</h3><p>A journey with every detail connected. Personal and group bookings, live seat selection, operator workspaces, and an AI travel assistant in one full-stack tour platform.</p><p class="project-context mono">CUSTOMERS · OPERATORS · ADMINISTRATORS</p><div class="tags"><span>React</span><span>Node.js</span><span>MongoDB</span></div><div class="project-links"><div class="project-primary-actions"><a class="case-study-link" aria-label="Read TripBloom case study" href="projects/tripbloom.html">Read case study <span aria-hidden="true"><svg class="icon" width="24" height="24" focusable="false"><use href="#i-arrow"></use></svg></span></a></div><div class="project-secondary-actions"><a href="https://tripbloom.vercel.app/" target="_blank" rel="noopener noreferrer">Open project<svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-arrow"></use></svg></a><a href="https://github.com/iammjh/TripBloom" target="_blank" rel="noopener noreferrer">Source code<svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div></div></div>
-  </article>
-  <article class="project-tile project-game reveal tilt-card" data-project-record><div class="project-eyebrow mono"><span>03 / AFTER HOURS, OUTER SPACE</span><svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-spark"></use></svg></div><div class="game-window"><img src="assets/singularity-wars.webp" alt="Singularity-Wars 3D space combat game" loading="lazy" width="1509" height="797" decoding="async"><span class="game-reticle" aria-hidden="true"></span><span class="mono game-coordinate">X: 03 / Y: 26 / Z: ∞</span></div><div class="tile-copy"><h3>Singularity-Wars</h3><p>A CSE423 space-combat project: my core concept and enhancements build on the original game, combining OpenGL rendering, flight physics, and a complete game loop.</p><div class="tags"><span>Python</span><span>OpenGL</span><span>3D Game</span></div><div class="project-links"><div class="project-primary-actions"><a class="case-study-link" aria-label="Read Singularity-Wars case study" href="projects/singularity-wars.html">Read case study <span aria-hidden="true"><svg class="icon" width="24" height="24" focusable="false"><use href="#i-arrow"></use></svg></span></a></div><div class="project-secondary-actions"><a href="https://github.com/iammjh/Singularity-Wars/releases" target="_blank" rel="noopener noreferrer">Releases<svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-arrow"></use></svg></a><a href="https://github.com/iammjh/Singularity-Wars" target="_blank" rel="noopener noreferrer">Source code<svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div></div></div></article>
-</div>
-<!-- Project archive and category filters -->
-<details class="project-archive reveal" id="project-archive">
-  <summary aria-controls="archive-content">
-    <span class="archive-summary-main">
-      <span class="archive-preview" aria-hidden="true"><img src="assets/sds-chemical-extractor.webp" alt="" width="1917" height="863" loading="lazy" decoding="async"><img src="assets/cars.webp" alt="" width="1919" height="871" loading="lazy" decoding="async"></span>
-      <span class="archive-heading"><span class="archive-eyebrow mono">THE PROJECT SHELF</span><strong>More to explore.</strong><span class="archive-summary-description"><span data-archive-total>12</span> more builds. Hardware, tools, web apps, and experiments.</span></span>
-    </span>
-    <span class="archive-toggle"><span class="archive-when-closed">Browse projects</span><span class="archive-when-open">Close shelf</span><span class="archive-toggle-icon" aria-hidden="true"><svg class="icon" width="20" height="20"><use href="#i-down"></use></svg></span></span>
-  </summary>
-  <div class="archive-content" id="archive-content">
-    <div class="archive-toolbar">
-      <div class="project-filters" role="group" aria-label="Filter other projects">
-        <button type="button" data-project-filter="all" aria-pressed="true" aria-controls="archive-list">All builds <span data-filter-count>12</span></button>
-        <button type="button" data-project-filter="web" aria-pressed="false" aria-controls="archive-list">Web <span data-filter-count>7</span></button>
-        <button type="button" data-project-filter="hardware" aria-pressed="false" aria-controls="archive-list">Hardware <span data-filter-count>3</span></button>
-        <button type="button" data-project-filter="tools" aria-pressed="false" aria-controls="archive-list">Tools <span data-filter-count>6</span></button>
-        <button type="button" data-project-filter="experiments" aria-pressed="false" aria-controls="archive-list">Experiments <span data-filter-count>6</span></button>
+<main id="top">
+  <!-- 1. Hero -->
+  <section class="hero" data-scene="hero" style="height:300vh" aria-label="Introduction">
+    <div class="stick">
+      <div class="orb o1" id="o1"></div><div class="orb o2" id="o2"></div><div class="orb o3" id="o3"></div>
+      <div class="stage3d" id="stage3d"><div class="ring3d" id="ring3d"></div></div>
+      <div class="heroname" id="heroname">
+        <div class="kick"><i></i>AVAILABLE FOR THE NEXT CHALLENGE · DHAKA</div>
+        <h1 id="hero-name" aria-label="Md. Jahidul Hasan"><span class="line"><span class="md">Md.</span>Jahidul</span><span class="line">Hasan<span class="dot">.</span></span></h1>
+        <p class="sub">Backend developer. <b>Full-stack builder.</b> Researching AI for medical imaging.</p>
       </div>
-      <span class="mono" id="project-count" role="status" aria-live="polite" aria-atomic="true">12 projects</span>
+      <div class="herometa"><span>MD. JAHIDUL HASAN · CSE ’26</span><span class="btns"><a class="pill" href="#work" data-go>see the work →</a><a class="pill ghost" href="assets/md_jahidul_hasan_resume.pdf" download>résumé ↓</a></span></div>
+      <div class="after" id="after" aria-hidden="true"><p>Backend.</p><p>Full-stack.</p><p>Curious.</p></div>
+      <div class="hint" id="hint" style="bottom:90px">SCROLL<i></i></div>
     </div>
-    <div class="archive-list" id="archive-list">
-<article class="archive-row" data-project data-project-record data-category="hardware tools"><div class="archive-project-diagram"><svg viewBox="0 0 640 360" role="img" aria-labelledby="exam-diagram-title exam-diagram-desc"><title id="exam-diagram-title">Smart exam monitoring system architecture</title><desc id="exam-diagram-desc">ESP32-CAM image stream is processed by a computer vision module; RFID and microphone inputs connect to ESP32 and alerts.</desc><path class="diagram-wire" d="M170 100h60m210 0h55M170 260h60m210 0h55M320 140v80"/><path class="diagram-wire diagram-wire-accent" d="M410 100h30v160h-30"/><rect class="diagram-node" x="30" y="68" width="140" height="64" rx="8"/><text class="diagram-label" x="100" y="96">ESP32-CAM</text><text class="diagram-detail" x="100" y="116">image stream</text><rect class="diagram-node diagram-node-compute" x="230" y="60" width="220" height="80" rx="8"/><text class="diagram-label" x="340" y="92">COMPUTER VISION</text><text class="diagram-detail" x="340" y="116">YOLOv3 team module</text><rect class="diagram-node" x="495" y="68" width="115" height="64" rx="8"/><text class="diagram-label" x="552" y="96">DETECTION</text><text class="diagram-detail" x="552" y="116">event / record</text><rect class="diagram-node" x="230" y="220" width="180" height="80" rx="8"/><text class="diagram-label" x="320" y="252">ESP32</text><text class="diagram-detail" x="320" y="276">sensor + RFID control</text><rect class="diagram-node" x="30" y="228" width="140" height="64" rx="8"/><text class="diagram-label" x="100" y="256">RFID + MIC</text><text class="diagram-detail" x="100" y="276">input modules</text><rect class="diagram-node diagram-node-output" x="465" y="228" width="145" height="64" rx="8"/><text class="diagram-label" x="537" y="256">LED ALERT</text><text class="diagram-detail" x="537" y="276">POST-triggered</text></svg></div><div class="archive-title"><p class="archive-card-kicker mono"><span>CSE461 / EMBEDDED TEAM PROJECT</span><span>01</span></p><h3>Smart Exam Monitoring System</h3><p>A team system combining camera-based phone detection, microphone noise monitoring, and RFID student authentication.</p><div class="tags"><span>ESP32</span><span>ESP32-CAM</span><span>RFID</span></div><p class="archive-project-contribution"><strong>MY CONTRIBUTION</strong>ESP32 sensor communication, ESP32-CAM connections, RFID setup, and POST-triggered LED control.</p></div><div class="project-links"><span class="archive-meta-label">Team project</span></div></article>
-<article class="archive-row" data-project data-project-record data-category="web tools"><img src="assets/sds-chemical-extractor.webp" alt="SDS Chemical Extractor upload interface" loading="lazy" width="1917" height="863" decoding="async"><div class="archive-title"><p class="archive-card-kicker mono"><span>WEB / TOOLS</span><span>02</span></p><h3>SDS Chemical Extractor</h3><p>A Python tool built for a textile client to extract product names, chemical names, and CAS numbers from safety PDFs into formatted Excel workbooks.</p><div class="tags"><span>Python</span><span>PDF Parser</span><span>Excel Export</span></div></div><div class="project-links"><a class="case-study-link archive-primary-link" aria-label="Read SDS Chemical Extractor case study" href="projects/sds-extractor.html">Read case study <span aria-hidden="true"><svg class="icon" width="24" height="24" focusable="false"><use href="#i-arrow"></use></svg></span></a><a href="https://sds-chemical-extractor.onrender.com/" target="_blank" rel="noopener noreferrer">Open project<svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-arrow"></use></svg></a><a href="https://github.com/iammjh/sds_chemical_extractor" target="_blank" rel="noopener noreferrer">Source code<svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div></article>
-<article class="archive-row" data-project data-project-record data-category="web experiments"><img src="assets/cars.webp" alt="Cars preview" loading="lazy" width="1919" height="871" decoding="async"><div class="archive-title"><p class="archive-card-kicker mono"><span>WEB / EXPERIMENTS</span><span>03</span></p><h3>Cars</h3><p>Interactive car visualizations and smooth WebGL animations — dynamic lighting, responsive renders, and immersive motion design.</p><div class="tags"><span>JavaScript</span><span>WebGL</span><span>Animation</span></div></div><div class="project-links"><a class="archive-primary-link" href="https://iammjh.github.io/cars/" target="_blank" rel="noopener noreferrer">Open project<svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-arrow"></use></svg></a><a href="https://github.com/iammjh/cars" target="_blank" rel="noopener noreferrer">Source code<svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div></article>
-<article class="archive-row" data-project data-project-record data-category="web experiments"><img src="assets/3d-particles.webp" alt="3D Particles preview" loading="lazy" width="2752" height="1536" decoding="async"><div class="archive-title"><p class="archive-card-kicker mono"><span>WEB / EXPERIMENTS</span><span>04</span></p><h3>3D Particles</h3><p>Interactive 3D particle effects with real-time mouse interaction, depth simulation, and live WebGL rendering directly in the browser.</p><div class="tags"><span>JavaScript</span><span>WebGL</span><span>Canvas</span></div></div><div class="project-links"><a class="archive-primary-link" href="https://iammjh.github.io/3d-particles/" target="_blank" rel="noopener noreferrer">Open project<svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-arrow"></use></svg></a><a href="https://github.com/iammjh/3d-particles" target="_blank" rel="noopener noreferrer">Source code<svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div></article>
-<article class="archive-row" data-project data-project-record data-category="hardware experiments"><div class="archive-project-diagram"><svg viewBox="0 0 640 360" role="img" aria-labelledby="light-diagram-title light-diagram-desc"><title id="light-diagram-title">Automatic street light analog circuit</title><desc id="light-diagram-desc">An LDR senses ambient light, an RC timing network stabilizes the signal, a C828 transistor switches the LED output.</desc><path class="diagram-wire" d="M145 180h70m90 0h45m85 0h65"/><path class="diagram-wire diagram-wire-accent" d="M185 180h30m90 0h45m85 0h0"/><circle class="diagram-node" cx="105" cy="180" r="40"/><path class="diagram-wire" d="m80 155 50 50m-50 0 50-50"/><path class="diagram-wire diagram-wire-accent" d="m74 140-16-16m30 7-14-19"/><text class="diagram-label" x="105" y="244">LDR</text><rect class="diagram-node" x="215" y="136" width="90" height="88" rx="8"/><text class="diagram-label" x="260" y="174">R + C</text><text class="diagram-detail" x="260" y="198">RC DELAY</text><path class="diagram-wire" d="m350 140 48 40-48 40z"/><path class="diagram-wire" d="M398 180h18m-30 18 14 14"/><text class="diagram-label" x="374" y="250">C828</text><path class="diagram-wire" d="M485 180v-35m0 0 17-17m-17 17-17-17m17 52v35"/><circle class="diagram-node-output" cx="485" cy="180" r="7"/><path class="diagram-wire diagram-wire-accent" d="m506 125 13-13m-4 25 13-13"/><text class="diagram-label" x="485" y="250">LED</text><text class="diagram-detail" x="320" y="310">AMBIENT LIGHT → STABLE SWITCHING</text></svg></div><div class="archive-title"><p class="archive-card-kicker mono"><span>CSE350 / ANALOG CIRCUIT</span><span>05</span></p><h3>Automatic Street Light</h3><p>An LDR-controlled LED circuit uses an RC delay to avoid flicker during brief changes in ambient light.</p><div class="tags"><span>LDR</span><span>RC timing</span><span>C828</span><span>Proteus</span></div><p class="archive-project-contribution"><strong>REPORT RESULT</strong>Proteus simulation described approximate response delays of 1.5 s and 3.35 s.</p></div><div class="project-links"><span class="archive-meta-label">Circuit design / simulation</span></div></article>
-<article class="archive-row" data-project data-project-record data-category="experiments"><img src="assets/tic-tac-toe.webp" alt="Tic-Tac-Toe AI preview" loading="lazy" width="932" height="534" decoding="async"><div class="archive-title"><p class="archive-card-kicker mono"><span>EXPERIMENTS</span><span>06</span></p><h3>Tic-Tac-Toe AI</h3><p>AI-powered Tic-Tac-Toe with an unbeatable Minimax algorithm opponent. Smooth Pygame GUI with difficulty scaling and win detection.</p><div class="tags"><span>Python</span><span>Pygame</span><span>Minimax AI</span></div></div><div class="project-links"><a class="archive-primary-link" href="https://github.com/iammjh/Tic-Tac-Toe" target="_blank" rel="noopener noreferrer">Source code<svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div></article>
-<article class="archive-row" data-project data-project-record data-category="web tools"><img src="assets/weather.webp" alt="Weather Forecast preview" loading="lazy" width="1483" height="833" decoding="async"><div class="archive-title"><p class="archive-card-kicker mono"><span>WEB / TOOLS</span><span>07</span></p><h3>Weather Forecast</h3><p>Real-time weather app using a live weather API — location detection, dynamic UI themes based on weather conditions, and a 5-day forecast.</p><div class="tags"><span>JavaScript</span><span>REST API</span><span>Geolocation</span></div></div><div class="project-links"><a class="archive-primary-link" href="https://iammjh.github.io/Weather-Forecast" target="_blank" rel="noopener noreferrer">Open project<svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-arrow"></use></svg></a><a href="https://github.com/iammjh/Weather-Forecast" target="_blank" rel="noopener noreferrer">Source code<svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div></article>
-<article class="archive-row" data-project data-project-record data-category="web experiments"><img src="assets/snake.webp" alt="Snake Game preview" loading="lazy" width="1898" height="1063" decoding="async"><div class="archive-title"><p class="archive-card-kicker mono"><span>WEB / EXPERIMENTS</span><span>08</span></p><h3>Snake Game</h3><p>Classic snake on HTML5 Canvas — responsive keyboard controls, increasing difficulty levels, and persistent highscore saving via LocalStorage.</p><div class="tags"><span>JavaScript</span><span>HTML5 Canvas</span><span>Game</span></div></div><div class="project-links"><a class="archive-primary-link" href="https://iammjh.github.io/Snake-Game" target="_blank" rel="noopener noreferrer">Open project<svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-arrow"></use></svg></a><a href="https://github.com/iammjh/Snake-Game" target="_blank" rel="noopener noreferrer">Source code<svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div></article>
-<article class="archive-row" data-project data-project-record data-category="hardware tools"><div class="archive-project-diagram"><svg viewBox="0 0 640 360" role="img" aria-labelledby="hostel-diagram-title hostel-diagram-desc"><title id="hostel-diagram-title">Smart hostel room safety and energy system architecture</title><desc id="hostel-diagram-desc">Room occupancy, light, gas, rain, and RFID inputs feed a microcontroller that coordinates lighting, door and window servos, and user alerts.</desc><path class="diagram-wire" d="M180 94h60m180 0h52M180 180h60m180 0h52M180 266h60m180 0h52"/><path class="diagram-wire diagram-wire-accent" d="M420 94h24v172h-24"/><path class="diagram-wire" d="M340 136v88"/><rect class="diagram-node" x="25" y="62" width="155" height="64" rx="8"/><text class="diagram-label" x="102" y="90">PIR + LDR</text><text class="diagram-detail" x="102" y="110">occupancy / light</text><rect class="diagram-node" x="25" y="148" width="155" height="64" rx="8"/><text class="diagram-label" x="102" y="176">MQ-2 + RAIN</text><text class="diagram-detail" x="102" y="196">hazard / weather</text><rect class="diagram-node" x="25" y="234" width="155" height="64" rx="8"/><text class="diagram-label" x="102" y="262">RFID</text><text class="diagram-detail" x="102" y="282">room access</text><rect class="diagram-node diagram-node-compute" x="240" y="136" width="180" height="88" rx="8"/><text class="diagram-label" x="330" y="174">MICROCONTROLLER</text><text class="diagram-detail" x="330" y="198">sensor decisions</text><rect class="diagram-node" x="472" y="62" width="145" height="64" rx="8"/><text class="diagram-label" x="544" y="90">LIGHTS</text><text class="diagram-detail" x="544" y="110">energy control</text><rect class="diagram-node" x="472" y="148" width="145" height="64" rx="8"/><text class="diagram-label" x="544" y="176">SERVOS</text><text class="diagram-detail" x="544" y="196">door / windows</text><rect class="diagram-node diagram-node-output" x="472" y="234" width="145" height="64" rx="8"/><text class="diagram-label" x="544" y="262">GSM + BT</text><text class="diagram-detail" x="544" y="282">buzzer / alerts</text></svg></div><div class="archive-title"><p class="archive-card-kicker mono"><span>CSE360 / EMBEDDED SYSTEMS</span><span>09</span></p><h3>Smart Hostel Room Safety &amp; Energy Management</h3><p>Designed a microcontroller-based room system connecting occupancy and hazard sensing, access control, automated room functions, and local alerts.</p><div class="tags"><span>Microcontrollers</span><span>RFID</span><span>GSM / Bluetooth</span><span>Automation</span></div><p class="archive-project-contribution"><strong>DESIGN FOCUS</strong>Bringing sensing, energy decisions, access, and emergency response together in one room-level architecture.</p></div><div class="project-links"><span class="archive-meta-label">System design</span></div></article>
-<article class="archive-row" data-project data-project-record data-category="web"><img src="assets/banijjo.webp" alt="banijjo preview" loading="lazy" width="1897" height="865" decoding="async"><div class="archive-title"><p class="archive-card-kicker mono"><span>WEB</span><span>10</span></p><h3>banijjo</h3><p>Trading-style web app with product listings, dynamic bidding functionality, and a responsive storefront — deployed on Vercel.</p><div class="tags"><span>JavaScript</span><span>Vercel</span><span>E-commerce</span></div></div><div class="project-links"><a class="archive-primary-link" href="https://banijjo471.vercel.app" target="_blank" rel="noopener noreferrer">Open project<svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-arrow"></use></svg></a><a href="https://github.com/iammjh/banijjo" target="_blank" rel="noopener noreferrer">Source code<svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div></article>
-<article class="archive-row" data-project data-project-record data-category="web tools"><img src="assets/pcb.webp" alt="PCB Website preview" loading="lazy" width="752" height="564" decoding="async"><div class="archive-title"><p class="archive-card-kicker mono"><span>WEB / TOOLS</span><span>11</span></p><h3>PCB Website</h3><p>PHP-powered company website with server-side rendering, dynamic content management, form handling, and MySQL database integration.</p><div class="tags"><span>PHP</span><span>MySQL</span><span>Server-side</span></div></div><div class="project-links"><a class="archive-primary-link" href="https://github.com/iammjh/PCB-WEBSITE" target="_blank" rel="noopener noreferrer">Source code<svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div></article>
-<article class="archive-row" data-project data-project-record data-category="tools experiments"><img src="assets/atm.webp" alt="ATM Machine preview" loading="lazy" width="800" height="552" decoding="async"><div class="archive-title"><p class="archive-card-kicker mono"><span>TOOLS / EXPERIMENTS</span><span>12</span></p><h3>ATM Machine</h3><p>Full ATM simulation in x86 Assembly — PIN verification, balance inquiry, deposits, and withdrawals handled at the hardware instruction level.</p><div class="tags"><span>Assembly</span><span>x86</span><span>Low-level</span></div></div><div class="project-links"><a class="archive-primary-link" href="https://github.com/iammjh/ATM-Machine" target="_blank" rel="noopener noreferrer">Source code<svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div></article>
+  </section>
+
+  <!-- 2. Projects: horizontal -->
+  <section class="hs" id="work" data-scene="hwork" aria-label="Projects">
+    <div class="stick">
+      <div class="bigword" id="bw1">SELECTED WORK</div>
+      <div class="head"><div><div class="label"><b>01</b> selected work</div><h2>Ideas are good. <em>Building is better.</em></h2></div><div class="count"><b id="pc">01</b>/<span id="pt"></span></div></div>
+      <div class="track" id="ptrack"></div>
+      <div class="hbar"><i id="pbar"></i><span>scroll ↓ to move →</span></div>
     </div>
-    <div class="archive-footer" id="archive-controls" hidden>
-      <div class="archive-load"><p class="mono" id="archive-progress"></p><button type="button" id="archive-more" aria-controls="archive-list"><span>Show 4 more</span><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-down"></use></svg></button></div>
-      <button type="button" id="archive-close">Close shelf <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-down"></use></svg></button>
-    </div>
-  </div>
-</details>
-<!-- Research: undergraduate thesis, résumé details, and abstract summary -->
-<section class="research-section" id="research" aria-labelledby="research-title">
-  <div class="research-heading reveal">
-    <p class="eyebrow">RESEARCH / UNDERGRADUATE THESIS</p>
-    <h3 id="research-title">Brain tumor segmentation.<br><em>Even with missing MRI inputs.</em></h3>
-  </div>
-  <article class="research-study reveal" aria-labelledby="research-title">
-    <header class="research-study-header"><a class="research-model-name" href="https://hdl.handle.net/10361/29831" target="_blank" rel="noopener noreferrer" aria-label="View the MIM-HeMIS thesis repository">MIM-HeMIS<svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-arrow"></use></svg></a><span class="mono">FIRST AUTHOR · BRAC UNIVERSITY · 2026</span></header>
-    <div class="research-overview">
-      <div class="research-story">
-        <div class="research-story-block"><p class="research-label mono">01 / THE PROBLEM</p><p>Can one model identify brain tumor regions when some MRI modalities are missing?</p></div>
-        <div class="research-story-block"><p class="research-label mono">02 / MY CONTRIBUTION</p><p>I coordinated our five-person team and designed a framework that combines the scans available, rather than requiring every MRI modality.</p></div>
-        <p class="research-authorship">Dept. of CSE, BRAC University<br>Supervisor: <strong>Md. Sabbir Ahmed</strong></p>
+  </section>
+
+  <!-- 3. Research -->
+  <section class="research" id="research" data-scene="research" style="height:240vh" aria-label="Research">
+    <div class="stick">
+      <div class="orbit"><div class="rig" id="rig"><div class="ring"><i></i></div><div class="ring"><i></i></div><div class="ring"><i></i></div></div><div class="scan" aria-hidden="true"></div><div class="core"><b id="combo">0</b>MRI input<br>combinations</div></div>
+      <div>
+        <div class="label"><b>02</b> research · undergraduate thesis</div>
+        <h2>Brain tumor segmentation. <em>Even with missing MRI inputs.</em></h2>
+        <p id="r-text"></p>
+        <div class="dice" id="dice"></div>
+        <a class="pill" id="r-link" href="#">read the thesis ↗</a>
       </div>
-      <figure class="research-workflow" aria-labelledby="research-workflow-caption">
-        <p class="workflow-heading mono">THE IDEA, AT A GLANCE</p>
-        <div class="workflow-flow">
-          <div class="workflow-stage"><div class="workflow-inputs" aria-hidden="true"><span></span><span></span><span></span><span class="workflow-missing">−</span></div><strong>Available MRI</strong><span>Some inputs missing</span></div>
-          <svg class="workflow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
-          <div class="workflow-stage workflow-model"><svg class="icon" width="32" height="32" aria-hidden="true"><use href="#i-chip"></use></svg><strong>MIM-HeMIS</strong><span>Fuse what is available</span></div>
-          <svg class="workflow-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 12h17m-6-6 6 6-6 6"/></svg>
-          <div class="workflow-stage"><div class="workflow-output" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div><strong>Segmentation</strong><span>Brain tumor regions</span></div>
+    </div>
+  </section>
+
+  <!-- 4. About -->
+  <section class="about" id="about" data-scene="about" style="height:260vh" aria-label="About">
+    <div class="stick">
+      <div class="frame" id="frame"><div class="edge"></div><div class="img" id="fimg"><img id="portrait" alt=""></div><div class="badge">@iammjh<b>CSE ’26</b></div></div>
+      <div><div class="label"><b>03</b> a little context</div><p class="words" id="words"></p><div class="stats" id="stats"></div></div>
+    </div>
+  </section>
+
+  <!-- 5. Experience: fly through -->
+  <section class="tunnel" id="experience" data-scene="tunnel" style="height:420vh" aria-label="Experience">
+    <div class="stick">
+      <div class="head"><div class="label"><b>04</b> experience &amp; community</div><h2>Clear ideas. <em>Useful work.</em></h2></div>
+      <canvas class="warp" id="warp" aria-hidden="true"></canvas><div class="world" id="world"><div class="gridwall" id="gridwall"></div></div>
+    </div>
+  </section>
+
+  <!-- 6. Skills sphere -->
+  <section class="skills" id="skills" data-scene="skills" style="height:200vh" aria-label="Skills">
+    <div class="stick">
+      <div><div class="label"><b>05</b> skills &amp; tools</div><h2>Good tools. <em>Better possibilities.</em></h2><p>Drag the sphere. The stack changes; the urge to figure it out doesn't.</p><div class="legend" id="legend"></div></div>
+      <div class="sphere" id="sphere" role="img" aria-label="Skills and tools"><div class="glow"></div></div>
+    </div>
+  </section>
+
+  <!-- 7. Education: horizontal -->
+  <section class="hs" id="education" data-scene="hedu" aria-label="Education">
+    <div class="stick">
+      <div class="bigword" id="bw2">EDUCATION</div>
+      <div class="head"><div><div class="label"><b>06</b> education &amp; recognition</div><h2>Learning is <em>a continuous line.</em></h2></div><div class="count"><b>2006</b>—2026</div></div>
+      <div class="timeline-line"></div>
+      <div class="track" id="etrack"></div>
+      <div class="hbar"><i id="ebar"></i><span>scroll ↓ to move →</span></div>
+    </div>
+  </section>
+
+  <!-- 8. Off-screen -->
+  <section class="life" id="life" data-scene="life" style="height:220vh" aria-label="Off the screen">
+    <div class="stick">
+      <div class="head"><div class="label"><b>07</b> off the screen</div><h2>Building with <em>people, too.</em></h2></div>
+      <div class="deck" id="deck"></div>
+      <div class="note">House champions · podiums in long jump · 18th Convocation</div>
+    </div>
+  </section>
+
+  <!-- 9. Contact -->
+  <section class="contact" id="contact" data-scene="contact" style="height:170vh" aria-label="Contact">
+    <div class="stick">
+      <div class="cgrid">
+        <div class="ctext">
+          <div class="label"><b>08</b> get in touch · open to work</div>
+          <h2>Let’s build <em>something useful.</em></h2>
+          <p>Open to backend and full-stack work, and to research collaborations. Based in Dhaka — the inbox is the fastest way to reach me.</p>
+          <a class="email" id="email" href="#"></a>
+          <div class="cact"><button class="pill ghost" id="copy">copy email</button><span id="copied" role="status"></span></div>
+          <div class="socials" id="socials"></div>
         </div>
-        <figcaption id="research-workflow-caption">Conceptual workflow</figcaption>
-        <div class="workflow-coverage"><strong>15</strong><span>Non-empty MRI input combinations.<br>One model to handle them.</span></div>
-      </figure>
-    </div>
-    <section class="research-results" aria-labelledby="research-results-heading">
-      <div class="research-results-heading"><p class="research-label mono" id="research-results-heading">03 / THE RESULTS</p><p>Dice scores on BraTS 2021, with all four MRI modalities available.</p></div>
-      <dl>
-        <div><dt>Whole tumor</dt><dd><strong>90.2<span>%</span></strong></dd></div>
-        <div><dt>Tumor core</dt><dd><strong>85.9<span>%</span></strong></dd></div>
-        <div><dt>Enhancing tumor</dt><dd><strong>79.1<span>%</span></strong></dd></div>
-      </dl>
-    </section>
-    <details class="research-details">
-      <summary><span>Inside the research<span class="research-disclosure-note">Full title, methodology &amp; keywords</span></span><svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-down"></use></svg></summary>
-      <div class="research-abstract">
-        <p class="research-full-title"><span class="research-label mono">FULL THESIS TITLE</span><strong>MIM-HeMIS: Self-Supervised Masked Image Modeling with Heterogeneous Modality Fusion for Brain Tumor Segmentation under Missing MRI Modalities</strong></p>
-
-          <p>MIM-HeMIS combines self-supervised masked image modeling with a hybrid CNN–Transformer architecture and HeMIS statistical abstraction for brain tumor segmentation when MRI modalities are missing. Pretrained on BraTS 2021 and fine-tuned for four-class segmentation, one model handles all 15 non-empty combinations of four MRI modalities.</p>
-          <p>Evaluation on BraTS 2021 achieved Dice scores of 90.2% for Whole Tumor, 85.9% for Tumor Core, and 79.1% for Enhancing Tumor with all four modalities available. When modalities are missing, HeMIS variance captures feature disagreement across available inputs, offering information about potentially less reliable predictions. This variance has not been calibrated as a clinical confidence score.</p>
-          <h4>Keywords</h4>
-          <ul class="research-keywords">
-            <li><a href="https://dspace.bracu.ac.bd/search?f.subject=Image%20modeling,equals" target="_blank" rel="noopener noreferrer">Image modeling</a></li>
-            <li><a href="https://dspace.bracu.ac.bd/search?f.subject=Magnetic%20resonance%20imaging,equals" target="_blank" rel="noopener noreferrer">Magnetic resonance imaging</a></li>
-            <li><a href="https://dspace.bracu.ac.bd/search?f.subject=HeMIS,equals" target="_blank" rel="noopener noreferrer">HeMIS</a></li>
-            <li><a href="https://dspace.bracu.ac.bd/search?f.subject=CNN-Transformer%20hybrid,equals" target="_blank" rel="noopener noreferrer">CNN-Transformer hybrid</a></li>
-            <li><a href="https://dspace.bracu.ac.bd/search?f.subject=Deep%20learning,equals" target="_blank" rel="noopener noreferrer">Deep learning</a></li>
-            <li><a href="https://dspace.bracu.ac.bd/search?f.subject=Machine%20learning,equals" target="_blank" rel="noopener noreferrer">Machine learning</a></li>
-            <li><a href="https://dspace.bracu.ac.bd/search?f.subject=Vision%20transformers,equals" target="_blank" rel="noopener noreferrer">Vision transformers</a></li>
-            <li><a href="https://dspace.bracu.ac.bd/search?f.subject=BraTS%202021,equals" target="_blank" rel="noopener noreferrer">BraTS 2021</a></li>
-            <li><a href="https://dspace.bracu.ac.bd/search?f.subject=Multimodal%20MRI,equals" target="_blank" rel="noopener noreferrer">Multimodal MRI</a></li>
-            <li><a href="https://dspace.bracu.ac.bd/search?f.subject=Medical%20image%20analysis,equals" target="_blank" rel="noopener noreferrer">Medical image analysis</a></li>
-            <li><a href="https://dspace.bracu.ac.bd/search?f.subject=HeMIS%20variance%20analysis,equals" target="_blank" rel="noopener noreferrer">HeMIS variance analysis</a></li>
-            <li><a href="https://dspace.bracu.ac.bd/search?f.subject=3D%20segmentation,equals" target="_blank" rel="noopener noreferrer">3D segmentation</a></li>
-          </ul>
-
-        <p>Thesis approved by BRAC University and archived in its institutional repository. Journal manuscript in preparation for submission to an IEEE journal.</p>
-      </div>
-    </details>
-    <footer class="research-study-footer"><p class="research-status"><span class="mono">APPROVED &amp; ARCHIVED</span>Undergraduate thesis · Journal manuscript in preparation.</p><a class="research-link" href="https://hdl.handle.net/10361/29831" target="_blank" rel="noopener noreferrer" aria-label="Read the MIM-HeMIS thesis in the BRAC University repository">Read the thesis <svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-arrow"></use></svg></a></footer>
-  </article>
-</section>
-</section>
-<!-- End work section -->
-
-<!-- About section -->
-<section class="about-section section" id="about" data-chapter><div class="container about-layout">
-  <!-- Portrait and location -->
-  <div class="about-portrait reveal"><div class="portrait-frame"><img src="assets/Mohammad_Jahid.webp" alt="Md. Jahidul Hasan" loading="lazy" width="1123" height="1401" decoding="async"><div class="portrait-grid" aria-hidden="true"></div><span class="portrait-corner corner-one"></span><span class="portrait-corner corner-two"></span><span class="portrait-corner corner-three"></span><span class="portrait-corner corner-four"></span></div><div class="portrait-caption mono"><span><svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-pin"></use></svg> DHAKA, BANGLADESH</span><span>EST. CURIOUS</span></div><div class="portrait-label mono"><i class="status-dot"></i> THE HUMAN BEHIND THE HANDLE<br> <strong>@iammjh</strong></div>
-    <figure class="about-convocation">
-      <a class="photo-trigger" href="assets/graduation.webp" data-photo="assets/graduation.webp" data-caption="Md. Jahidul Hasan — BRAC University’s 18th Convocation" data-photo-title="18th Convocation" data-photo-meta="BRAC University · Class of 2026" aria-label="Enlarge convocation photo">
-        <img src="assets/graduation.webp" alt="Md. Jahidul Hasan at BRAC University’s 18th Convocation" width="1086" height="1448" loading="lazy" decoding="async">
-      </a>
-      <figcaption class="mono">18TH CONVOCATION</figcaption>
-    </figure>
-</div>
-  <!-- Biography and background -->
-  <div class="about-copy"><p class="eyebrow reveal"><span>02</span> A LITTLE CONTEXT</p><h2 data-heading-reveal class="reveal">Engineering mind.<br> <em>People person.</em></h2><p class="about-lead reveal">I'm Jahid. I like understanding how things work—and making them work better.</p><div class="about-body reveal"><p>I graduated in Computer Science from <strong>BRAC University, Class of 2026</strong>, under the Department of Computer Science & Engineering. My focus is backend development: structured systems that can grow with the product.</p><p>Some of that curiosity reaches beyond the screen: in university projects, I integrated ESP32-based sensor and RFID workflows, connected camera hardware, and explored analog circuits. Alongside my work in <a href="#experience">content and communications at Markapture Limited</a>, I'm building <a href="#work">F1 Pitwall Analytics</a> and <a href="#research">exploring AI/ML through research</a>. Before that, I helped run a 1,400+ member tech community. Building software and bringing people together have a lot in common: both need clarity, care, and good communication.</p></div><div class="about-signoff reveal"><span class="signature">Jahid.</span><span class="mono">A LITTLE LOGIC.<br>A LOT OF CURIOSITY.</span></div></div>
-</div>
-<!-- Project, event, leadership, and community statistics -->
-<div class="container impact-strip"><div class="reveal"><strong><span data-count="15">15</span><span class="accent">/</span></strong><span>PROJECTS BUILT &amp; EXPLORED</span></div><div class="reveal"><strong><span data-count="40">40</span><span class="accent">/</span></strong><span>EVENTS MANAGED</span></div><div class="reveal"><strong><span data-count="7">7</span><span class="accent">/</span></strong><span>DEPARTMENTS LED</span></div><div class="reveal"><strong><span data-count="1400">1,400</span><span class="accent">+</span></strong><span>COMMUNITY MEMBERS</span></div></div></section>
-<!-- End about section -->
-
-<!-- Professional experience: current role from the résumé -->
-<section class="experience-section section container" id="experience" data-chapter aria-labelledby="experience-heading">
-  <div class="section-head reveal"><div><p class="eyebrow"><span>03</span> PROFESSIONAL EXPERIENCE</p><h2 data-heading-reveal id="experience-heading">Clear ideas.<br><em>Useful work.</em></h2></div><p class="section-aside">Content, communication, and website QA.<br> An engineering perspective on the work.</p></div>
-  <article class="experience-role reveal" aria-labelledby="experience-role-title">
-    <div class="experience-overview">
-      <p class="experience-status mono"><i class="status-dot" aria-hidden="true"></i> CURRENT ROLE</p>
-      <h3 id="experience-role-title">Digital Content &amp; Communications Executive</h3>
-      <p class="experience-company">Markapture Limited</p>
-      <dl class="experience-meta"><div><dt>Period</dt><dd>2026 — Present</dd></div><div><dt>Company location</dt><dd>Waltham, UK</dd></div></dl>
-    </div>
-    <div class="experience-work">
-      <p class="experience-selected mono">SELECTED CONTRIBUTIONS</p>
-      <ol class="experience-responsibilities">
-        <li><div><h4>Long-form content</h4><p>Research and write lead-generation content, including a full-length, client-facing eBook for SkillBridge Consultants.</p></div></li>
-        <li><div><h4>Website quality checks</h4><p>Test the organization’s website for bugs and responsive layout issues across desktop and mobile devices.</p></div></li>
-        <li><div><h4>Technical communication</h4><p>Translate technical specifications and product features into clear communications for non-technical audiences.</p></div></li>
-      </ol>
-      <details class="experience-details">
-        <summary>More responsibilities <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-down"></use></svg></summary>
-        <div class="experience-additional">
-          <div><h4>Content strategy &amp; brand voice</h4><p>Develop and own the content strategy and brand voice across Facebook and Instagram.</p></div>
-          <div><h4>Analytics &amp; outreach</h4><p>Track content metrics across social channels, manage lead email outreach workflows, and use the findings to guide content strategy.</p></div>
-        </div>
-      </details>
-    </div>
-  </article>
-</section>
-<!-- End professional experience -->
-
-<!-- Toolkit section: skills and technologies -->
-<section class="section container" id="capabilities" data-chapter><div class="section-head reveal"><div><p class="eyebrow"><span>04</span> SKILLS &amp; TOOLS</p><h2 data-heading-reveal>Good tools.<br> <em>Better possibilities.</em></h2></div><p class="section-aside">The stack changes.<br> The urge to figure it out doesn't.</p></div><div class="capability-grid">
-<article class="capability reveal"><div class="capability-top"><span class="capability-icon"><svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-server"></use></svg></span><svg class="capability-visual capability-system" viewBox="0 0 120 42" fill="none" aria-hidden="true"><path class="mini-track" d="M14 21H106"/><rect x="5" y="12" width="18" height="18" rx="2"/><rect x="51" y="12" width="18" height="18" rx="2"/><rect x="97" y="12" width="18" height="18" rx="2"/><circle class="mini-packet" cx="14" cy="21" r="3"/></svg><span class="mono">/01</span></div><h3>Backend & systems</h3><p>The part you don’t see. The part that makes everything work.</p><div class="tags"><span>Python</span><span>JavaScript</span><span>FastAPI</span><span>PHP</span><span>Assembly</span></div><div class="capability-bottom"><span class="mono">GET /ideas → useful software</span><span class="capability-signal" aria-hidden="true"></span></div></article><article class="capability reveal"><div class="capability-top"><span class="capability-icon"><svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-code"></use></svg></span><svg class="capability-visual capability-interface" viewBox="0 0 120 42" fill="none" aria-hidden="true"><rect x="16" y="5" width="88" height="33" rx="3"/><path class="mini-track" d="M16 14H104M26 10H28M33 10H35M40 10H42"/><rect class="mini-panel" x="23" y="20" width="20" height="12" rx="1"/><path class="mini-track" d="M51 22H96M51 29H83"/></svg><span class="mono">/02</span></div><h3>Interfaces & experiences</h3><p>Making complex things feel simple on the other side of the screen.</p><div class="tags"><span>JavaScript</span><span>React</span><span>Next.js</span><span>HTML5</span><span>CSS3</span><span>Tailwind CSS</span><span>Bootstrap</span></div><div class="capability-bottom"><span class="mono">&lt;build&gt; something people use &lt;/build&gt;</span><span class="capability-signal" aria-hidden="true"></span></div></article><article class="capability reveal"><div class="capability-top"><span class="capability-icon"><svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-database"></use></svg></span><svg class="capability-visual capability-data" viewBox="0 0 120 42" fill="none" aria-hidden="true"><rect x="12" y="23" width="9" height="14"/><rect x="29" y="14" width="9" height="23"/><rect x="46" y="19" width="9" height="18"/><rect x="63" y="5" width="9" height="32"/><rect x="80" y="12" width="9" height="25"/><rect x="97" y="2" width="9" height="35"/></svg><span class="mono">/03</span></div><h3>Data & machine learning</h3><p>Finding structure, asking questions, and exploring what data can do.</p><div class="tags"><span>MongoDB</span><span>MySQL</span><span>SQLite</span><span>PyTorch</span><span>NumPy</span><span>Pandas</span><span>Scikit-learn</span></div><div class="capability-bottom"><span class="mono">data → patterns → possibilities</span><span class="capability-signal" aria-hidden="true"></span></div></article><article class="capability reveal"><div class="capability-top"><span class="capability-icon"><svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-terminal"></use></svg></span><svg class="capability-visual capability-tools" viewBox="0 0 120 42" fill="none" aria-hidden="true"><path class="mini-track" d="m10 12 5 4-5 4M9 31H18"/><path class="mini-code" d="M28 12H104M28 21H79M28 30H91" pathLength="100"/><path class="mini-cursor" d="M98 26V35"/></svg><span class="mono">/04</span></div><h3>Tools of the trade</h3><p>The everyday essentials for building, testing, and shipping.</p><div class="tags"><span>Git</span><span>Postman</span><span>Linux</span></div><div class="capability-bottom"><span class="mono">commit → test → iterate</span><span class="capability-signal" aria-hidden="true"></span></div></article><article class="capability capability-hardware reveal"><div class="capability-top"><span class="capability-icon"><svg class="icon" width="24" height="24" aria-hidden="true"><use href="#i-chip"></use></svg></span><svg class="capability-visual capability-chip" viewBox="0 0 120 42" fill="none" aria-hidden="true">
-  <path d="M12 21h34m28 0h34M60 2v7m0 24v7M35 21v-9h11m39 9v9H74"/>
-  <circle cx="12" cy="21" r="3"/><circle cx="108" cy="21" r="3"/>
-  <rect class="chip-charge" x="46" y="9" width="28" height="24" rx="3"/>
-  <rect x="46" y="9" width="28" height="24" rx="3"/>
-  <path d="M53 15h14m-14 6h14m-14 6h8"/>
-  <g class="chip-current">
-    <path class="chip-current-in" d="M12 21H46" pathLength="100"/>
-    <path class="chip-current-in" d="M35 21V12H46" pathLength="100"/>
-    <path class="chip-current-in" d="M60 2V9" pathLength="100"/>
-    <path class="chip-current-out" d="M74 21H108" pathLength="100"/>
-    <path class="chip-current-out" d="M74 30H85V21H108" pathLength="100"/>
-    <path class="chip-current-out" d="M60 33V40" pathLength="100"/>
-  </g>
-  <circle class="chip-terminal-power chip-terminal-in" cx="12" cy="21" r="3"/>
-  <circle class="chip-terminal-power chip-terminal-out" cx="108" cy="21" r="3"/>
-</svg><span class="mono">/05</span></div><h3>Embedded &amp; physical computing</h3><p>Connecting sensors, microcontrollers, and software to turn real-world signals into useful responses.</p><div class="tags"><span>ESP32</span><span>ESP32-CAM</span><span>RFID</span><span>Sensors</span><span>Analog circuits</span></div><div class="capability-bottom"><span class="mono">signals → decisions → action</span><span class="capability-signal" aria-hidden="true"></span></div></article></div></section>
-<!-- End toolkit section -->
-
-<!-- Journey section: education and recognition -->
-<section class="journey-section section" id="journey" data-chapter><div class="container"><div class="section-head reveal"><div><p class="eyebrow"><span>05</span> EDUCATION &amp; RECOGNITION</p><h2 data-heading-reveal id="education">Learning is<br> <em>a continuous line.</em></h2></div><p class="section-aside">From the first classroom<br> to a Computer Science degree.<br> <span class="mono">EDUCATION / 2006 — 2026</span></p></div><div class="journey-layout">
-<!-- Education timeline -->
-<div class="education-track" data-scroll-scene="journey"><article class="education-stop reveal" data-education><span class="education-node"><svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-degree"></use></svg></span><div class="education-date mono">2022 — 2026</div><h3>BRAC University</h3><p class="education-degree">B.Sc. in Computer Science</p><p class="education-meta">Dept. of CSE · Graduated Spring 2026 · Dhaka</p><span class="education-badge">Graduated</span></article><article class="education-stop reveal" data-education><span class="education-node"></span><div class="education-date mono">2018 — 2020</div><h3>Ispahani Public School &amp; College</h3><p class="education-degree">HSC — Science</p><p class="education-meta">Cumilla Cantonment</p><span class="education-badge">GPA 5.00 / 5.00</span></article><article class="education-stop reveal" data-education><span class="education-node"></span><div class="education-date mono">2009 — 2018</div><h3>Ispahani Public School &amp; College</h3><p class="education-degree">SSC — Science</p><p class="education-meta">Cumilla Cantonment</p><span class="education-badge">GPA 5.00 / 5.00</span></article><details class="earlier-schools reveal"><summary><span class="mono">EARLIER CHAPTERS</span><span class="earlier-count mono">2 schools · 2006 — 2013</span><span class="earlier-toggle" aria-hidden="true"></span></summary><ol class="earlier-list"><li data-education><span class="mono">2013</span><span>Cumilla Zilla School<small>Transferred</small></span></li><li data-education><span class="mono">2006 — 2009</span><span>Chittagong Cantonment Public College<small>Transferred</small></span></li></ol></details></div>
-<!-- Academic scholarships and awards -->
-<aside class="awards-column"><div class="award-heading mono reveal"><svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-trophy"></use></svg> A LITTLE RECOGNITION</div><article class="award reveal" data-scholarship><span class="award-star" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" focusable="false"><path d="M24 3v42M3 24h42M9 9l30 30M9 39 39 9"/></svg></span><span class="mono award-year">2020</span><h3>General Scholarship</h3><p class="award-sub">Higher Secondary Certificate (HSC)</p><p>Awarded the government General Scholarship for outstanding academic performance in HSC examination.</p><span class="mono award-tag">GOVERNMENT SCHOLARSHIP</span></article><article class="award reveal" data-scholarship><span class="award-star" aria-hidden="true"><svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" focusable="false"><path d="M24 3v42M3 24h42M9 9l30 30M9 39 39 9"/></svg></span><span class="mono award-year">2012</span><h3>Talent Pool Scholarship</h3><p class="award-sub">Primary School Certificate (PSC)</p><p>Recognised among the top-performing students for exceptional academic merit in the Primary School Certificate examination.</p><span class="mono award-tag">GOVERNMENT SCHOLARSHIP</span></article></aside></div></div></section>
-<!-- End journey section -->
-
-
-<!-- Life section: leadership, events, and sports -->
-<section class="section container" id="life" data-chapter aria-labelledby="activity">
-  <div class="section-head reveal"><div><p class="eyebrow"><span>06</span> LEADERSHIP &amp; ACTIVITIES</p><h2 data-heading-reveal id="activity">Building with<br><em>people, too.</em></h2></div><p class="section-aside">Leadership. Shared effort. Team spirit.<br> The experiences that shape how I build.</p></div>
-  <article class="leadership-feature reveal" data-activity aria-labelledby="leadership-title">
-    <div class="leadership-story">
-      <p class="leadership-period mono"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-users"></use></svg> DEC 2024 — FEB 2026 <span>BUCC ALUMNUS</span></p>
-      <h3 id="leadership-title">BRAC University<br>Computer Club.</h3>
-      <p class="leadership-position">Assistant Director <span>— Event Management</span></p>
-      <p class="leadership-description">I coordinated logistics, vendor relations, and volunteer teams across seven departments. A community of 1,400+ active members taught me how much good work depends on people working well together.</p>
-    </div>
-    <dl class="leadership-scale"><div><dt>Active community members</dt><dd>1,400<span>+</span></dd></div><div><dt>Departments</dt><dd>07</dd></div></dl>
-  </article>
-
-  <div class="life-subheading"><h3>Where I showed up.</h3><span class="mono">THREE SELECTED EVENTS</span></div>
-  <div class="life-events">
-    <details class="life-event" data-activity>
-      <summary><svg class="event-symbol icon" width="22" height="22" aria-hidden="true"><use href="#i-code"></use></svg><span class="life-event-name"><span class="mono">JUL 2025 / ORGANIZER</span><strong>BUCC Bit Battles</strong></span><span class="life-event-metric"><strong>150+</strong><span class="mono">PARTICIPANTS</span></span><svg class="event-disclosure icon" width="18" height="18" aria-hidden="true"><use href="#i-down"></use></svg></summary>
-      <p>Coordinated the intra-university programming contest end-to-end, including Online Judge setup and monitoring.</p>
-    </details>
-    <details class="life-event" data-activity>
-      <summary><svg class="event-symbol icon" width="22" height="22" aria-hidden="true"><use href="#i-globe"></use></svg><span class="life-event-name"><span class="mono">DEC 2024 / EXECUTIVE VOLUNTEER</span><strong>TechConnect Career Fair</strong></span><span class="life-event-metric"><strong>40+</strong><span class="mono">TECH ORGANIZATIONS</span></span><svg class="event-disclosure icon" width="18" height="18" aria-hidden="true"><use href="#i-down"></use></svg></summary>
-      <p>Connected students and engineering employers. Managed booth setups and logistics across the career fair.</p>
-    </details>
-    <details class="life-event" data-activity>
-      <summary><svg class="event-symbol icon" width="22" height="22" aria-hidden="true"><use href="#i-bolt"></use></svg><span class="life-event-name"><span class="mono">NOV 2024 / VOLUNTEER</span><strong>IntraHacktive 1.0</strong></span><span class="life-event-metric"><strong>120+</strong><span class="mono">PARTICIPANTS</span></span><svg class="event-disclosure icon" width="18" height="18" aria-hidden="true"><use href="#i-down"></use></svg></summary>
-      <p>Kept a 24-hour university hackathon running: vendors, logistics, food, and participant management.</p>
-    </details>
-  </div>
-
-  <div class="life-subheading life-sports-heading"><h3>Off the screen.</h3><span class="mono">A LITTLE COMPETITION</span></div>
-  <div class="life-sports">
-    <article class="life-sport" data-activity>
-      <a class="photo-trigger" data-photo="assets/basketball.webp" data-caption="Basketball Tournament — Chayaneer House, BRAC University RS Sports Events" aria-label="Enlarge photo: Basketball Tournament — Chayaneer House, BRAC University RS Sports Events" href="assets/basketball.webp"><img src="assets/basketball.webp" alt="Basketball Tournament — Chayaneer House, BRAC University RS Sports Events" loading="lazy" width="2829" height="3773" decoding="async"><span class="photo-enlarge" aria-hidden="true"><svg class="icon" width="18" height="18"><use href="#i-expand"></use></svg></span></a>
-      <div class="life-sport-copy"><p class="mono">BASKETBALL / TEAM SPORT</p><h3>House champions.</h3><p>Champion House, Chayaneer House, at BRAC University’s RS Sports Events Inter-House Championship.</p><a class="trophy-link" data-photo="assets/thropy.webp" data-caption="Championship trophy — BRAC University basketball tournament" href="assets/thropy.webp">See the trophy <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-arrow"></use></svg></a></div>
-    </article>
-    <article class="life-sport" data-activity>
-      <a class="photo-trigger" data-photo="assets/longjump.webp" data-caption="Annual Sports Day — Long Jump podium achievement" aria-label="Enlarge photo: Annual Sports Day — Long Jump podium achievement" href="assets/longjump.webp"><img src="assets/longjump.webp" alt="Annual Sports Day — Long Jump podium achievement" loading="lazy" width="1264" height="848" decoding="async"><span class="photo-enlarge" aria-hidden="true"><svg class="icon" width="18" height="18"><use href="#i-expand"></use></svg></span></a>
-      <div class="life-sport-copy"><p class="mono">LONG JUMP / ANNUAL SPORTS DAY</p><h3>One more leap.</h3><p>First- and second-place finishes across school and college, with consecutive podiums two or more years in a row.</p></div>
-    </article>
-  </div>
-</section>
-<!-- End life section -->
-
-<!-- Contact section -->
-<section class="contact-section section" id="contact" data-chapter aria-labelledby="contact-heading">
-  <div class="container">
-    <div class="contact-top reveal"><p class="eyebrow"><span>07</span> GET IN TOUCH</p><span class="mono"><i class="status-dot" aria-hidden="true"></i> OPEN TO WORK</span></div>
-    <div class="contact-open-layout">
-      <div class="contact-lead reveal">
-        <h2 id="contact-heading">Have something<br><em>in mind?</em></h2>
-        <p>Open to full-time opportunities, freelance work, and collaborations. Let’s talk about what you’re building.</p>
-        <div class="contact-email-row"><a class="contact-email" href="mailto:mohammadjahidulhasan@icloud.com">mohammadjahidulhasan<wbr>@icloud.com</a><button id="copy-email" type="button" aria-label="Copy email address"><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-copy"></use></svg></button></div>
-        <p id="copy-status" role="status" class="mono"></p>
-        <div class="contact-open-social">
-          <a class="contact-linkedin-link" href="https://www.linkedin.com/in/iammjh" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-          <a href="https://github.com/iammjh" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
-          <a href="https://www.facebook.com/iammjh.io" target="_blank" rel="noopener noreferrer">Facebook <svg class="icon" width="16" height="16" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <div class="cstage" id="cstage" aria-hidden="true">
+          <div class="cstack" id="cstack">
+            <div class="sheet s3"></div><div class="sheet s2"></div>
+            <div class="sheet letter" id="letter">
+              <div class="lt-top"><i></i><i></i><i></i><span>new message</span></div>
+              <div class="lt-row"><span>to</span><b id="lt-to"></b></div>
+              <div class="lt-row"><span>subject</span><b><em id="lt-subj"></em><u class="caret2"></u></b></div>
+              <div class="lt-body"><i style="width:92%"></i><i style="width:78%"></i><i style="width:85%"></i><i style="width:46%"></i></div>
+              <div class="lt-foot"><span>⌘ + ↵ to send</span><a class="magnet" id="magnet" href="#" tabindex="-1">Say<br>hello →</a></div>
+            </div>
+          </div>
         </div>
       </div>
-<form id="contact-form" class="contact-form reveal" action="https://formsubmit.co/captainjahid45@gmail.com" method="post"><div class="form-heading mono"><svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-terminal"></use></svg> START A CONVERSATION <svg class="icon" width="18" height="18" aria-hidden="true"><use href="#i-arrow"></use></svg></div><div class="form-field"><label for="contact-name"><span class="mono">01</span> Your name</label><input id="contact-name" name="name" placeholder="What should I call you?" autocomplete="name" required></div><div class="form-field"><label for="contact-email"><span class="mono">02</span> Email address</label><input id="contact-email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required></div><div class="form-field contact-message-field"><label for="contact-message"><span class="mono">03</span> What's on your mind?</label><textarea id="contact-message" name="message" placeholder="Tell me a little about it…" required rows="4"></textarea></div><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_subject" value="Portfolio inquiry for Md. Jahidul Hasan"><button class="button button-orange" type="submit"><span data-submit-label>Send message</span> <svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-arrow"></use></svg></button><p id="form-status" role="status" aria-live="polite"></p></form>
+      <div class="cbottom">
+        <div class="marquee" aria-hidden="true"><div id="marq"></div></div>
+        <div class="foot"><span>© 2026 Md. Jahidul Hasan</span><span>made with intention · always in progress</span></div>
+      </div>
     </div>
-<footer><a class="footer-name" href="#home">JAHID<span>_</span></a><p class="mono">© 2026 MD. JAHIDUL HASAN<br> MADE WITH INTENTION. ALWAYS IN PROGRESS.</p><a class="back-top" href="#home" aria-label="Back to top"><svg class="icon " width="24" height="24" aria-hidden="true"><use href="#i-down"></use></svg></a></footer>
-  </div>
-</section>
-<!-- End contact section -->
-
+  </section>
 </main>
-<!-- Photo lightbox dialog -->
-<dialog id="photo-dialog" aria-labelledby="photo-caption" aria-describedby="photo-meta">
-  <div class="photo-viewer">
-    <div class="photo-toolbar">
-      <p class="photo-collection"><span class="photo-brand" aria-hidden="true">mjh<span>_</span></span><span class="mono">PHOTO JOURNAL</span></p>
-      <button id="photo-close" type="button" aria-label="Close photo" autofocus><span>Close</span><svg class="icon" width="20" height="20" aria-hidden="true"><use href="#i-close"></use></svg></button>
-    </div>
-    <div class="photo-stage"><img id="photo-image" alt=""></div>
-    <div class="photo-footer">
-      <div class="photo-caption-block"><p id="photo-meta" class="mono" hidden></p><h2 id="photo-caption"></h2></div>
-      <p class="photo-dismiss mono"><kbd>ESC</kbd> TO CLOSE</p>
-    </div>
-  </div>
-</dialog>
-</body></html>
+
+<script src="data.js?v=1"></script>
+<script>
+{
+  const D = window.PF, e = D.esc;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce) document.documentElement.classList.add('rm');
+  const $ = id => document.getElementById(id);
+  const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  const ease = t => 1 - (1 - t) ** 3;
+  const range = (p, a, b) => clamp((p - a) / (b - a));
+  const icon = kind => ({
+    hardware: '<svg viewBox="0 0 100 60" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="30" y="12" width="40" height="36" rx="3"/><path d="M38 12V4M50 12V4M62 12V4M38 56v-8M50 56v-8M62 56v-8M30 22h-8M30 38h-8M78 22h-8M78 38h-8"/><circle cx="50" cy="30" r="6" style="stroke:var(--peach)"/></svg>',
+  }[kind] || '');
+
+
+  // hand-drawn posters for hardware projects that have no screenshot (palette-aware)
+  const T = (x, y, t, c = 'var(--dim)', a = 'start', sz = 7) => `<text x="${x}" y="${y}" text-anchor="${a}" style="fill:${c};font:${sz}px var(--mono);letter-spacing:.5px">${t}</text>`;
+  const posters = {
+    'smart-exam-monitor': `<svg class="poster" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+      <defs><linearGradient id="pe-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--s2)"/><stop offset="1" style="stop-color:var(--bg)"/></linearGradient></defs>
+      <rect width="320" height="200" fill="url(#pe-bg)"/>
+      ${[0,1,2].map(r => [0,1,2,3,4].map(c => { const w = 34 + r * 8, x = 160 + (c - 2) * (w + 12 + r * 4) - w / 2, y = 62 + r * 30; return `<rect x="${x}" y="${y}" width="${w}" height="${6 + r * 2}" rx="2" style="fill:var(--b1)"/>`; }).join('')).join('')}
+      ${[[96,56,.8],[160,56,.8],[224,56,.8],[86,84,1],[234,84,1],[150,84,1]].map(([x,y,k]) => `<g style="fill:var(--faint)"><circle cx="${x}" cy="${y-8*k}" r="${5*k}"/><path d="M${x-9*k} ${y+4}q${9*k} -${12*k} ${18*k} 0z"/></g>`).join('')}
+      <g class="pe-box"><rect x="${150-14}" y="60" width="28" height="30" style="fill:none;stroke:var(--peach);stroke-width:1.4"/><rect x="${150-14}" y="51" width="34" height="9" style="fill:var(--peach)"/>${T(139,58,'person','var(--on)','start',6)}</g>
+      <g class="pe-box pe-b2"><rect x="${234-14}" y="60" width="28" height="30" style="fill:none;stroke:var(--accent);stroke-width:1.4;stroke-dasharray:3 2"/><rect x="${234-14}" y="51" width="28" height="9" style="fill:var(--accent)"/>${T(223,58,'alert','var(--on)','start',6)}</g>
+      <path d="M18 34v-14h14M302 34v-14h-14M18 150v14h14M302 150v14h-14" style="fill:none;stroke:var(--ink);stroke-width:1.5;opacity:.7"/>
+      <circle class="pe-rec" cx="30" cy="30" r="3" style="fill:var(--accent)"/>${T(38,32,'REC · ESP32-CAM','var(--ink)')}
+      <g transform="translate(250 22)"><rect width="42" height="26" rx="3" style="fill:var(--s1);stroke:var(--teal)"/><rect x="5" y="6" width="9" height="7" rx="1" style="fill:var(--teal)"/>${T(18,12,'RFID','var(--teal)','start',6)}<path d="M6 19h30" style="stroke:var(--b1)"/></g>
+      <rect class="pe-scan" x="18" y="20" width="284" height="2" style="fill:var(--peach);opacity:.35"/>
+    </svg>`,
+    'street-light': `<svg class="poster" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+      <defs><linearGradient id="sl-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--bg)"/><stop offset="1" style="stop-color:var(--s2)"/></linearGradient>
+      <linearGradient id="sl-cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--peachhi);stop-opacity:.55"/><stop offset="1" style="stop-color:var(--peach);stop-opacity:0"/></linearGradient></defs>
+      <rect width="320" height="200" fill="url(#sl-sky)"/>
+      ${[[30,22],[64,48],[120,18],[150,40],[200,14],[286,30],[260,58]].map(([x,y]) => `<circle cx="${x}" cy="${y}" r=".9" style="fill:var(--ink);opacity:.6"/>`).join('')}
+      <circle cx="40" cy="44" r="11" style="fill:var(--ink);opacity:.85"/><circle cx="45" cy="40" r="10" style="fill:var(--bg)"/>
+      <path class="sl-cone" d="M86 52L40 176H150Z" fill="url(#sl-cone)"/>
+      <path d="M118 176V44q0 -8 -8 -8H86" style="fill:none;stroke:var(--b1);stroke-width:4;stroke-linecap:round"/>
+      <rect x="74" y="36" width="24" height="8" rx="3" style="fill:var(--b1)"/><ellipse class="sl-lamp" cx="86" cy="46" rx="9" ry="3" style="fill:var(--peachhi)"/>
+      <g transform="translate(124 92)"><rect width="14" height="9" rx="2" style="fill:var(--s1);stroke:var(--teal)"/><path d="M3 4.5q2 -3 4 0t4 0" style="fill:none;stroke:var(--teal)"/></g>${T(142,99,'LDR','var(--teal)','start',6)}
+      <path d="M0 176H320" style="stroke:var(--b1)"/>
+      <g transform="translate(184 60)">
+        <path d="M0 0V90H116" style="fill:none;stroke:var(--faint)"/>
+        <path d="M0 42H116" style="stroke:var(--accent);stroke-dasharray:3 3;opacity:.8"/>${T(114,38,'threshold','var(--accent)','end',6)}
+        <path class="sl-curve" d="M0 90C18 30 40 12 116 8" style="fill:none;stroke:var(--peach);stroke-width:2"/>
+        ${T(0,104,'V(t) = V(1 − e^−t/RC)','var(--dim)','start',7)}${T(116,-6,'RC delay','var(--ink)','end',8)}
+      </g>
+    </svg>`,
+    'smart-hostel': `<svg class="poster" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice">
+      <rect width="320" height="200" style="fill:var(--s1)"/>
+      <path d="M0 20H320M0 40H320M0 60H320M0 80H320M0 100H320M0 120H320M0 140H320M0 160H320M0 180H320M40 0V200M80 0V200M120 0V200M160 0V200M200 0V200M240 0V200M280 0V200" style="stroke:var(--line);stroke-width:.6"/>
+      <g style="fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:square;opacity:.85"><path d="M70 30H250V150H180M150 150H70V30"/></g>
+      <path d="M150 150A30 30 0 0 1 180 120" style="fill:none;stroke:var(--faint);stroke-dasharray:2 2"/><path d="M180 150V120" style="stroke:var(--faint)"/>
+      <rect x="82" y="42" width="40" height="58" rx="4" style="fill:var(--s2);stroke:var(--b1)"/><rect x="87" y="46" width="30" height="11" rx="3" style="fill:var(--b1)"/>
+      <rect x="196" y="40" width="44" height="22" rx="2" style="fill:var(--s2);stroke:var(--b1)"/>
+      <path d="M120 27h40" style="stroke:var(--teal);stroke-width:5"/>${T(140,20,'window · weather','var(--teal)','middle',6)}
+      <g class="hs-pulse"><circle cx="188" cy="140" r="5" style="fill:var(--peach)"/><circle cx="188" cy="140" r="5" class="hs-ring" style="fill:none;stroke:var(--peach)"/></g>${T(196,166,'RFID door','var(--peach)','start',6)}
+      <g class="hs-pulse hs-d1"><circle cx="172" cy="84" r="5" style="fill:var(--yellow)"/><circle cx="172" cy="84" r="5" class="hs-ring" style="fill:none;stroke:var(--yellow)"/></g>${T(172,102,'light · occupancy','var(--yellow)','middle',6)}
+      <g class="hs-pulse hs-d2"><path d="M226 92l8 -14 8 14z" style="fill:var(--accent)"/><circle cx="234" cy="86" r="9" class="hs-ring" style="fill:none;stroke:var(--accent)"/></g>${T(234,114,'hazard','var(--accent)','middle',6)}
+      <g transform="translate(276 40)" style="fill:none;stroke:var(--olive);stroke-width:1.5;stroke-linecap:round"><path d="M0 18v-8"/><path class="hs-w1" d="M-6 6a8 8 0 0 1 12 0"/><path class="hs-w2" d="M-11 1a15 15 0 0 1 22 0"/><path class="hs-w3" d="M-16 -4a22 22 0 0 1 32 0"/></g>${T(276,72,'GSM / BT','var(--olive)','middle',6)}
+    </svg>`,
+  };
+  /* ---------- content ---------- */
+  // hero
+  // projects
+  const projects = D.projects;
+  $('pt').textContent = String(projects.length).padStart(2, '0');
+  $('ptrack').innerHTML = projects.map((p, i) => `
+    <article class="pcard ${p.featured ? '' : 'small'}" data-i="${i}">
+      <div class="shot">${p.img ? `<img src="${e(p.img)}" alt="${e(p.name)} screenshot" loading="lazy">` : posters[p.id] ? `<div class="ph poster-wrap">${posters[p.id]}</div>` : `<div class="ph">${icon(p.kind)}</div>`}<div class="tagline">${p.stack.map(s => `<span>${e(s)}</span>`).join('')}</div></div>
+      <div class="meta"><h3>${e(p.name)}</h3><span class="no">${String(i + 1).padStart(2, '0')} · ${e(p.kind)}</span></div>
+      <p>${e(p.desc)}</p>
+      <div class="links">${[p.cs && `<a href="${e(p.cs)}">case study →</a>`, p.live && `<a href="${e(p.live)}">open ↗</a>`, p.repo && `<a href="${e(p.repo)}">source ↗</a>`].filter(Boolean).join('')}</div>
+    </article>`).join('') + `<div class="pcard end">That's ${projects.length}.<br>More on GitHub.<a href="https://github.com/iammjh">github.com/iammjh ↗</a></div>`;
+
+  // research
+  const R = D.research;
+  $('r-text').textContent = `${R.contribution} ${R.note}`;
+  $('r-link').href = R.link;
+  $('dice').innerHTML = R.dice.map(([k, v]) => `<div><span>${e(k.toLowerCase())}</span><span class="tr"><span class="fl" style="display:block" data-v="${v}"></span></span><b data-v="${v}">0</b></div>`).join('');
+
+  // about
+  $('portrait').src = D.portrait; $('portrait').alt = `Portrait of ${D.name}`;
+  const aboutText = `I'm Jahid. I like understanding how things work, and making them work better. I build backend systems that grow with the product, wire ESP32 sensors to software, research AI for medical imaging, and helped run a 1,400+ member tech community.`;
+  const hl = new Set(['backend', 'ESP32', 'AI', '1,400+']);
+  $('words').innerHTML = aboutText.split(' ').map(w => `<span class="${hl.has(w.replace(/[.,]$/, '')) ? 'hl' : ''}">${e(w)}</span>`).join(' ');
+  $('stats').innerHTML = D.stats.map(([n, l]) => `<div><b>${e(n)}</b>${e(l)}</div>`).join('');
+
+  // experience nodes
+  // three kinds of card: the paid role, the club leadership role, and club events
+  const nodes = [
+    ...D.experience.map(x => ({ type: /club/i.test(x.org) ? 'club' : 'job', when: x.when, title: x.role, org: `${x.org} · ${x.where}`, list: x.points.slice(0, 3) })),
+    ...D.events.map(x => ({ type: 'event', when: x.when, role: x.role, title: x.name, org: x.text, metric: x.metric })),
+  ];
+  const kindTag = n => n.type === 'job' ? `<span class="tag">profession</span><span class="live"><i></i>${/now/.test(n.when) ? 'current role' : 'role'}</span>`
+    : n.type === 'club' ? `<span class="tag">club · leadership</span>` : `<span class="tag">club event</span><span>${e(n.role)}</span>`;
+  const cardHTML = n => n.type === 'event'
+    ? `<div class="card event"><div class="tk-main"><div class="kind">${kindTag(n)}</div><div class="when">${e(n.when)}</div><h3>${e(n.title)}</h3><div class="org">${e(n.org)}</div></div><div class="tk-stub"><b>${e(n.metric.split(' ')[0])}</b><small>${e(n.metric.split(' ').slice(1).join(' '))}</small></div></div>`
+    : `<div class="card ${n.type}"><div class="kind">${kindTag(n)}</div>${n.type === 'job' ? '<svg class="jico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>' : '<svg class="jico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5"/></svg>'}<div class="when">${e(n.when)}</div><h3>${e(n.title)}</h3><div class="org">${e(n.org)}</div><ul>${n.list.map(l => `<li>${e(l)}</li>`).join('')}</ul></div>`;
+  const GAP = 1100;
+  const world = $('world');
+  world.insertAdjacentHTML('beforeend', nodes.map((n, i) => `<div class="node ${n.type}" data-i="${i}">${cardHTML(n)}</div>`).join(''));
+  $('gridwall').innerHTML = [0, 1, 2, 3].map(i => `<i style="transform:${['rotateX(90deg) translateZ(-420px)', 'rotateX(-90deg) translateZ(-420px)', 'rotateY(90deg) translateZ(-760px)', 'rotateY(-90deg) translateZ(-760px)'][i]}"></i>`).join('');
+
+  // skills sphere
+  const groupColors = ['var(--peach)', 'var(--teal)', 'var(--olive)', 'var(--ink)', 'var(--yellow)'];
+  $('legend').innerHTML = D.skills.map(([g], i) => `<span><i style="background:${groupColors[i]}"></i>${e(g)}</span>`).join('');
+  const tools = D.skills.flatMap(([g, t], gi) => t.map(x => ({ x, gi })));
+  $('sphere').insertAdjacentHTML('beforeend', tools.map(t => `<span data-g="${t.gi}">${e(t.x)}</span>`).join(''));
+  const tags = [...$('sphere').querySelectorAll('span')];
+  const pts = tools.map((_, i) => { const y = 1 - (i / (tools.length - 1)) * 2, r = Math.sqrt(1 - y * y), th = i * Math.PI * (3 - Math.sqrt(5)); return [Math.cos(th) * r, y, Math.sin(th) * r]; });
+
+  // education
+  const edu = [...D.education].reverse();
+  // schools sit on the timeline; scholarships hang below the school years they were won in
+  const medalsFor = x => D.awards.filter(a => { const [a0, a1] = x.when.split(' — ').map(Number); return !x.early && +a.year >= a0 && +a.year <= (a1 || a0); });
+  const medal = a => `<div class="medal"><span class="star" aria-hidden="true">✳</span><div><div class="my">${e(a.year)} · ${e(a.for)} · scholarship</div><b>${e(a.name)}</b><p>${e(a.text)}</p></div></div>`;
+  $('etrack').innerHTML = edu.map(x => { const m = medalsFor(x); return `<div class="slot${m.length ? ' has-medal' : ''}"><article class="ecard ${x.early ? 'early' : ''}"><div class="y">${e(x.when)}</div><h3>${e(x.school)}</h3><div class="what">${e(x.what)}</div>${x.note ? `<span class="note">${e(x.note.split(' · ')[0])}</span>` : ''}</article>${m.map(medal).join('')}</div>`; }).join('');
+
+  // off-screen deck
+  const photos = [
+    { img: 'assets/graduation.webp', t: '18th Convocation', s: 'BRAC University · 2026' },
+    { img: D.sports[1].img, t: D.sports[1].name + '.', s: D.sports[1].what.toLowerCase() },
+    { img: D.sports[0].img, t: D.sports[0].name + '.', s: 'basketball · Chayaneer House' },
+  ];
+  $('deck').innerHTML = photos.map(p => `<figure class="polaroid" style="margin:0"><img src="${e(p.img)}" alt="${e(p.t)}" loading="lazy"><figcaption>${e(p.t)}<small>${e(p.s)}</small></figcaption></figure>`).join('');
+
+  // contact
+  $('lt-to').textContent = `Md. Jahidul Hasan <${D.email}>`;
+  $('email').textContent = D.email; $('email').href = `mailto:${D.email}`; $('magnet').href = `mailto:${D.email}`;
+  $('socials').innerHTML = D.socials.map(([n, u]) => `<a href="${e(u)}">${e(n)} ↗</a>`).join('');
+  const mq = '<b>Open to work</b><i>✳</i>Backend<i>✳</i>Full-stack<i>✳</i>AI for medical imaging<i>✳</i>Dhaka → anywhere<i>✳</i>';
+  $('marq').innerHTML = mq.repeat(4);
+  $('copy').onclick = async () => { try { await navigator.clipboard.writeText(D.email); $('copied').textContent = '✓ copied'; } catch { $('copied').textContent = D.email; } };
+
+  // nav
+  const sections = [['work', 'work'], ['research', 'research'], ['about', 'about'], ['experience', 'experience'], ['skills', 'skills'], ['education', 'education'], ['life', 'life'], ['contact', 'contact']];
+  $('navlinks').innerHTML = sections.map(([id, l]) => `<li><a href="#${id}" data-go data-id="${id}">${l}</a></li>`).join('');
+
+  /* ---------- hero: letters + 3D ring ---------- */
+  const wait = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+  $('hero-name').querySelectorAll('.line').forEach(line => {
+    const nodes = [...line.childNodes]; line.innerHTML = '';
+    nodes.forEach(n => { if (n.nodeType === 3) [...n.textContent].forEach(c => line.insertAdjacentHTML('beforeend', `<span class="ch" aria-hidden="true">${e(c)}</span>`)); else { n.classList.add('ch'); n.setAttribute('aria-hidden', 'true'); line.append(n); } });
+  });
+  $('hero-name').querySelectorAll('.ch').forEach((c, i) => c.style.transitionDelay = (i * 45) + 'ms');
+  const shots = D.projects.filter(p => p.img);
+  const RING = Math.min(620, Math.max(360, innerWidth * .42));
+  $('ring3d').innerHTML = shots.map((p, i) => `<div class="tile" style="transform:rotateY(${i * 360 / shots.length}deg) translateZ(${RING}px)"><img src="${e(p.img)}" alt="" loading="eager"><span>${e(p.name)}</span></div>`).join('');
+  async function heroIntro() { $('heroname').classList.add('in'); }
+  let hmx = 0, hmy = 0;
+  addEventListener('pointermove', ev => { hmx = ev.clientX / innerWidth - .5; hmy = ev.clientY / innerHeight - .5; }, { passive: true });
+
+  const curtain = $('curtain');
+  /* ---------- loader ---------- */
+  (async () => {
+    let n = 0;
+    // coming back from a case study: skip the counter, lift the blue curtain instead, and land where you left
+    let back = false; try { back = sessionStorage.getItem('jh-curtain') === '1'; sessionStorage.removeItem('jh-curtain'); } catch {}
+    const retY = (() => { try { const y = sessionStorage.getItem('jh-return-y'); sessionStorage.removeItem('jh-return-y'); return y; } catch { return null; } })();
+    const alias = { home: 'top', projects: 'work', capabilities: 'skills', journey: 'experience', activity: 'life', activities: 'life' }; // v3 anchors still land somewhere sensible
+    const hashId = location.hash.slice(1), hashTarget = location.hash && (document.getElementById(hashId) || document.getElementById(alias[hashId]));
+    if (back || hashTarget) {
+      $('loader').remove();
+      if (back && !reduce) { curtain.className = 'curtain in instant'; }
+      await wait(30);
+      const y = retY !== null && location.hash === '#work' ? +retY : hashTarget ? hashTarget.getBoundingClientRect().top + scrollY + 2 : 0;
+      scrollTo(0, y); cur = y;
+      heroIntro();
+      if (back && !reduce) { await wait(60); curtain.className = 'curtain in out'; setTimeout(() => curtain.className = 'curtain', 800); }
+      return;
+    }
+    if (!reduce) while (n < 100) { n = Math.min(100, n + Math.ceil(Math.random() * 9)); $('lc').textContent = n; $('lb').style.width = n + '%'; await new Promise(r => setTimeout(r, 40)); }
+    $('loader').classList.add('out');
+    setTimeout(() => $('loader').remove(), 1100);
+    await wait(500); heroIntro();
+  })();
+
+  /* ---------- scenes ---------- */
+  const vh = () => innerHeight, vw = () => innerWidth;
+  const scenes = [...document.querySelectorAll('[data-scene]')].map(el => ({ el, name: el.dataset.scene, top: 0, h: 0 }));
+  function sizeHorizontal() {
+    for (const [scene, track] of [['hwork', $('ptrack')], ['hedu', $('etrack')]]) {
+      const s = scenes.find(x => x.name === scene); if (reduce) continue;
+      const dist = Math.max(0, track.scrollWidth - vw() + 60);
+      s.el.style.height = (dist + vh() * 1.15) + 'px'; s.dist = dist;
+    }
+  }
+  function measure() { sizeHorizontal(); scenes.forEach(s => { const r = s.el.getBoundingClientRect(); s.top = r.top + scrollY; s.h = s.el.offsetHeight; }); }
+  measure(); addEventListener('resize', measure); addEventListener('load', measure);
+
+  let cur = scrollY, last = -1, t0 = performance.now();
+  // sphere state
+  let rx = -.3, ry = 0, vx = 0, vy = .004, drag = null;
+  const sphere = $('sphere');
+  sphere.addEventListener('pointerdown', ev => { drag = { x: ev.clientX, y: ev.clientY }; sphere.setPointerCapture(ev.pointerId); });
+  sphere.addEventListener('pointermove', ev => { if (!drag) return; vy = (ev.clientX - drag.x) * .0009; vx = -(ev.clientY - drag.y) * .0009; drag = { x: ev.clientX, y: ev.clientY }; });
+  sphere.addEventListener('pointerup', () => drag = null);
+
+  const handlers = {
+    hero(p, s, t) {
+      const a = ease(range(p, .02, .6));
+      const spin = t / 90 + p * 260;
+      $('ring3d').style.transform = `rotateX(${-12 + hmy * 14 + a * 30}deg) rotateY(${spin + hmx * 30}deg) scale(${1 + a * 1.1})`;
+      $('stage3d').style.transform = `translate3d(0,${a * 10}vh,${a * 500}px)`;
+      $('ring3d').style.opacity = 1 - range(p, .5, .66);
+      $('heroname').style.transform = `translate3d(${hmx * -20}px,${hmy * -14 + a * -60}px,0) scale(${1 - a * .25})`;
+      $('heroname').style.opacity = 1 - range(p, .18, .42);
+      $('o1').style.transform = `translate(${hmx * 60 + Math.sin(t / 3000) * 40}px,${hmy * 40 + p * 200}px)`;
+      $('o2').style.transform = `translate(${hmx * -50}px,${Math.cos(t / 3500) * 40 - p * 150}px)`;
+      $('o3').style.transform = `translate(${Math.sin(t / 2500) * 80}px,${hmy * -30}px) scale(${1 + a})`;
+      [...$('after').children].forEach((l, i) => { const q = ease(range(p, .5 + i * .1, .68 + i * .1)); l.style.opacity = q * (1 - range(p, .92, 1)); l.style.transform = `rotateX(${(1 - q) * -80}deg) translateZ(${(1 - q) * -200}px)`; });
+      $('hint').style.opacity = 1 - range(p, 0, .08);
+      document.querySelector('.herometa').style.opacity = 1 - range(p, .05, .2);
+    },
+    hwork(p, s) { horizontal(p, s, $('ptrack'), $('bw1'), $('pbar'), '.pcard', i => $('pc').textContent = String(i + 1).padStart(2, '0')); },
+    hedu(p, s) { horizontal(p, s, $('etrack'), $('bw2'), $('ebar'), '.slot'); },
+    research(p, t) {
+      const rig = $('rig'); rig.style.transform = `rotateX(${62 + Math.sin(t / 2600) * 8}deg) rotateZ(${t / 60 + p * 240}deg)`;
+      [...rig.children].forEach((r, i) => r.style.transform = `rotateY(${(i - 1) * 32 + p * 80 * (i - 1)}deg) rotateX(${i * 22}deg)`);
+      const q = ease(range(p, .1, .55));
+      $('combo').textContent = Math.round(R.combos * q);
+      $('dice').querySelectorAll('.fl').forEach(f => f.style.width = f.dataset.v * q + '%');
+      $('dice').querySelectorAll('b').forEach(b => b.textContent = (b.dataset.v * q).toFixed(1) + '%');
+    },
+    about(p) {
+      const reveal = ease(range(p, .02, .3));
+      $('fimg').style.clipPath = `inset(${(1 - reveal) * 100}% 0 0 0 round 16px)`;
+      $('portrait').style.transform = `scale(${1.25 - reveal * .2}) translateY(${(p - .5) * -30}px)`;
+      $('frame').style.transform = `rotateY(${(p - .5) * -28}deg) rotateX(${(p - .5) * 10}deg)`;
+      const words = $('words').children, n = Math.floor(range(p, .15, .8) * words.length);
+      for (let i = 0; i < words.length; i++) words[i].classList.toggle('on', i < n);
+    },
+    tunnel(p) {
+      const cam = p * (nodes.length - .4) * GAP;
+      world.querySelectorAll('.node').forEach((n, i) => {
+        const z = -i * GAP + cam, side = i % 2 ? 1 : -1, x = vw() < 860 ? 0 : side * Math.min(vw() * .16, 240);
+        n.style.transform = `translate3d(${x}px, 0, ${z}px) rotateY(${side * -12}deg)`;
+        n.style.opacity = z > 380 ? 0 : z > 80 ? 1 - (z - 80) / 300 : clamp(1 + z / 3200);
+      });
+      $('gridwall').style.transform = `translateZ(${(cam % 120)}px)`;
+    },
+    skills(p) { vy += (p - (handlers._lastSkill ?? p)) * .5; handlers._lastSkill = p; },
+    contact(p) {
+      const q = ease(range(p, 0, .45));
+      $('cstack').style.transform = `rotateX(${(1 - q) * 48 + cY * -6}deg) rotateY(${-22 + q * 12 + cX * 8}deg) rotateZ(${(1 - q) * -8}deg) translateY(${(1 - q) * 120}px)`;
+      const sh = $('cstack').children; sh[0].style.transform = `translateZ(${-40 - q * 80}px) translate(${q * 36}px,${q * 26}px) rotateZ(${q * 6}deg)`; sh[1].style.transform = `translateZ(${-20 - q * 40}px) translate(${q * 18}px,${q * 13}px) rotateZ(${q * 3}deg)`;
+    },
+    life(p) {
+      const q = ease(range(p, .1, .65));
+      [...$('deck').children].forEach((c, i) => { const k = i - 1; c.style.transform = `translateX(${k * q * 34}vw) translateZ(${-Math.abs(k) * q * 120}px) rotateY(${k * q * -18}deg) rotateZ(${k * (1 - q) * 6 + k * q * 4}deg)`; });
+    },
+  };
+  function horizontal(p, s, track, bw, bar, sel, onIndex) {
+    const x = -(s.dist || 0) * ease(p) ;
+    track.style.transform = `translate3d(${x}px,0,0)`;
+    bw.style.transform = `translate3d(${x * .35}px,-42%,0)`;
+    bar.style.width = p * 100 + '%';
+    const items = track.querySelectorAll(sel); let best = 0, bd = 1e9;
+    items.forEach((c, i) => {
+      const r = c.getBoundingClientRect(), d = (r.left + r.width / 2 - vw() / 2) / vw();
+      if (Math.abs(d) < bd) { bd = Math.abs(d); best = i; }
+      const tl = c._tilt || [0, 0]; c.style.transform = `perspective(1300px) rotateY(${clamp(d * -28, -32, 32) + tl[0]}deg) rotateX(${tl[1]}deg) translateZ(${-Math.min(1, Math.abs(d)) * 140}px) translateY(${Math.abs(d) * 24}px) skewX(${-vel * .04}deg)`; c.style.opacity = 1 - clamp((Math.abs(d) - .55) * 1.2, 0, .6);
+      const img = c.querySelector('.shot img'); if (img) img.style.transform = `translateX(${d * -60}px)`;
+    });
+    onIndex && onIndex(Math.min(best, projects.length - 1));
+  }
+
+  // cursor
+  const curEl = $('cur'), ring = $('ring'); let mx = -100, my = -100, rxp = -100, ryp = -100;
+  addEventListener('pointermove', ev => { mx = ev.clientX; my = ev.clientY; }, { passive: true });
+  document.addEventListener('pointerover', ev => {
+    const t = ev.target;
+    ring.className = 'cur-ring' + (t.closest('.sphere') ? ' big' : t.closest('a,button') ? ' link' : '');
+    ring.textContent = t.closest('.sphere') ? 'DRAG' : '';
+  });
+  // subject line types itself once the card is on screen
+  new IntersectionObserver((es, o) => es.forEach(en => { if (!en.isIntersecting) return; o.disconnect(); const subj = 'Let’s build something useful', el = $('lt-subj'); if (reduce) { el.textContent = subj; return; } let i = 0; const tk = setInterval(() => { el.textContent = subj.slice(0, ++i); if (i >= subj.length) clearInterval(tk); }, 55); }), { threshold: .4 }).observe($('letter'));
+  // contact card follows the pointer a little
+  let cX = 0, cY = 0; addEventListener('pointermove', ev => { cX = ev.clientX / innerWidth - .5; cY = ev.clientY / innerHeight - .5; }, { passive: true });
+  // magnetic button
+  const mag = $('magnet');
+  mag.addEventListener('pointermove', ev => { const r = mag.getBoundingClientRect(); mag.style.transform = `translate(${(ev.clientX - r.left - r.width / 2) * .3}px,${(ev.clientY - r.top - r.height / 2) * .3}px)`; });
+  mag.addEventListener('pointerleave', () => mag.style.transform = '');
+
+  // contact words rise when visible
+
+  // case studies: close the curtain, remember the scroll position, then go
+  document.addEventListener('click', ev => {
+    const a = ev.target.closest('a[href^="projects/"]'); if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey || reduce) return;
+    ev.preventDefault();
+    try { sessionStorage.setItem('jh-return-y', String(scrollY)); } catch {}
+    curtain.className = 'curtain in';
+    setTimeout(() => { location.href = a.href; }, 620);
+  });
+  addEventListener('pageshow', e => { if (e.persisted) curtain.className = 'curtain'; });
+  document.addEventListener('click', ev => {
+    const a = ev.target.closest('a[data-go]'); if (!a) return;
+    const id = a.getAttribute('href').slice(1); const target = id === 'top' ? document.body : $(id); if (!target) return;
+    ev.preventDefault();
+    if (reduce) { target.scrollIntoView(); return; }
+    curtain.className = 'curtain in';
+    setTimeout(() => { scrollTo(0, id === 'top' ? 0 : target.getBoundingClientRect().top + scrollY + (target.dataset.scene === 'hwork' || target.dataset.scene === 'hedu' ? 2 : 0)); cur = scrollY; curtain.className = 'curtain in out'; setTimeout(() => curtain.className = 'curtain', 700); }, 650);
+  });
+
+  /* ---------- twists ---------- */
+  let vel = 0;
+  // palette: circular reveal from the click point (View Transitions where supported)
+  const pals = ['scan', 'signal', 'ember', 'azure', 'olive'];
+  let warpColor = '';
+  function setPal(name, x = innerWidth / 2, y = innerHeight - 30) {
+    const apply = () => { document.documentElement.dataset.pal = name; document.querySelectorAll('.palette button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pal === name))); warpColor = getComputedStyle(document.documentElement).getPropertyValue('--teal').trim(); try { localStorage.setItem('jh-pal', name); } catch {} };
+    if (!document.startViewTransition || reduce) return apply();
+    const vt = document.startViewTransition(apply);
+    const rad = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    vt.ready.then(() => document.documentElement.animate({ clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${rad}px at ${x}px ${y}px)`] }, { duration: 750, easing: 'cubic-bezier(.77,0,.18,1)', pseudoElement: '::view-transition-new(root)' }));
+  }
+  document.querySelector('.palette')?.addEventListener('click', ev => { const b = ev.target.closest('button'); if (b) setPal(b.dataset.pal, ev.clientX, ev.clientY); });
+  try { const saved = null; if (saved && pals.includes(saved)) { document.documentElement.dataset.pal = saved; document.querySelectorAll('.palette button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.pal === saved))); } } catch {}
+  warpColor = getComputedStyle(document.documentElement).getPropertyValue('--teal').trim();
+
+  // keyboard: P cycles palettes; typing "hire" pops confetti
+  let keys = '';
+  addEventListener('keydown', ev => {
+    if (ev.target.closest('input,textarea')) return;
+    if (false) { const cur = document.documentElement.dataset.pal || 'scan'; setPal(pals[(pals.indexOf(cur) + 1) % pals.length]); }
+    keys = (keys + ev.key.toLowerCase()).slice(-4);
+    if (keys === 'hire') confetti();
+  });
+  function confetti() {
+    const cs = getComputedStyle(document.documentElement), cols = document.documentElement.dataset.pal === 'azure' ? ['#1877ff','#1f96ff','#22a6ff','#4ab6ff','#71c6ff','#9cdbff','#c4e8ff','#e6fdff'] : ['--peach', '--teal', '--olive', '--accent'].map(v => cs.getPropertyValue(v));
+    const egg = document.createElement('div'); egg.className = 'egg'; egg.textContent = "Let's talk."; document.body.append(egg);
+    egg.animate([{ opacity: 0, transform: 'translate(-50%,-30%) scale(.8)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1)' }, { opacity: 1, offset: .7 }, { opacity: 0 }], { duration: 2200, easing: 'ease-out' }).onfinish = () => egg.remove();
+    for (let i = 0; i < 90; i++) { const b = document.createElement('i'); b.className = 'bit'; b.style.background = cols[i % 4]; b.style.left = '50%'; b.style.top = '50%'; document.body.append(b);
+      const a = Math.random() * Math.PI * 2, d = 200 + Math.random() * 500;
+      b.animate([{ transform: 'translate(-50%,-50%)', opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d + 300}px) rotate(${Math.random() * 720}deg)`, opacity: 0 }], { duration: 1400 + Math.random() * 900, easing: 'cubic-bezier(.2,.8,.3,1)' }).onfinish = () => b.remove(); }
+  }
+
+  // section titles: word-by-word reveal when they enter
+  document.querySelectorAll('h2').forEach(h => {
+    if (h.id === 'big') return;
+    const walk = (node, em) => [...node.childNodes].map(n => n.nodeType === 3 ? n.textContent.split(/(\s+)/).map(w => w.trim() ? `<span class="hw"><span${em ? ' style="color:inherit"' : ''}>${e(w)}</span></span>` : w).join('') : n.tagName === 'EM' ? `<em>${walk(n, true)}</em>` : n.outerHTML).join('');
+    h.innerHTML = walk(h);
+    h.querySelectorAll('.hw>span').forEach((w, i) => w.style.transitionDelay = i * 60 + 'ms');
+  });
+  const hio = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); hio.unobserve(en.target); } }), { threshold: .4 });
+  document.querySelectorAll('h2').forEach(h => hio.observe(h));
+
+  // hero letters push away from the cursor
+  const heroChars = [...document.querySelectorAll('#hero-name .ch')];
+  setTimeout(() => heroChars.forEach(c => { c.style.transition = 'transform .35s cubic-bezier(.2,.8,.2,1)'; c.style.transitionDelay = '0ms'; }), 2600);
+  let hpx = -999, hpy = -999;
+  addEventListener('pointermove', ev => { hpx = ev.clientX; hpy = ev.clientY; }, { passive: true });
+  function pushLetters() {
+    if (!heroChars.length || !document.getElementById('heroname').classList.contains('in')) return;
+    heroChars.forEach(c => {
+      const r = c.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      const dx = cx - hpx, dy = cy - hpy, d = Math.hypot(dx, dy), f = Math.max(0, 1 - d / 220);
+      c.style.transform = f ? `translate(${dx / (d || 1) * f * 26}px,${dy / (d || 1) * f * 26}px) rotate(${dx / (d || 1) * f * 10}deg)` : 'none';
+    });
+  }
+  let pushTick = 0;
+  addEventListener('pointermove', () => { if (!pushTick && scrollY < innerHeight && !reduce) pushTick = requestAnimationFrame(() => { pushTick = 0; pushLetters(); }); }, { passive: true });
+
+  // project cards: tilt + glare under the pointer
+  document.querySelectorAll('.pcard').forEach(c => {
+    c.addEventListener('pointermove', ev => { const r = c.getBoundingClientRect(), x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height; c._tilt = [(x - .5) * 14, (.5 - y) * 10]; const sh = c.querySelector('.shot'); if (sh) { const sr = sh.getBoundingClientRect(); sh.style.setProperty('--gx', ev.clientX - sr.left + 'px'); sh.style.setProperty('--gy', ev.clientY - sr.top + 'px'); } });
+    c.addEventListener('pointerleave', () => c._tilt = [0, 0]);
+  });
+
+  // experience: warp-speed streaks, faster while scrolling
+  const warp = $('warp'), wctx = warp.getContext('2d');
+  let stars = [];
+  function sizeWarp() { const dpr = Math.min(devicePixelRatio || 1, 2); warp.width = innerWidth * dpr; warp.height = innerHeight * dpr; wctx.setTransform(dpr, 0, 0, dpr, 0, 0); stars = Array.from({ length: 160 }, () => ({ x: (Math.random() - .5) * innerWidth * 2, y: (Math.random() - .5) * innerHeight * 2, z: Math.random() * 1000 + 1 })); }
+  sizeWarp(); addEventListener('resize', sizeWarp);
+  function drawWarp(active) {
+    if (!active || reduce) return;
+    const W = innerWidth, H = innerHeight, cx = W / 2, cy = H / 2, sp = 2 + Math.min(60, Math.abs(vel) * .9);
+    wctx.clearRect(0, 0, W, H); wctx.strokeStyle = warpColor || '#8ad5c2'; wctx.lineCap = 'round';
+    for (const st of stars) {
+      const pz = st.z; st.z -= sp; if (st.z < 1) { st.z = 1000; st.x = (Math.random() - .5) * W * 2; st.y = (Math.random() - .5) * H * 2; continue; }
+      const x1 = cx + st.x / pz * 300, y1 = cy + st.y / pz * 300, x2 = cx + st.x / st.z * 300, y2 = cy + st.y / st.z * 300;
+      wctx.globalAlpha = Math.min(1, (1000 - st.z) / 700) * .7; wctx.lineWidth = Math.max(.5, 2 - st.z / 500);
+      wctx.beginPath(); wctx.moveTo(x1, y1); wctx.lineTo(x2, y2); wctx.stroke();
+    }
+    wctx.globalAlpha = 1;
+  }
+
+  // marquee: speed and direction follow the scroll
+  const marq = $('marq'); let mOff = 0, mDir = -1;
+
+  /* ---------- main loop ---------- */
+  const navA = () => [...document.querySelectorAll('#navlinks a')];
+  function frame(t) {
+    const prev = cur;
+    cur += (scrollY - cur) * (reduce ? 1 : .1);
+    vel = cur - prev; if (Math.abs(vel) > .5) mDir = vel > 0 ? -1 : 1;
+    document.documentElement.style.setProperty('--skew', reduce ? '0deg' : clamp(vel * -.05, -4, 4) + 'deg');
+    if (Math.abs(scrollY - cur) < .1) cur = scrollY;
+    const docH = document.documentElement.scrollHeight - vh();
+    $('progress').style.width = (scrollY / Math.max(1, docH) * 100) + '%';
+    if (!reduce) for (const s of scenes) {
+      const span = Math.max(1, s.h - vh());
+      const p = clamp((cur - s.top) / span);
+      if (cur > s.top - vh() && cur < s.top + s.h) handlers[s.name](p, s.name === 'research' ? t : s, t);
+    }
+    const tun = scenes.find(x => x.name === 'tunnel'); drawWarp(tun && cur > tun.top - vh() && cur < tun.top + tun.h);
+    if (!reduce) { mOff += (1.2 + Math.min(18, Math.abs(vel) * .35)) * mDir; const half = marq.scrollWidth / 2; if (mOff < -half) mOff += half; if (mOff > 0) mOff -= half; marq.style.transform = `translateX(${mOff}px)`; }
+    // sphere always spins when on screen
+    if (!drag) { vx *= .96; vy = vy * .985 + .0035 * .015; }
+    rx += vx; ry += vy;
+    const R = Math.min(sphere.clientWidth, 620) * .42, cx = Math.cos(rx), sx = Math.sin(rx), cy = Math.cos(ry), sy = Math.sin(ry);
+    pts.forEach(([x, y, z], i) => {
+      const x1 = x * cy + z * sy, z1 = -x * sy + z * cy, y1 = y * cx - z1 * sx, z2 = y * sx + z1 * cx;
+      const s = (z2 + 2) / 3;
+      tags[i].style.transform = `translate(-50%,-50%) translate3d(${x1 * R}px,${y1 * R}px,0) scale(${.55 + s * .55})`;
+      tags[i].style.opacity = .25 + s * .75; tags[i].style.zIndex = Math.round(s * 100);
+    });
+    // cursor
+    rxp += (mx - rxp) * .18; ryp += (my - ryp) * .18;
+    curEl.style.transform = `translate3d(${mx}px,${my}px,0)`; ring.style.transform = `translate3d(${rxp}px,${ryp}px,0)`;
+    // nav state + counter
+    const mid = scrollY + vh() * .5; let idx = 0;
+    sections.forEach(([id], i) => { const el = $(id); if (el && el.getBoundingClientRect().top + scrollY <= mid) idx = i + 1; });
+    navA().forEach((a, i) => a.classList.toggle('on', i === idx - 1));
+    $('counter').textContent = `${String(idx).padStart(2, '0')} / ${String(sections.length).padStart(2, '0')}`;
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+</script>
+<script src="register-sw.js?v=5" defer></script>
+</body>
+</html>

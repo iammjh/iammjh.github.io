@@ -1,0 +1,86 @@
+// Shared portfolio content for the three concept previews (taken from index.html).
+window.PF = {
+  name: 'Md. Jahidul Hasan',
+  handle: 'iammjh',
+  role: 'Backend developer. Full-stack builder.',
+  intro: 'Turning complex ideas into useful software, from backend systems to web experiences. Exploring AI/ML for medical imaging.',
+  location: 'Dhaka, Bangladesh',
+  email: 'mohammadjahidulhasan@icloud.com',
+  resume: 'assets/md_jahidul_hasan_resume.pdf',
+  portrait: 'assets/Mohammad_Jahid.webp',
+  socials: [
+    ['GitHub', 'https://github.com/iammjh'],
+    ['LinkedIn', 'https://www.linkedin.com/in/iammjh'],
+    ['Facebook', 'https://www.facebook.com/iammjh.io'],
+  ],
+  about: [
+    "I'm Jahid. I like understanding how things work, and making them work better.",
+    'I graduated in Computer Science from BRAC University, Class of 2026. My focus is backend development: structured systems that can grow with the product.',
+    'Some of that curiosity reaches beyond the screen: in university projects I integrated ESP32-based sensor and RFID workflows, connected camera hardware, and explored analog circuits.',
+    'Alongside my work in content and communications at Markapture Limited, I\'m building F1 Pitwall Analytics and exploring AI/ML through research. Before that, I helped run a 1,400+ member tech community.',
+  ],
+  stats: [['15', 'projects built & explored'], ['40', 'events managed'], ['7', 'departments led'], ['1,400+', 'community members']],
+  projects: [
+    { id: 'f1-pitwall-analytics', name: 'F1 Pitwall Analytics', kind: 'web', stack: ['Next.js', 'Full-Stack', 'Analytics'], img: 'assets/f1-pitwall-analytics.webp', desc: 'Formula 1 standings, historical results, race dashboards, telemetry views, and personal watchlists, powered by Jolpica and OpenF1.', live: 'https://pitwall-analytics.vercel.app/', repo: 'https://github.com/iammjh/f1-analytics', cs: 'projects/f1-analytics.html', featured: true },
+    { id: 'tripbloom', name: 'TripBloom', kind: 'web', stack: ['React', 'Node.js', 'MongoDB'], img: 'assets/tripbloom.webp', desc: 'Personal and group bookings, live seat selection, operator workspaces, and an AI travel assistant in one full-stack tour platform.', live: 'https://tripbloom.vercel.app/', repo: 'https://github.com/iammjh/TripBloom', cs: 'projects/tripbloom.html', featured: true },
+    { id: 'singularity-wars', name: 'Singularity-Wars', kind: 'game', stack: ['Python', 'OpenGL', '3D Game'], img: 'assets/singularity-wars.webp', desc: 'A CSE423 space-combat project: OpenGL rendering, flight physics, and a complete game loop.', repo: 'https://github.com/iammjh/Singularity-Wars', cs: 'projects/singularity-wars.html', featured: true },
+    { id: 'sds-extractor', name: 'SDS Chemical Extractor', kind: 'tool', stack: ['Python', 'PDF Parser', 'Excel Export'], img: 'assets/sds-chemical-extractor.webp', desc: 'Built for a textile client: extracts product names, chemical names, and CAS numbers from safety PDFs into formatted Excel workbooks.', live: 'https://sds-chemical-extractor.onrender.com/', repo: 'https://github.com/iammjh/sds_chemical_extractor', cs: 'projects/sds-extractor.html', featured: true },
+    { id: 'smart-exam-monitor', name: 'Smart Exam Monitoring System', kind: 'hardware', stack: ['ESP32', 'ESP32-CAM', 'RFID'], desc: 'A team system combining an ESP32-CAM image stream, YOLOv3 detection, RFID control and sensor alerts. CSE461 embedded team project.' },
+    { id: 'cars', name: 'Cars', kind: 'web', stack: ['JavaScript', 'WebGL', 'Animation'], img: 'assets/cars.webp', desc: 'Interactive car visualizations and smooth WebGL animations with dynamic lighting.', live: 'https://iammjh.github.io/cars/', repo: 'https://github.com/iammjh/cars' },
+    { id: '3d-particles', name: '3D Particles', kind: 'web', stack: ['JavaScript', 'WebGL', 'Canvas'], img: 'assets/3d-particles.webp', desc: 'Interactive 3D particle effects with real-time mouse interaction and depth simulation.', live: 'https://iammjh.github.io/3d-particles/', repo: 'https://github.com/iammjh/3d-particles' },
+    { id: 'street-light', name: 'Automatic Street Light', kind: 'hardware', stack: ['LDR', 'RC timing', 'Proteus'], desc: 'An LDR-controlled LED circuit that uses an RC delay to avoid flicker during brief changes in ambient light. CSE350 analog circuit.' },
+    { id: 'tic-tac-toe-ai', name: 'Tic-Tac-Toe AI', kind: 'game', stack: ['Python', 'Pygame', 'Minimax AI'], img: 'assets/tic-tac-toe.webp', desc: 'An unbeatable Minimax opponent with a Pygame GUI, difficulty scaling and win detection.', repo: 'https://github.com/iammjh/Tic-Tac-Toe' },
+    { id: 'weather-forecast', name: 'Weather Forecast', kind: 'web', stack: ['JavaScript', 'REST API', 'Geolocation'], img: 'assets/weather.webp', desc: 'Live weather with location detection, condition-based themes and a 5-day forecast.', live: 'https://iammjh.github.io/Weather-Forecast', repo: 'https://github.com/iammjh/Weather-Forecast' },
+    { id: 'snake', name: 'Snake Game', kind: 'game', stack: ['JavaScript', 'HTML5 Canvas', 'Game'], img: 'assets/snake.webp', desc: 'Classic snake with keyboard controls, rising difficulty and saved high scores.', live: 'https://iammjh.github.io/Snake-Game', repo: 'https://github.com/iammjh/Snake-Game' },
+    { id: 'smart-hostel', name: 'Smart Hostel Room Safety', kind: 'hardware', stack: ['Microcontrollers', 'RFID', 'GSM / Bluetooth'], desc: 'Occupancy, hazard and weather sensing with RFID access, automated lights, servos and GSM/Bluetooth alerts. CSE360 embedded systems.' },
+    { id: 'banijjo', name: 'banijjo', kind: 'web', stack: ['JavaScript', 'Vercel', 'E-commerce'], img: 'assets/banijjo.webp', desc: 'Trading-style storefront with product listings and dynamic bidding.', live: 'https://banijjo471.vercel.app', repo: 'https://github.com/iammjh/banijjo' },
+    { id: 'pcb-website', name: 'PCB Website', kind: 'web', stack: ['PHP', 'MySQL', 'Server-side'], img: 'assets/pcb.webp', desc: 'Server-rendered company site with content management, form handling and MySQL.', repo: 'https://github.com/iammjh/PCB-WEBSITE' },
+    { id: 'atm-machine', name: 'ATM Machine', kind: 'tool', stack: ['Assembly', 'x86', 'Low-level'], img: 'assets/atm.webp', desc: 'A full ATM simulation in x86 Assembly: PIN check, balance, deposits and withdrawals.', repo: 'https://github.com/iammjh/ATM-Machine' },
+  ],
+  research: {
+    title: 'MIM-HeMIS', subtitle: 'Brain tumor segmentation, even with missing MRI inputs.',
+    role: 'First author · BRAC University · 2026', supervisor: 'Md. Sabbir Ahmed',
+    problem: 'Can one model identify brain tumor regions when some MRI modalities are missing?',
+    contribution: 'I coordinated our five-person team and designed a framework that combines the scans available, rather than requiring every MRI modality.',
+    combos: 15,
+    dice: [['Whole tumor', 90.2], ['Tumor core', 85.9], ['Enhancing tumor', 79.1]],
+    note: 'Dice scores on BraTS 2021, with all four MRI modalities available.',
+    link: 'https://hdl.handle.net/10361/29831',
+  },
+  experience: [
+    { when: '2026 — now', date: '2026', role: 'Digital Content & Communications Executive', org: 'Markapture Limited', where: 'Waltham, UK',
+      points: ['Long-form lead-generation content, including a client-facing eBook for SkillBridge Consultants.', 'Website QA: bugs and responsive layout issues across desktop and mobile.', 'Technical communication: specs and features explained for non-technical audiences.', 'Content strategy and brand voice across Facebook and Instagram.', 'Content analytics and lead email outreach.'] },
+    { when: 'Dec 2024 — Feb 2026', date: '2024-12', role: 'Assistant Director, Event Management', org: 'BRAC University Computer Club', where: 'Dhaka',
+      points: ['Logistics, vendor relations and volunteer teams across seven departments.', 'A community of 1,400+ active members.'] },
+  ],
+  events: [
+    { date: '2025-07', when: 'Jul 2025', name: 'BUCC Bit Battles', role: 'Organizer', metric: '150+ participants', text: 'Ran the intra-university programming contest end-to-end, including Online Judge setup and monitoring.' },
+    { date: '2024-12', when: 'Dec 2024', name: 'TechConnect Career Fair', role: 'Executive volunteer', metric: '40+ tech organizations', text: 'Connected students and engineering employers; booth setup and logistics.' },
+    { date: '2024-11', when: 'Nov 2024', name: 'IntraHacktive 1.0', role: 'Volunteer', metric: '120+ participants', text: 'Kept a 24-hour hackathon running: vendors, logistics, food and participants.' },
+  ],
+  skills: [
+    ['Backend & systems', ['Python', 'JavaScript', 'FastAPI', 'PHP', 'Assembly']],
+    ['Interfaces', ['React', 'Next.js', 'HTML5', 'CSS3', 'Tailwind CSS', 'Bootstrap']],
+    ['Data & ML', ['MongoDB', 'MySQL', 'SQLite', 'PyTorch', 'NumPy', 'Pandas', 'Scikit-learn']],
+    ['Tools', ['Git', 'Postman', 'Linux']],
+    ['Embedded', ['ESP32', 'ESP32-CAM', 'RFID', 'Sensors', 'Analog circuits']],
+  ],
+  education: [
+    { when: '2022 — 2026', school: 'BRAC University', what: 'B.Sc. in Computer Science', note: 'Graduated Spring 2026 · Dhaka' },
+    { when: '2018 — 2020', school: 'Ispahani Public School & College', what: 'HSC, Science', note: 'GPA 5.00 / 5.00 · Cumilla Cantonment' },
+    { when: '2009 — 2018', school: 'Ispahani Public School & College', what: 'SSC, Science', note: 'GPA 5.00 / 5.00 · Cumilla Cantonment' },
+    { when: '2013', school: 'Cumilla Zilla School', what: 'Transferred', note: '' , early: true },
+    { when: '2006 — 2009', school: 'Chittagong Cantonment Public College', what: 'Transferred', note: '', early: true },
+  ],
+  awards: [
+    { year: '2020', name: 'General Scholarship', for: 'HSC', text: 'Government scholarship for outstanding performance in the HSC examination.' },
+    { year: '2012', name: 'Talent Pool Scholarship', for: 'PSC', text: 'Among the top performers in the Primary School Certificate examination.' },
+  ],
+  sports: [
+    { name: 'House champions', what: 'Basketball', img: 'assets/basketball.webp', text: 'Champion House, Chayaneer House, at BRAC University\'s RS Sports Inter-House Championship.' },
+    { name: 'One more leap', what: 'Long jump', img: 'assets/longjump.webp', text: 'First- and second-place finishes across school and college, on the podium years in a row.' },
+  ],
+};
+// How many listed projects use a given tool (real counts, not proficiency guesses).
+window.PF.usage = tool => window.PF.projects.filter(p => p.stack.some(s => s.toLowerCase() === tool.toLowerCase())).length;
+window.PF.esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
