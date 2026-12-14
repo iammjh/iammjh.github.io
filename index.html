@@ -981,8 +981,9 @@ body{font-variant-emoji:text}
       $('dice').querySelectorAll('.fl').forEach(f => f.style.width = f.dataset.v * q + '%');
       $('dice').querySelectorAll('b').forEach(b => b.textContent = (b.dataset.v * q).toFixed(1) + '%');
     },
-    about(p) {
-      const reveal = ease(range(p, .02, .3));
+    about(p, s) {
+      // uncover the portrait while the section slides in, so it is complete by the time it pins
+      const enter = clamp(1 - (s.top - cur) / vh()), reveal = ease(range(enter, .25, .95));
       $('fimg').style.clipPath = `inset(${(1 - reveal) * 100}% 0 0 0 round 16px)`;
       $('portrait').style.transform = `scale(${1.25 - reveal * .2}) translateY(${(p - .5) * -30}px)`;
       $('frame').style.transform = `rotateY(${(p - .5) * -28}deg) rotateX(${(p - .5) * 10}deg)`;
