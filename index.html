@@ -1000,8 +1000,9 @@ body{font-variant-emoji:text}
       $('gridwall').style.transform = `translateZ(${(cam % 120)}px)`;
     },
     skills(p) { vy += (p - (handlers._lastSkill ?? p)) * .5; handlers._lastSkill = p; },
-    contact(p) {
-      const q = ease(range(p, 0, .45));
+    contact(p, s) {
+      // swing the card upright while the section slides in, so it is straight once Contact fills the screen
+      const q = ease(range(clamp(1 - (s.top - cur) / vh()), .2, .95));
       $('cstack').style.transform = `rotateX(${(1 - q) * 48 + cY * -6}deg) rotateY(${-22 + q * 12 + cX * 8}deg) rotateZ(${(1 - q) * -8}deg) translateY(${(1 - q) * 120}px)`;
       const sh = $('cstack').children; sh[0].style.transform = `translateZ(${-40 - q * 80}px) translate(${q * 36}px,${q * 26}px) rotateZ(${q * 6}deg)`; sh[1].style.transform = `translateZ(${-20 - q * 40}px) translate(${q * 18}px,${q * 13}px) rotateZ(${q * 3}deg)`;
     },
