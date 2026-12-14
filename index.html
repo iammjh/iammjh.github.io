@@ -561,6 +561,8 @@ h2{transform:skewY(var(--skew));transition:transform .2s}
 .tk-stub small{font:11px/1.3 var(--mono);color:var(--dim)}
 [data-pal=azure] .card.job{background:linear-gradient(150deg,#1251b8,#071731 60%);border-color:#4ab6ff}
 [data-pal=azure] .card.club{border-color:#71c6ff99;border-left-color:#9cdbff}[data-pal=azure] .card.club .kind .tag,[data-pal=azure] .card.club .jico{color:#9cdbff;border-color:#9cdbff}
+.tk-stub .stub-ico{width:42px;height:42px;color:var(--olive);filter:drop-shadow(0 0 12px color-mix(in srgb,var(--peach) 60%,transparent))}
+[data-pal=azure] .tk-stub .stub-ico{color:#e6fdff}
 [data-pal=azure] .tk-stub{background:#e6fdff0d}[data-pal=azure] .tk-stub b{color:#e6fdff}
 @media(max-width:860px){.card.job{padding:24px 22px}.card.job h3{font-size:28px}.card.event{grid-template-columns:1fr 96px;-webkit-mask:radial-gradient(circle 10px at calc(100% - 96px) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 10px at calc(100% - 96px) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}.card.event .tk-main{padding:18px}.tk-stub b{font-size:26px}.node .jico{display:none}}
 
@@ -739,7 +741,7 @@ body{font-variant-emoji:text}
   </section>
 </main>
 
-<script src="data.js?v=1"></script>
+<script src="data.js?v=2"></script>
 <script>
 {
   const D = window.PF, e = D.esc;
@@ -828,15 +830,19 @@ body{font-variant-emoji:text}
   $('stats').innerHTML = D.stats.map(([n, l]) => `<div><b>${e(n)}</b>${e(l)}</div>`).join('');
 
   // experience nodes
-  // three kinds of card: the paid role, the club leadership role, and club events
+  // three kinds of card: the paid role, the club leadership role, and events (club or university)
   const nodes = [
     ...D.experience.map(x => ({ type: /club/i.test(x.org) ? 'club' : 'job', when: x.when, title: x.role, org: `${x.org} · ${x.where}`, list: x.points.slice(0, 3) })),
-    ...D.events.map(x => ({ type: 'event', when: x.when, role: x.role, title: x.name, org: x.text, metric: x.metric })),
+    ...D.events.map(x => ({ type: 'event', when: x.when, role: x.role, title: x.name, org: x.text, metric: x.metric, host: x.host, icon: x.icon })),
   ];
   const kindTag = n => n.type === 'job' ? `<span class="tag">profession</span><span class="live"><i></i>${/now/.test(n.when) ? 'current role' : 'role'}</span>`
-    : n.type === 'club' ? `<span class="tag">club · leadership</span>` : `<span class="tag">club event</span><span>${e(n.role)}</span>`;
+    : n.type === 'club' ? `<span class="tag">club · leadership</span>` : `<span class="tag">${n.host === 'university' ? 'university event' : 'club event'}</span><span>${e(n.role)}</span>`;
+  // ticket stub: the headline number, or (when there is none) an icon for the role
+  const STUB_ICONS = { camera: '<svg class="stub-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.6l1.6-2.2h6.6L16.9 7h2.6A1.5 1.5 0 0 1 21 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/><circle cx="12" cy="12.6" r="3.6"/><circle cx="17.6" cy="9.8" r=".6" fill="currentColor"/></svg>' };
+  const stub = n => n.metric ? `<b>${e(n.metric.split(' ')[0])}</b><small>${e(n.metric.split(' ').slice(1).join(' '))}</small>`
+    : `${STUB_ICONS[n.icon] || ''}<small>${e((n.role || '').split(' ').pop().toLowerCase())}</small>`;
   const cardHTML = n => n.type === 'event'
-    ? `<div class="card event"><div class="tk-main"><div class="kind">${kindTag(n)}</div><div class="when">${e(n.when)}</div><h3>${e(n.title)}</h3><div class="org">${e(n.org)}</div></div><div class="tk-stub"><b>${e(n.metric.split(' ')[0])}</b><small>${e(n.metric.split(' ').slice(1).join(' '))}</small></div></div>`
+    ? `<div class="card event"><div class="tk-main"><div class="kind">${kindTag(n)}</div><div class="when">${e(n.when)}</div><h3>${e(n.title)}</h3><div class="org">${e(n.org)}</div></div><div class="tk-stub">${stub(n)}</div></div>`
     : `<div class="card ${n.type}"><div class="kind">${kindTag(n)}</div>${n.type === 'job' ? '<svg class="jico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg>' : '<svg class="jico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M15 14.5c3 0 6 1.8 6 5"/></svg>'}<div class="when">${e(n.when)}</div><h3>${e(n.title)}</h3><div class="org">${e(n.org)}</div><ul>${n.list.map(l => `<li>${e(l)}</li>`).join('')}</ul></div>`;
   const GAP = 1100;
   const world = $('world');

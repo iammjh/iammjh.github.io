@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'portfolio-v52';
+const CACHE_NAME = 'portfolio-v53';
 // v50: the v4 Azure redesign. Activating this worker deletes every older portfolio cache.
 const PAGE_PATHS = new Set([
   '/',
@@ -18,7 +18,7 @@ const DOCUMENT_PATHS = new Set([
 ]);
 const CORE_ASSETS = [
   ...PAGE_PATHS,
-  '/data.js?v=1', '/projects/cs.css?v=3', '/projects/cs.js?v=1', '/register-sw.js?v=5', '/assets/ui-icons.svg',
+  '/data.js?v=2', '/projects/cs.css?v=3', '/projects/cs.js?v=1', '/register-sw.js?v=5', '/assets/ui-icons.svg',
   '/assets/fonts/space-grotesk-latin.woff2', '/assets/fonts/dm-sans-latin.woff2', '/assets/fonts/ibm-plex-mono-latin.woff2',
   '/assets/Mohammad_Jahid.webp', '/assets/graduation.webp', '/assets/f1-pitwall-analytics.webp', '/assets/f1-pitwall-demo-poster.webp', '/assets/tripbloom.webp', '/assets/sds-chemical-extractor.webp', '/assets/singularity-wars.webp',
   '/favicon_io/favicon.ico?v=mjh-2', '/favicon_io/favicon.svg?v=mjh-2',
